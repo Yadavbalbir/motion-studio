@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rename, rm, copyFile, writeFile } from "node:fs/promise
 import path from "node:path";
 import { chromium } from "playwright";
 import { createServer } from "vite";
-import { FPS, WIDTH, HEIGHT, assertPublishable, slugSchema } from "../src/model";
+import { FPS, assertPublishable, frameSize, slugSchema } from "../src/model";
 import { ROOT, assertExport, generated, prepare, probe } from "./lib";
 import { assembleNarration } from "./audio";
 
@@ -18,7 +18,7 @@ async function main() {
   const silent = flags.includes("--silent-preview");
   const draft = flags.includes("--draft");
   const preview = silent || flags.includes("--preview");
-  if (draft && !preview) throw new Error("--draft is preview-only. Final exports are always 1080x1920.");
+  if (draft && !preview) throw new Error("--draft is preview-only. Final exports are always full size.");
   const timeline = await prepare(slug, silent);
   if (!preview) assertPublishable(timeline);
   const destination = path.join(ROOT, "output", slug);
@@ -38,7 +38,8 @@ async function main() {
     const address = server.httpServer?.address();
     if (!address || typeof address === "string") throw new Error("Preview server did not start.");
     browser = await chromium.launch({ headless: true, args: GPU_ARGS });
-    const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: draft ? 0.5 : 1 });
+    const size = frameSize(timeline.reel.format);
+    const page = await browser.newPage({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: draft ? 0.5 : 1 });
     const pageErrors: string[] = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
     await page.goto(`http://127.0.0.1:${address.port}/?reel=${slug}&render=1`, { waitUntil: "networkidle" });

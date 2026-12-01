@@ -1,0 +1,256 @@
+{
+  "slug": "rate-limiter",
+  "title": "Rate Limiter",
+  "topic": "A structured 5-point interview answer on rate limiters, plus the race condition twist",
+  "audience": "Hinglish-speaking developers preparing for system design interviews",
+  "takeaway": "Limit at the gateway, per user, with a token bucket; reject with 429 and Retry-After; keep the count in shared Redis with an atomic update.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Stripe: Scaling your API with rate limiters",
+      "url": "https://stripe.com/blog/rate-limiters",
+      "supports": "Token bucket rate limiters backed by Redis."
+    },
+    {
+      "title": "AWS API Gateway: Throttle requests",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+      "supports": "Gateway throttling with the token bucket algorithm."
+    },
+    {
+      "title": "RFC 6585 section 4: 429 Too Many Requests",
+      "url": "https://www.rfc-editor.org/rfc/rfc6585#section-4",
+      "supports": "429 status; the response may include Retry-After."
+    },
+    {
+      "title": "RFC 9110 section 10.2.3: Retry-After",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3",
+      "supports": "Retry-After tells the client how long to wait."
+    },
+    {
+      "title": "Redis INCR",
+      "url": "https://redis.io/docs/latest/commands/incr/",
+      "supports": "Atomic increment; documents the rate limiter pattern."
+    },
+    {
+      "title": "Redis: Scripting with Lua",
+      "url": "https://redis.io/docs/latest/develop/interact/programmability/eval-intro/",
+      "supports": "Lua scripts run atomically."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Rate Limiter System Design 🚦 | System Design Interview #shorts",
+    "instagramCaption": "YouTube only. Rate limiter interview answer: gateway, key, token bucket, 429, shared Redis and the race condition.",
+    "hashtags": [
+      "#SystemDesign",
+      "#RateLimiter",
+      "#SystemDesignInterview",
+      "#HLD",
+      "#shorts"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Not just limit requests",
+      "caption": "Agar interviewer puche, rate limiter design karo, to sirf ye mat bolna ki requests limit karta hai. Ye answer 5 points mein do.",
+      "captionSegments": [
+        {
+          "caption": "Agar interviewer puche, rate limiter design karo,",
+          "speech": "अगर interviewer पूछे, rate limiter design करो,"
+        },
+        {
+          "caption": "to sirf ye mat bolna ki requests limit karta hai.",
+          "speech": "तो सिर्फ़ ये मत बोलना कि requests limit करता है।"
+        },
+        {
+          "caption": "Ye answer 5 points mein do.",
+          "speech": "ये answer five points में दो।"
+        }
+      ],
+      "speech": "अगर interviewer पूछे, rate limiter design करो, तो सिर्फ़ ये मत बोलना कि requests limit करता है। ये answer five points में दो।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "rate-limiter"
+    },
+    {
+      "id": "where",
+      "chapter": "POINT 1",
+      "title": "Where it sits",
+      "caption": "Point one: kahan? API gateway pe, servers ke aage. Bots aur traffic spikes wahin ruk jaate hain, servers tak pahunchne se pehle.",
+      "captionSegments": [
+        {
+          "caption": "Point one: kahan? API gateway pe, servers ke aage.",
+          "speech": "Point one: कहाँ? A P I gateway पे, servers के आगे।"
+        },
+        {
+          "caption": "Bots aur traffic spikes wahin ruk jaate hain,",
+          "speech": "Bots और traffic spikes वहीं रुक जाते हैं,"
+        },
+        {
+          "caption": "servers tak pahunchne se pehle.",
+          "speech": "servers तक पहुँचने से पहले।"
+        }
+      ],
+      "speech": "Point one: कहाँ? A P I gateway पे, servers के आगे। Bots और traffic spikes वहीं रुक जाते हैं, servers तक पहुँचने से पहले।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "rate-limiter"
+    },
+    {
+      "id": "key",
+      "chapter": "POINT 2",
+      "title": "Limit by what",
+      "caption": "Point two: limit kis basis pe? User ID, API key, ya IP. Jaise: har user, ek minute mein 100 requests.",
+      "captionSegments": [
+        {
+          "caption": "Point two: limit kis basis pe?",
+          "speech": "Point two: limit किस basis पे?"
+        },
+        {
+          "caption": "User ID, API key, ya IP.",
+          "speech": "User I D, A P I key, या I P।"
+        },
+        {
+          "caption": "Jaise: har user, ek minute mein 100 requests.",
+          "speech": "जैसे: हर user, एक minute में one hundred requests।"
+        }
+      ],
+      "speech": "Point two: limit किस basis पे? User I D, A P I key, या I P। जैसे: हर user, एक minute में one hundred requests।",
+      "seconds": 6.5,
+      "pauseAfter": 0.25,
+      "visual": "rate-limiter"
+    },
+    {
+      "id": "algo",
+      "chapter": "POINT 3",
+      "title": "Token bucket",
+      "caption": "Point three: algorithm. Token bucket: bucket mein tokens ek fixed rate se bharte hain, har request ek token leti hai. Tokens khatam? Request reject.",
+      "captionSegments": [
+        {
+          "caption": "Point three: algorithm.",
+          "speech": "Point three: algorithm।"
+        },
+        {
+          "caption": "Token bucket: bucket mein tokens ek fixed rate se bharte hain,",
+          "speech": "Token bucket: bucket में tokens एक fixed rate से भरते हैं,"
+        },
+        {
+          "caption": "har request ek token leti hai. Tokens khatam? Request reject.",
+          "speech": "हर request एक token लेती है। Tokens ख़त्म? Request reject।"
+        }
+      ],
+      "speech": "Point three: algorithm। Token bucket: bucket में tokens एक fixed rate से भरते हैं, हर request एक token लेती है। Tokens ख़त्म? Request reject।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "rate-limiter"
+    },
+    {
+      "id": "reject",
+      "chapter": "POINT 4",
+      "title": "429 and Retry-After",
+      "caption": "Ye teen sab bolte hain. Point four se tum alag dikhoge: reject kaise karo? HTTP 429, Too Many Requests. Aur Retry-After header, ki client kab dobara try kare.",
+      "captionSegments": [
+        {
+          "caption": "Ye teen sab bolte hain. Point four se tum alag dikhoge: reject kaise karo?",
+          "speech": "ये तीन सब बोलते हैं। Point four से तुम अलग दिखोगे: reject कैसे करो?"
+        },
+        {
+          "caption": "HTTP 429, Too Many Requests.",
+          "speech": "H T T P four twenty nine, Too Many Requests।"
+        },
+        {
+          "caption": "Aur Retry-After header, ki client kab dobara try kare.",
+          "speech": "और Retry After header, कि client कब दोबारा try करे।"
+        }
+      ],
+      "speech": "ये तीन सब बोलते हैं। Point four से तुम अलग दिखोगे: reject कैसे करो? H T T P four twenty nine, Too Many Requests। और Retry After header, कि client कब दोबारा try करे।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "rate-limiter"
+    },
+    {
+      "id": "store",
+      "chapter": "POINT 5",
+      "title": "Shared counter",
+      "caption": "Point five: count kahan rakhoge? Har server apna count rakhe, to 10 servers matlab limit 10 guna. Isliye count shared Redis mein.",
+      "captionSegments": [
+        {
+          "caption": "Point five: count kahan rakhoge?",
+          "speech": "Point five: count कहाँ रखोगे?"
+        },
+        {
+          "caption": "Har server apna count rakhe, to 10 servers matlab limit 10 guna.",
+          "speech": "हर server अपना count रखे, तो दस servers मतलब limit दस गुना।"
+        },
+        {
+          "caption": "Isliye count shared Redis mein.",
+          "speech": "इसलिए count shared रेडिस में।"
+        }
+      ],
+      "speech": "Point five: count कहाँ रखोगे? हर server अपना count रखे, तो दस servers मतलब limit दस गुना। इसलिए count shared रेडिस में।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "rate-limiter"
+    },
+    {
+      "id": "twist",
+      "chapter": "TWIST",
+      "title": "Race condition",
+      "caption": "Ab interviewer ka twist: do requests ek saath aayi. Dono ne count 99 padha, dono allow ho gayi. Fix: atomic update. Redis INCR, ya Lua script, read aur update ek hi step mein.",
+      "captionSegments": [
+        {
+          "caption": "Ab interviewer ka twist: do requests ek saath aayi.",
+          "speech": "अब interviewer का twist: दो requests एक साथ आईं।"
+        },
+        {
+          "caption": "Dono ne count 99 padha, dono allow ho gayi.",
+          "speech": "दोनों ने count ninety nine पढ़ा, दोनों allow हो गईं।"
+        },
+        {
+          "caption": "Fix: atomic update. Redis INCR, ya Lua script, read aur update ek hi step mein.",
+          "speech": "Fix: atomic update। रेडिस increment, या लुआ script, read और update एक ही step में।"
+        }
+      ],
+      "speech": "अब interviewer का twist: दो requests एक साथ आईं। दोनों ने count ninety nine पढ़ा, दोनों allow हो गईं। Fix: atomic update। रेडिस increment, या लुआ script, read और update एक ही step में।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "rate-limiter"
+    },
+    {
+      "id": "rule",
+      "chapter": "RECAP",
+      "title": "Recap and CTA",
+      "caption": "Recap: gateway pe, user ke hisaab se, token bucket, 429, shared Redis, aur atomic update. Ye bologe, to answer complete hai. Agla kaunsa topic? Comment karo, aur subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "Recap: gateway pe, user ke hisaab se, token bucket,",
+          "speech": "Recap: gateway पे, user के हिसाब से, token bucket,"
+        },
+        {
+          "caption": "429, shared Redis, aur atomic update. Ye bologe, to answer complete hai.",
+          "speech": "four twenty nine, shared रेडिस, और atomic update। ये बोलोगे, तो answer complete है।"
+        },
+        {
+          "caption": "Agla kaunsa topic? Comment karo, aur subscribe karo.",
+          "speech": "अगला कौनसा topic? Comment करो, और subscribe करो।"
+        }
+      ],
+      "speech": "Recap: gateway पे, user के हिसाब से, token bucket, four twenty nine, shared रेडिस, और atomic update। ये बोलोगे, तो answer complete है। अगला कौनसा topic? Comment करो, और subscribe करो।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "rate-limiter"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "slug": "websockets",
+  "title": "Day 4/100: PhysicsWallah ka live price bina refresh? WebSockets",
+  "topic": "WebSockets vs polling for live data, reconnects, and when to use HTTP or SSE instead",
+  "audience": "Hinglish-speaking developers and students following the Decoding System Design series",
+  "takeaway": "A trading app keeps one WebSocket open so the server pushes each price change; it reconnects and resubscribes after a drop, and one-time actions like orders still use plain HTTP.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "IETF RFC 6455: The WebSocket Protocol (December 2011)",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455",
+      "supports": "The opening handshake is an HTTP Upgrade request answered with 101 Switching Protocols; afterwards the connection carries WebSocket frames in both directions; ping/pong frames keep it alive (beats 4, 6)."
+    },
+    {
+      "title": "Kite Connect v3: WebSocket streaming",
+      "url": "https://kite.trade/docs/connect/v3/websocket/",
+      "supports": "ltp mode packet is 8 bytes (quote 44, full 184), market data is binary, up to 3000 instruments per connection and 3 connections per API key, clients send subscribe messages, order updates arrive as text messages on the socket (beats 5, 6, 7)."
+    },
+    {
+      "title": "Zerodha Tech Blog: Scaling with common sense (14 June 2020)",
+      "url": "https://zerodha.tech/blog/scaling-with-common-sense/",
+      "supports": "A single ticker binary serves hundreds of thousands of concurrent WebSocket connections broadcasting millions of quotes per second; spoken as 'lakhon connections', card says 2020 (beat 5)."
+    },
+    {
+      "title": "Kite Connect v3: Orders",
+      "url": "https://kite.trade/docs/connect/v3/orders/",
+      "supports": "Orders are placed with an HTTP POST to /orders/:variety and return an order_id (beat 7)."
+    },
+    {
+      "title": "pykiteconnect v4 documentation (KiteTicker)",
+      "url": "https://kite.trade/docs/pykiteconnect/v4/",
+      "supports": "Auto reconnection is enabled by default and uses exponential backoff (reconnect_max_delay, reconnect_max_tries, on_reconnect) (beat 6)."
+    },
+    {
+      "title": "MDN: Using server-sent events",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "supports": "Server-sent events are a one-way connection from server to client (beat 8)."
+    },
+    {
+      "title": "The Week: Physics Wallah share price jumps 33 per cent at listing (18 Nov 2025)",
+      "url": "https://www.theweek.in/news/biz-tech/2025/11/18/physics-wallah-share-price-jumps-33-per-cent-at-listing-what-s-in-store-for-the-edtech-firm.html",
+      "supports": "PhysicsWallah listed on 18 November 2025 at Rs 145 on NSE (Rs 143.10 on BSE) against an issue price of Rs 109, a 33 per cent premium (hook, beat 2). Ticks after Rs 145 are illustrative."
+    },
+    {
+      "title": "5paisa: PWL share price (NSE symbol PWL, BSE 544609)",
+      "url": "https://www.5paisa.com/stocks/pwl-share-price",
+      "supports": "PhysicsWallah trades on NSE as PWL (watchlist row label)."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "WebSocket Kya Hai? 📈 PhysicsWallah Share Live Kaise Dikhta Hai | Day 4/100",
+    "instagramCaption": "PhysicsWallah ka share, listing day. Price har pal badal raha hai, aur aapne refresh kiya hi nahi. Kaise?\n\nPolling vs WebSocket, metro mein network drop, aur Buy button ka twist, ek POV story mein.\n\nAapke phone mein aur kaunsa app live chalta hai? Comment karo 👇\n\nDay 4/100 · Decoding System Design\nFollow @sudoengineer.ai for Day 5. YouTube: @sudoengineer\n\nPhysicsWallah listed on 18 Nov 2025 at ₹145 (NSE) vs ₹109 issue price. Live ticks and the app shown are illustrative, not any broker's real design. Not investment advice.",
+    "hashtags": [
+      "#WebSockets",
+      "#SystemDesign",
+      "#StockMarket",
+      "#TechInHindi",
+      "#SystemDesignDecoding"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "live-price",
+      "chapter": "DAY 4 / 100",
+      "title": "PW share, listing day",
+      "caption": "PhysicsWallah ka share, listing day. Price har pal badal raha hai, aur aapne refresh kiya hi nahi. Kaise? Welcome to Day 4 of 100, Decoding System Design.",
+      "captionSegments": [
+        {
+          "speech": "PhysicsWallah का share, listing day।",
+          "caption": "PhysicsWallah ka share, listing day."
+        },
+        {
+          "speech": "Price हर पल बदल रहा है, और आपने refresh किया ही नहीं। कैसे?",
+          "caption": "Price har pal badal raha hai, aur aapne refresh kiya hi nahi. Kaise?"
+        },
+        {
+          "speech": "Welcome to Day four of one hundred, Decoding System Design।",
+          "caption": "Welcome to Day 4 of 100, Decoding System Design."
+        }
+      ],
+      "speech": "PhysicsWallah का share, listing day। Price हर पल बदल रहा है, और आपने refresh किया ही नहीं। कैसे? Welcome to Day four of one hundred, Decoding System Design।",
+      "seconds": 7.5,
+      "pauseAfter": 0.3,
+      "visual": "websocket-motion"
+    },
+    {
+      "id": "pov-investor",
+      "chapter": "POV",
+      "title": "Aap investor ho",
+      "caption": "Chalo, aap phone nikaalte ho, trading app kholte ho. Watchlist mein PhysicsWallah add kiya: ₹145.",
+      "captionSegments": [
+        {
+          "speech": "चलो, आप phone निकालते हो, trading app खोलते हो।",
+          "caption": "Chalo, aap phone nikaalte ho, trading app kholte ho."
+        },
+        {
+          "speech": "Watchlist में PhysicsWallah add किया: one forty five।",
+          "caption": "Watchlist mein PhysicsWallah add kiya: ₹145."
+        }
+      ],
+      "speech": "चलो, आप phone निकालते हो, trading app खोलते हो। Watchlist में PhysicsWallah add किया: one forty five।",
+      "seconds": 5.5,
+      "pauseAfter": 0.2,
+      "visual": "websocket-motion"
+    },
+    {
+      "id": "polling",
+      "chapter": "OPTION 1",
+      "title": "Har second poochna",
+      "caption": "Option one: app har second poochhe, price badla? Lakhon phones, lakhon requests har second. Aur do requests ke beech ka move? Miss.",
+      "captionSegments": [
+        {
+          "speech": "Option one: app हर second पूछे, price बदला?",
+          "caption": "Option one: app har second poochhe, price badla?"
+        },
+        {
+          "speech": "लाखों phones, लाखों requests हर second।",
+          "caption": "Lakhon phones, lakhon requests har second."
+        },
+        {
+          "speech": "और दो requests के बीच का move? Miss।",
+          "caption": "Aur do requests ke beech ka move? Miss."
+        }
+      ],
+      "speech": "Option one: app हर second पूछे, price बदला? लाखों phones, लाखों requests हर second। और दो requests के बीच का move? Miss।",
+      "seconds": 8.5,
+      "pauseAfter": 0.2,
+      "visual": "websocket-motion"
+    },
+    {
+      "id": "handshake",
+      "chapter": "OPTION 2",
+      "title": "Ek baar handshake",
+      "caption": "Option two: WebSocket. App ek baar bolta hai, upgrade karo. Server bolta hai, 101. Ab ek line hamesha khuli hai.",
+      "captionSegments": [
+        {
+          "speech": "Option two: WebSocket।",
+          "caption": "Option two: WebSocket."
+        },
+        {
+          "speech": "App एक बार बोलता है, upgrade करो।",
+          "caption": "App ek baar bolta hai, upgrade karo."
+        },
+        {
+          "speech": "Server बोलता है, one oh one।",
+          "caption": "Server bolta hai, 101."
+        },
+        {
+          "speech": "अब एक line हमेशा खुली है।",
+          "caption": "Ab ek line hamesha khuli hai."
+        }
+      ],
+      "speech": "Option two: WebSocket। App एक बार बोलता है, upgrade करो। Server बोलता है, one oh one। अब एक line हमेशा खुली है।",
+      "seconds": 7.5,
+      "pauseAfter": 0.2,
+      "visual": "websocket-motion"
+    },
+    {
+      "id": "push",
+      "chapter": "PUSH",
+      "title": "Server khud bhejta hai",
+      "caption": "Price badla? Server khud bhejta hai, usi line pe. Ek price update sirf 8 bytes ka. Zerodha ka ek ticker program, lakhon aise connections serve karta hai.",
+      "captionSegments": [
+        {
+          "speech": "Price बदला? Server खुद भेजता है, उसी line पे।",
+          "caption": "Price badla? Server khud bhejta hai, usi line pe."
+        },
+        {
+          "speech": "एक price update सिर्फ eight bytes का।",
+          "caption": "Ek price update sirf 8 bytes ka."
+        },
+        {
+          "speech": "Zerodha का एक ticker program, लाखों ऐसे connections serve करता है।",
+          "caption": "Zerodha ka ek ticker program, lakhon aise connections serve karta hai."
+        }
+      ],
+      "speech": "Price बदला? Server खुद भेजता है, उसी line पे। एक price update सिर्फ eight bytes का। Zerodha का एक ticker program, लाखों ऐसे connections serve करता है।",
+      "seconds": 9,
+      "pauseAfter": 0.2,
+      "visual": "websocket-motion"
+    },
+    {
+      "id": "metro-drop",
+      "chapter": "TWIST",
+      "title": "Network gaya",
+      "caption": "Ab twist. Aap metro mein ho, network gaya. Line toot gayi. Achha app thoda ruk ke dobara connect karta hai, aur stocks phir se subscribe karta hai.",
+      "captionSegments": [
+        {
+          "speech": "अब twist। आप metro में हो, network गया।",
+          "caption": "Ab twist. Aap metro mein ho, network gaya."
+        },
+        {
+          "speech": "Line टूट गई।",
+          "caption": "Line toot gayi."
+        },
+        {
+          "speech": "अच्छा app थोड़ा रुक के दोबारा connect करता है,",
+          "caption": "Achha app thoda ruk ke dobara connect karta hai,"
+        },
+        {
+          "speech": "और stocks फिर से subscribe करता है।",
+          "caption": "aur stocks phir se subscribe karta hai."
+        }
+      ],
+      "speech": "अब twist। आप metro में हो, network गया। Line टूट गई। अच्छा app थोड़ा रुक के दोबारा connect करता है, और stocks फिर से subscribe करता है।",
+      "seconds": 9,
+      "pauseAfter": 0.2,
+      "visual": "websocket-motion"
+    },
+    {
+      "id": "buy-order",
+      "chapter": "BUY",
+      "title": "Order kaise jaata hai",
+      "caption": "Aur Buy dabaya? Kite Connect API mein order normal HTTP request se jaata hai. Order ka update wapas WebSocket pe aata hai.",
+      "captionSegments": [
+        {
+          "speech": "और Buy दबाया?",
+          "caption": "Aur Buy dabaya?"
+        },
+        {
+          "speech": "Kite Connect A P I में order normal H T T P request से जाता है।",
+          "caption": "Kite Connect API mein order normal HTTP request se jaata hai."
+        },
+        {
+          "speech": "Order का update वापस WebSocket पे आता है।",
+          "caption": "Order ka update wapas WebSocket pe aata hai."
+        }
+      ],
+      "speech": "और Buy दबाया? Kite Connect A P I में order normal H T T P request से जाता है। Order का update वापस WebSocket पे आता है।",
+      "seconds": 7.5,
+      "pauseAfter": 0.2,
+      "visual": "websocket-motion"
+    },
+    {
+      "id": "your-call",
+      "chapter": "THE RULE",
+      "title": "Kab kya use karein",
+      "caption": "Rule: dono taraf live baat chahiye, WebSocket. Sirf server se updates, SSE bhi chalega. Ek baar ka kaam, normal HTTP. Aapke phone mein aur kaunsa app live chalta hai? Comment karo, aur follow karo sudoengineer, YouTube aur Instagram pe.",
+      "captionSegments": [
+        {
+          "speech": "Rule: दोनों तरफ live बात चाहिए, WebSocket।",
+          "caption": "Rule: dono taraf live baat chahiye, WebSocket."
+        },
+        {
+          "speech": "सिर्फ server से updates, S S E भी चलेगा।",
+          "caption": "Sirf server se updates, SSE bhi chalega."
+        },
+        {
+          "speech": "एक बार का काम, normal H T T P।",
+          "caption": "Ek baar ka kaam, normal HTTP."
+        },
+        {
+          "speech": "आपके phone में और कौनसा app live चलता है?",
+          "caption": "Aapke phone mein aur kaunsa app live chalta hai?"
+        },
+        {
+          "speech": "Comment करो, और follow करो sudo engineer, YouTube और Instagram पे।",
+          "caption": "Comment karo, aur follow karo sudoengineer, YouTube aur Instagram pe."
+        }
+      ],
+      "speech": "Rule: दोनों तरफ live बात चाहिए, WebSocket। सिर्फ server से updates, S S E भी चलेगा। एक बार का काम, normal H T T P। आपके phone में और कौनसा app live चलता है? Comment करो, और follow करो sudo engineer, YouTube और Instagram पे।",
+      "seconds": 12,
+      "pauseAfter": 1.2,
+      "visual": "websocket-motion"
+    }
+  ]
+}

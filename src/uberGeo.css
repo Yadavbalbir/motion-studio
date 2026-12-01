@@ -1,0 +1,13 @@
+/* Uber geo-sharding Short: clean dark 2D map (visual "uber-geo"). */
+.reel.motion-reel.ub { background: #0b1016; }
+.ub .ub-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.ub .ub-svgtxt { font-family: "Space Grotesk", sans-serif; font-weight: 700; }
+.ub .ub-mono { font-family: "JetBrains Mono", "SF Mono", Menlo, monospace; font-weight: 600; }
+.ub .motion-vignette { background: radial-gradient(ellipse 90% 60% at 50% 50%, transparent 60%, #00000080 100%), linear-gradient(#0b1016f2, #0b101600 22%, #0b101600 78%, #0b1016e6 88%); }
+.ub .ub-src { position: absolute; top: 140px; left: 0; right: 0; text-align: center; font: 700 22px/1 Inter, sans-serif; letter-spacing: 3px; color: #7f8c9b; }
+.ub .ub-note { position: absolute; top: 1462px; left: 0; right: 0; text-align: center; font: 600 18px/1 Inter, sans-serif; letter-spacing: 3px; color: #5d6b7a; }
+.ub .ub-rule { top: 520px; height: 820px; gap: 26px; }
+.ub .ub-rule .ws-rule { background: #141c25; color: #eef2f6; box-shadow: inset 0 0 0 3px #2a3644; font-size: 52px; }
+.ub .ub-pill { margin-top: 30px; background: #3ee08a; color: #0b1016; font-size: 44px; }
+.ub .motion-progress { background: #ffffff1a; }
+.ub .motion-progress i { background: #3ee08a; }

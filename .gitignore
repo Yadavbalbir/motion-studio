@@ -8,3 +8,7 @@ output/
 !.env.example
 .DS_Store
 .models/
+# Third-party screenshots captured with `npm run proof` (credited excerpts used in videos; not redistributed here)
+public/proof/
+# Creator brand assets (avatar for end cards): add your own locally
+public/brand/

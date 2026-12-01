@@ -1,0 +1,251 @@
+{
+  "slug": "ig-feed",
+  "title": "Design Instagram Feed",
+  "topic": "High-level design of an Instagram-style home feed, built box by box",
+  "audience": "Hinglish-speaking developers preparing for system design interviews",
+  "takeaway": "Photos in object storage behind a CDN, fan-out on write into a Redis feed cache, pull for celebrities (hybrid), then rank and shard by user ID.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Amazon S3: What is Amazon S3?",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "supports": "Object storage for files such as photos, addressed by key."
+    },
+    {
+      "title": "Amazon CloudFront: What is a CDN?",
+      "url": "https://aws.amazon.com/what-is/cdn/",
+      "supports": "A CDN caches content at edge locations close to users."
+    },
+    {
+      "title": "Redis lists",
+      "url": "https://redis.io/docs/latest/develop/data-types/lists/",
+      "supports": "Redis lists support pushing items and reading ranges, a common way to keep a timeline of IDs."
+    },
+    {
+      "title": "InfoQ: Timelines at Scale (Twitter, Raffi Krikorian)",
+      "url": "https://www.infoq.com/presentations/Twitter-Timeline-Scalability/",
+      "supports": "Fan-out on write into cached timelines, with high-follower accounts merged at read time instead."
+    },
+    {
+      "title": "Instagram: Instagram Ranking Explained",
+      "url": "https://about.instagram.com/blog/announcements/instagram-ranking-explained",
+      "supports": "Feed order uses signals such as your activity, the post, the person who posted and your history of interacting."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Design Instagram Feed 📱 | System Design Interview (HLD) #shorts",
+    "instagramCaption": "YouTube only. Design Instagram feed: CDN, fan-out on write, Redis feed cache, the celebrity problem and the hybrid fix.",
+    "hashtags": [
+      "#SystemDesign",
+      "#Instagram",
+      "#HLD",
+      "#SystemDesignInterview",
+      "#shorts"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Feed already ready",
+      "caption": "Instagram kholte hi feed ready hai. Par kisne banaya, aur kab? Instagram jaisa feed design karo. Requirements: post karo, follow karo, aur feed fast khule.",
+      "captionSegments": [
+        {
+          "caption": "Instagram kholte hi feed ready hai. Par kisne banaya, aur kab?",
+          "speech": "Instagram खोलते ही feed ready है। पर किसने बनाया, और कब?"
+        },
+        {
+          "caption": "Instagram jaisa feed design karo.",
+          "speech": "Instagram जैसा feed design करो।"
+        },
+        {
+          "caption": "Requirements: post karo, follow karo, aur feed fast khule.",
+          "speech": "रिक्वायरमेंट्स: post करो, follow करो, और feed fast खुले।"
+        }
+      ],
+      "speech": "Instagram खोलते ही feed ready है। पर किसने बनाया, और कब? Instagram जैसा feed design करो। रिक्वायरमेंट्स: post करो, follow करो, और feed fast खुले।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "ig-feed"
+    },
+    {
+      "id": "post",
+      "chapter": "POST",
+      "title": "Photos and posts",
+      "caption": "Sabse pehle, post. Photo object storage mein, jaise S3, aur CDN se serve. Post ki details, user ID, caption, photo URL, posts database mein.",
+      "captionSegments": [
+        {
+          "caption": "Sabse pehle, post. Photo object storage mein, jaise S3, aur CDN se serve.",
+          "speech": "सबसे पहले, post। Photo object storage में, जैसे S three, और C D N से serve।"
+        },
+        {
+          "caption": "Post ki details, user ID, caption, photo URL, posts database mein.",
+          "speech": "Post की details, user I D, caption, photo U R L, posts database में।"
+        }
+      ],
+      "speech": "सबसे पहले, post। Photo object storage में, जैसे S three, और C D N से serve। Post की details, user I D, caption, photo U R L, posts database में।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "ig-feed"
+    },
+    {
+      "id": "pull",
+      "chapter": "FAN-OUT ON READ",
+      "title": "The simple way",
+      "caption": "Ab feed kaise bane? Simple tarika: feed kholte hi, jinko follow karte ho, sabke latest posts lao, merge karo, sort karo. Par 500 follows matlab 500 lookups, har baar. Slow.",
+      "captionSegments": [
+        {
+          "caption": "Ab feed kaise bane? Simple tarika: feed kholte hi,",
+          "speech": "अब feed कैसे बने? Simple तरीका: feed खोलते ही,"
+        },
+        {
+          "caption": "jinko follow karte ho, sabke latest posts lao, merge karo, sort karo.",
+          "speech": "जिनको follow करते हो, सबके latest posts लाओ, merge करो, sort करो।"
+        },
+        {
+          "caption": "Par 500 follows matlab 500 lookups, har baar. Slow.",
+          "speech": "पर five hundred follows मतलब five hundred lookups, हर बार। Slow।"
+        }
+      ],
+      "speech": "अब feed कैसे बने? Simple तरीका: feed खोलते ही, जिनको follow करते हो, सबके latest posts लाओ, merge करो, sort करो। पर five hundred follows मतलब five hundred lookups, हर बार। Slow।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "ig-feed"
+    },
+    {
+      "id": "push",
+      "chapter": "FAN-OUT ON WRITE",
+      "title": "Push into feed caches",
+      "caption": "Better: fan-out on write. Post hote hi ek worker, har follower ki feed cache mein post ID daal deta hai. Redis list. Feed kholo, bas cache padho.",
+      "captionSegments": [
+        {
+          "caption": "Better: fan-out on write.",
+          "speech": "Better: फ़ैन आउट on write।"
+        },
+        {
+          "caption": "Post hote hi ek worker, har follower ki feed cache mein post ID daal deta hai.",
+          "speech": "Post होते ही एक worker, हर follower की feed cache में post I D डाल देता है।"
+        },
+        {
+          "caption": "Redis list. Feed kholo, bas cache padho.",
+          "speech": "रेडिस list। Feed खोलो, बस cache पढ़ो।"
+        }
+      ],
+      "speech": "Better: फ़ैन आउट on write। Post होते ही एक worker, हर follower की feed cache में post I D डाल देता है। रेडिस list। Feed खोलो, बस cache पढ़ो।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "ig-feed"
+    },
+    {
+      "id": "celeb",
+      "chapter": "TWIST",
+      "title": "The celebrity problem",
+      "caption": "Ab twist. Ek celebrity, crores followers, ek post. Matlab crores cache writes, sirf ek post ke liye. Queue jam, fans ko post der se mile.",
+      "captionSegments": [
+        {
+          "caption": "Ab twist. Ek celebrity, crores followers, ek post.",
+          "speech": "अब twist। एक celebrity, करोड़ों followers, एक post।"
+        },
+        {
+          "caption": "Matlab crores cache writes, sirf ek post ke liye.",
+          "speech": "मतलब करोड़ों cache writes, सिर्फ़ एक post के लिए।"
+        },
+        {
+          "caption": "Queue jam, fans ko post der se mile.",
+          "speech": "Queue jam, fans को post देर से मिले।"
+        }
+      ],
+      "speech": "अब twist। एक celebrity, करोड़ों followers, एक post। मतलब करोड़ों cache writes, सिर्फ़ एक post के लिए। Queue jam, fans को post देर से मिले।",
+      "seconds": 6.5,
+      "pauseAfter": 0.25,
+      "visual": "ig-feed"
+    },
+    {
+      "id": "hybrid",
+      "chapter": "HYBRID",
+      "title": "Push plus pull",
+      "caption": "Fix: hybrid. Normal users ke liye push. Celebrities ke liye pull: unke posts feed kholte waqt merge karo. Thodi extra reads, par crores writes bach gaye.",
+      "captionSegments": [
+        {
+          "caption": "Fix: hybrid. Normal users ke liye push.",
+          "speech": "Fix: हाइब्रिड। Normal users के लिए push।"
+        },
+        {
+          "caption": "Celebrities ke liye pull: unke posts feed kholte waqt merge karo.",
+          "speech": "Celebrities के लिए pull: उनके posts feed खोलते वक़्त merge करो।"
+        },
+        {
+          "caption": "Thodi extra reads, par crores writes bach gaye.",
+          "speech": "थोड़ी extra reads, पर करोड़ों writes बच गए।"
+        }
+      ],
+      "speech": "Fix: हाइब्रिड। Normal users के लिए push। Celebrities के लिए pull: उनके posts feed खोलते वक़्त merge करो। थोड़ी extra reads, पर करोड़ों writes बच गए।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "ig-feed"
+    },
+    {
+      "id": "rank",
+      "chapter": "RANKING",
+      "title": "Ranking and shards",
+      "caption": "Phir ranking service: aap kisse zyada interact karte ho, post kitna naya hai, uske hisaab se order. Aur feed cache ko user ID pe shard karo.",
+      "captionSegments": [
+        {
+          "caption": "Phir ranking service: aap kisse zyada interact karte ho,",
+          "speech": "फिर ranking service: आप किससे ज़्यादा interact करते हो,"
+        },
+        {
+          "caption": "post kitna naya hai, uske hisaab se order.",
+          "speech": "post कितना नया है, उसके हिसाब से order।"
+        },
+        {
+          "caption": "Aur feed cache ko user ID pe shard karo.",
+          "speech": "और feed cache को user I D पे shard करो।"
+        }
+      ],
+      "speech": "फिर ranking service: आप किससे ज़्यादा interact करते हो, post कितना नया है, उसके हिसाब से order। और feed cache को user I D पे shard करो।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "ig-feed"
+    },
+    {
+      "id": "rule",
+      "chapter": "RECAP",
+      "title": "Recap and CTA",
+      "caption": "Recap: object storage plus CDN, fan-out on write, celebrities ke liye pull, Redis feed cache. Interview mein yahi diagram banao. Agla kaunsa system design karein? Comment karo, aur subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "Recap: object storage plus CDN, fan-out on write,",
+          "speech": "Recap: object storage plus C D N, fan out on write,"
+        },
+        {
+          "caption": "celebrities ke liye pull, Redis feed cache.",
+          "speech": "celebrities के लिए pull, रेडिस feed cache।"
+        },
+        {
+          "caption": "Interview mein yahi diagram banao.",
+          "speech": "Interview में यही diagram बनाओ।"
+        },
+        {
+          "caption": "Agla kaunsa system design karein? Comment karo, aur subscribe karo.",
+          "speech": "अगला कौनसा system design करें? Comment करो, और subscribe करो।"
+        }
+      ],
+      "speech": "Recap: object storage plus C D N, fan out on write, celebrities के लिए pull, रेडिस feed cache। Interview में यही diagram बनाओ। अगला कौनसा system design करें? Comment करो, और subscribe करो।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "ig-feed"
+    }
+  ]
+}

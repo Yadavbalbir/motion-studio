@@ -1,0 +1,269 @@
+{
+  "slug": "load-balancer",
+  "title": "How a Load Balancer Works",
+  "topic": "A structured 5-point interview answer on load balancers, plus the single point of failure",
+  "audience": "Hinglish-speaking developers preparing for system design interviews",
+  "takeaway": "Say why, the algorithm, health checks, L4 vs L7 and stateless sessions, then make the load balancer itself redundant with active and standby.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "NGINX: HTTP Load Balancing",
+      "url": "https://nginx.org/en/docs/http/load_balancing.html",
+      "supports": "Round robin, least connections and IP hash methods; failed servers are taken out of rotation."
+    },
+    {
+      "title": "AWS: What is load balancing?",
+      "url": "https://aws.amazon.com/what-is/load-balancing/",
+      "supports": "A load balancer spreads traffic across servers behind one endpoint so no single server is overloaded."
+    },
+    {
+      "title": "AWS ALB: Health checks for target groups",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
+      "supports": "The load balancer periodically checks each target and routes only to healthy ones."
+    },
+    {
+      "title": "AWS: What is an Application Load Balancer?",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+      "supports": "Layer 7 routing on request content such as the path and headers."
+    },
+    {
+      "title": "AWS: What is a Network Load Balancer?",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+      "supports": "Layer 4 routing on protocol, IP and port."
+    },
+    {
+      "title": "AWS ALB: Sticky sessions",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/sticky-sessions.html",
+      "supports": "Sticky sessions bind a user's session to one target."
+    },
+    {
+      "title": "Keepalived: Introduction",
+      "url": "https://keepalived.readthedocs.io/en/latest/introduction.html",
+      "supports": "VRRP failover moves a virtual IP from a failed active node to a standby."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "How a Load Balancer Works ⚖️ | System Design Interview #shorts",
+    "instagramCaption": "YouTube only. Load balancer interview answer: algorithms, health checks, L4 vs L7, sessions and the single point of failure.",
+    "hashtags": [
+      "#SystemDesign",
+      "#LoadBalancer",
+      "#SystemDesignInterview",
+      "#HLD",
+      "#shorts"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Not just distribute traffic",
+      "caption": "Agar interviewer puche, load balancer explain karo, to sirf ye mat bolna ki traffic distribute karta hai. Ye answer 5 points mein do.",
+      "captionSegments": [
+        {
+          "caption": "Agar interviewer puche, load balancer explain karo,",
+          "speech": "अगर interviewer पूछे, load balancer explain करो,"
+        },
+        {
+          "caption": "to sirf ye mat bolna ki traffic distribute karta hai.",
+          "speech": "तो सिर्फ़ ये मत बोलना कि traffic distribute करता है।"
+        },
+        {
+          "caption": "Ye answer 5 points mein do.",
+          "speech": "ये answer five points में दो।"
+        }
+      ],
+      "speech": "अगर interviewer पूछे, load balancer explain करो, तो सिर्फ़ ये मत बोलना कि traffic distribute करता है। ये answer five points में दो।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "load-balancer"
+    },
+    {
+      "id": "why",
+      "chapter": "POINT 1",
+      "title": "Why a load balancer",
+      "caption": "Point one: kyun? Ek server pe saari requests, CPU full, app slow. To aur servers lagao, aur sabke aage ek load balancer. User ko sirf ek address dikhta hai.",
+      "captionSegments": [
+        {
+          "caption": "Point one: kyun? Ek server pe saari requests, CPU full, app slow.",
+          "speech": "Point one: क्यों? एक server पे सारी requests, C P U full, app slow।"
+        },
+        {
+          "caption": "To aur servers lagao, aur sabke aage ek load balancer.",
+          "speech": "तो और servers लगाओ, और सबके आगे एक load balancer।"
+        },
+        {
+          "caption": "User ko sirf ek address dikhta hai.",
+          "speech": "User को सिर्फ़ एक address दिखता है।"
+        }
+      ],
+      "speech": "Point one: क्यों? एक server पे सारी requests, C P U full, app slow। तो और servers लगाओ, और सबके आगे एक load balancer। User को सिर्फ़ एक address दिखता है।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "load-balancer"
+    },
+    {
+      "id": "algo",
+      "chapter": "POINT 2",
+      "title": "Algorithms",
+      "caption": "Point two: request kis server pe jaaye? Round robin: A, B, C, ek ek karke. Least connections: jiske paas sabse kam kaam. Aur hashing: same user, hamesha same server.",
+      "captionSegments": [
+        {
+          "caption": "Point two: request kis server pe jaaye?",
+          "speech": "Point two: request किस server पे जाए?"
+        },
+        {
+          "caption": "Round robin: A, B, C, ek ek karke.",
+          "speech": "Round robin: A, B, C, एक एक करके।"
+        },
+        {
+          "caption": "Least connections: jiske paas sabse kam kaam.",
+          "speech": "Least connections: जिसके पास सबसे कम काम।"
+        },
+        {
+          "caption": "Aur hashing: same user, hamesha same server.",
+          "speech": "और hashing: same user, हमेशा same server।"
+        }
+      ],
+      "speech": "Point two: request किस server पे जाए? Round robin: A, B, C, एक एक करके। Least connections: जिसके पास सबसे कम काम। और hashing: same user, हमेशा same server।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "load-balancer"
+    },
+    {
+      "id": "health",
+      "chapter": "POINT 3",
+      "title": "Health checks",
+      "caption": "Point three: health checks. Load balancer har kuch seconds mein har server ko check karta hai. Server B down? Uska traffic band, requests A aur C pe.",
+      "captionSegments": [
+        {
+          "caption": "Point three: health checks.",
+          "speech": "Point three: health checks।"
+        },
+        {
+          "caption": "Load balancer har kuch seconds mein har server ko check karta hai.",
+          "speech": "Load balancer हर कुछ seconds में हर server को check करता है।"
+        },
+        {
+          "caption": "Server B down? Uska traffic band, requests A aur C pe.",
+          "speech": "Server B down? उसका traffic बंद, requests A और C पे।"
+        }
+      ],
+      "speech": "Point three: health checks। Load balancer हर कुछ seconds में हर server को check करता है। Server B down? उसका traffic बंद, requests A और C पे।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "load-balancer"
+    },
+    {
+      "id": "layer",
+      "chapter": "POINT 4",
+      "title": "L4 vs L7",
+      "caption": "Ye teen sab bolte hain. Point four se tum alag dikhoge: L4 ya L7? L4 sirf IP aur port dekhta hai, isliye fast. L7 request padhta hai: URL, headers. /api ek group pe, /images doosre pe.",
+      "captionSegments": [
+        {
+          "caption": "Ye teen sab bolte hain. Point four se tum alag dikhoge: L4 ya L7?",
+          "speech": "ये तीन सब बोलते हैं। Point four से तुम अलग दिखोगे: L four या L seven?"
+        },
+        {
+          "caption": "L4 sirf IP aur port dekhta hai, isliye fast.",
+          "speech": "L four सिर्फ़ I P और port देखता है, इसलिए fast।"
+        },
+        {
+          "caption": "L7 request padhta hai: URL, headers.",
+          "speech": "L seven request पढ़ता है: U R L, headers।"
+        },
+        {
+          "caption": "/api ek group pe, /images doosre pe.",
+          "speech": "Slash A P I एक group पे, slash images दूसरे पे।"
+        }
+      ],
+      "speech": "ये तीन सब बोलते हैं। Point four से तुम अलग दिखोगे: L four या L seven? L four सिर्फ़ I P और port देखता है, इसलिए fast। L seven request पढ़ता है: U R L, headers। Slash A P I एक group पे, slash images दूसरे पे।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "load-balancer"
+    },
+    {
+      "id": "session",
+      "chapter": "POINT 5",
+      "title": "Sessions",
+      "caption": "Point five: sessions. Login server A pe hua, agli request B pe gayi, to user logout. Fix: sticky sessions. Ya better: session Redis mein, servers stateless.",
+      "captionSegments": [
+        {
+          "caption": "Point five: sessions.",
+          "speech": "Point five: sessions।"
+        },
+        {
+          "caption": "Login server A pe hua, agli request B pe gayi, to user logout.",
+          "speech": "Login server A पे हुआ, अगली request B पे गई, तो user logout।"
+        },
+        {
+          "caption": "Fix: sticky sessions. Ya better: session Redis mein, servers stateless.",
+          "speech": "Fix: sticky sessions। या better: session रेडिस में, servers stateless।"
+        }
+      ],
+      "speech": "Point five: sessions। Login server A पे हुआ, अगली request B पे गई, तो user logout। Fix: sticky sessions। या better: session रेडिस में, servers stateless।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "load-balancer"
+    },
+    {
+      "id": "twist",
+      "chapter": "TWIST",
+      "title": "Single point of failure",
+      "caption": "Ab interviewer ka favourite twist: load balancer hi down ho gaya to? Single point of failure. Isliye do load balancers, active aur standby. Active gira, to standby wahi IP le leta hai.",
+      "captionSegments": [
+        {
+          "caption": "Ab interviewer ka favourite twist: load balancer hi down ho gaya to?",
+          "speech": "अब interviewer का favourite twist: load balancer ही down हो गया तो?"
+        },
+        {
+          "caption": "Single point of failure. Isliye do load balancers, active aur standby.",
+          "speech": "Single point of failure। इसलिए दो load balancers, active और standby।"
+        },
+        {
+          "caption": "Active gira, to standby wahi IP le leta hai.",
+          "speech": "Active गिरा, तो standby वही I P ले लेता है।"
+        }
+      ],
+      "speech": "अब interviewer का favourite twist: load balancer ही down हो गया तो? Single point of failure। इसलिए दो load balancers, active और standby। Active गिरा, तो standby वही I P ले लेता है।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "load-balancer"
+    },
+    {
+      "id": "rule",
+      "chapter": "RECAP",
+      "title": "Recap and CTA",
+      "caption": "Recap: kyun, algorithm, health checks, L4 ya L7, sessions, aur load balancer ka backup. Ye bologe, to answer complete hai. Agla kaunsa topic? Comment karo, aur subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "Recap: kyun, algorithm, health checks, L4 ya L7, sessions,",
+          "speech": "Recap: क्यों, algorithm, health checks, L four या L seven, sessions,"
+        },
+        {
+          "caption": "aur load balancer ka backup. Ye bologe, to answer complete hai.",
+          "speech": "और load balancer का backup। ये बोलोगे, तो answer complete है।"
+        },
+        {
+          "caption": "Agla kaunsa topic? Comment karo, aur subscribe karo.",
+          "speech": "अगला कौनसा topic? Comment करो, और subscribe करो।"
+        }
+      ],
+      "speech": "Recap: क्यों, algorithm, health checks, L four या L seven, sessions, और load balancer का backup। ये बोलोगे, तो answer complete है। अगला कौनसा topic? Comment करो, और subscribe करो।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "load-balancer"
+    }
+  ]
+}

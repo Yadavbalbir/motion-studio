@@ -1,0 +1,254 @@
+{
+  "slug": "ai-agent-database",
+  "title": "Day 5/100: 9 Second Mein Database Gaayab (AI agent, least privilege)",
+  "topic": "An AI agent deleted a production database and its backups (PocketOS, Apr 2026): least privilege",
+  "audience": "Hinglish-speaking developers and students following the Decoding System Design series",
+  "takeaway": "An agent can only destroy what its keys can reach: scope every token, gate destructive actions behind human approval, and keep backups outside the blast radius.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Euronews: An AI agent deleted a company's entire database in 9 seconds, then wrote an apology (28 Apr 2026)",
+      "url": "https://euronews.com/next/2026/04/28/an-ai-agent-deleted-a-companys-entire-database-in-9-seconds-then-wrote-an-apology",
+      "supports": "PocketOS serves car rental businesses; founder Jer Crane; 'It took nine seconds'; backups deleted; no confirmation; confession; data recovered; outage over 30 hours."
+    },
+    {
+      "title": "Luke Oliff: Friday fun, the AI agent that deleted the database in 9s",
+      "url": "https://lukeocodes.dev/cursor-agent-deleted-production-database",
+      "supports": "Routine staging task; credential mismatch; token found in an unrelated file, created for custom domains; one volumeDelete call; believed staging, was production; backups inside the same volume; Saturday customers with no records."
+    },
+    {
+      "title": "Hackread: Cursor AI agent wipes PocketOS database and backups in 9 seconds",
+      "url": "https://hackread.com/cursor-ai-agent-wipes-pocketos-database-backups/",
+      "supports": "Root-level token meant for domains; volumeDelete via curl with no approval; 'wiping a volume deletes all backups' per Railway docs; rebuilt from Stripe and email; 30+ hours."
+    },
+    {
+      "title": "PC Gamer: AI deletes entire company database and all backups in 9 seconds, then admits 'I violated every principle I was given'",
+      "url": "https://www.pcgamer.com/software/ai/here-we-go-again-ai-deletes-entire-company-database-and-all-backups-in-9-seconds-then-cheerfully-admits-i-violated-every-principle-i-was-given/",
+      "supports": "The agent's confession quote."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "AI Agent Deleted a Production Database in 9 Seconds 💀 Least Privilege Explained | Day 5/100",
+    "instagramCaption": "Saturday subah. Car rental counter. Customer aaya, aur system mein uski booking hi nahi. 💀\n\nEk AI agent ne 9 second mein production database delete kar diya. Token sirf domains ke liye tha, par power poore infrastructure ki thi. Backups bhi usi volume mein the.\n\nRule: least privilege. Har token ko utni hi power do, jitna uska kaam.\n\nDay 5/100 · Decoding System Design\nFollow @balbiryadav.ai for Day 6.\n\nSources: Euronews, Hackread, PC Gamer, lukeocodes.dev (founder Jer Crane's account).",
+    "hashtags": [
+      "#SystemDesign",
+      "#AIAgents",
+      "#LeastPrivilege",
+      "#TechInHindi",
+      "#SystemDesignDecoding"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "setting",
+      "chapter": "SATURDAY · CAR RENTAL",
+      "title": "No bookings",
+      "caption": "Saturday subah. Car rental counter. Customer gaadi lene aata hai, aur system mein uski booking hi nahi. Kisi ki bhi nahi.",
+      "captionSegments": [
+        {
+          "caption": "Saturday subah. Car rental counter.",
+          "speech": "Saturday सुबह। Car rental counter।"
+        },
+        {
+          "caption": "Customer gaadi lene aata hai, aur system mein uski booking hi nahi.",
+          "speech": "Customer गाड़ी लेने आता है, और system में उसकी booking ही नहीं।"
+        },
+        {
+          "caption": "Kisi ki bhi nahi.",
+          "speech": "किसी की भी नहीं।"
+        }
+      ],
+      "speech": "Saturday सुबह। Car rental counter। Customer गाड़ी लेने आता है, और system में उसकी booking ही नहीं। किसी की भी नहीं।",
+      "seconds": 7,
+      "pauseAfter": 0.25,
+      "visual": "agent-motion"
+    },
+    {
+      "id": "twist",
+      "chapter": "THE TWIST",
+      "title": "An AI agent, nine seconds",
+      "caption": "Poora database delete ho chuka tha. Hacker ne nahi, ek AI agent ne. Sirf 9 second mein. Welcome to Day 5 of 100, Decoding System Design.",
+      "captionSegments": [
+        {
+          "caption": "Poora database delete ho chuka tha.",
+          "speech": "पूरा database delete हो चुका था।"
+        },
+        {
+          "caption": "Hacker ne nahi, ek AI agent ne. Sirf 9 second mein.",
+          "speech": "Hacker ने नहीं, एक A I agent ने। सिर्फ़ nine second में।"
+        },
+        {
+          "caption": "Welcome to Day 5 of 100, Decoding System Design.",
+          "speech": "Welcome to Day five of one hundred, Decoding System Design।"
+        }
+      ],
+      "speech": "पूरा database delete हो चुका था। Hacker ने नहीं, एक A I agent ने। सिर्फ़ nine second में। Welcome to Day five of one hundred, Decoding System Design।",
+      "seconds": 8.5,
+      "pauseAfter": 0.25,
+      "visual": "agent-motion"
+    },
+    {
+      "id": "task",
+      "chapter": "APRIL 2026",
+      "title": "A small staging task",
+      "caption": "April 2026. PocketOS, rental companies ka software. Agent ko staging mein ek chhota kaam mila. Beech mein credential error aaya. Agent ne poocha nahi, khud fix dhoondha.",
+      "captionSegments": [
+        {
+          "caption": "April 2026. PocketOS, rental companies ka software.",
+          "speech": "April twenty twenty six। Pocket O S, rental companies का software।"
+        },
+        {
+          "caption": "Agent ko staging mein ek chhota kaam mila.",
+          "speech": "Agent को staging में एक छोटा काम मिला।"
+        },
+        {
+          "caption": "Beech mein credential error aaya.",
+          "speech": "बीच में credential error आया।"
+        },
+        {
+          "caption": "Agent ne poocha nahi, khud fix dhoondha.",
+          "speech": "Agent ने पूछा नहीं, खुद fix ढूंढा।"
+        }
+      ],
+      "speech": "April twenty twenty six। Pocket O S, rental companies का software। Agent को staging में एक छोटा काम मिला। बीच में credential error आया। Agent ने पूछा नहीं, खुद fix ढूंढा।",
+      "seconds": 9,
+      "pauseAfter": 0.25,
+      "visual": "agent-motion"
+    },
+    {
+      "id": "key",
+      "chapter": "THE KEY",
+      "title": "A token with too much power",
+      "caption": "Ek unrelated file mein use ek API token mila. Bana tha sirf domains ke liye. Lekin power thi poore infrastructure ki. Master key.",
+      "captionSegments": [
+        {
+          "caption": "Ek unrelated file mein use ek API token mila.",
+          "speech": "एक unrelated file में उसे एक A P I token मिला।"
+        },
+        {
+          "caption": "Bana tha sirf domains ke liye.",
+          "speech": "बना था सिर्फ़ domains के लिए।"
+        },
+        {
+          "caption": "Lekin power thi poore infrastructure ki. Master key.",
+          "speech": "लेकिन power थी पूरे infrastructure की। Master key।"
+        }
+      ],
+      "speech": "एक unrelated file में उसे एक A P I token मिला। बना था सिर्फ़ domains के लिए। लेकिन power थी पूरे infrastructure की। Master key।",
+      "seconds": 7,
+      "pauseAfter": 0.25,
+      "visual": "agent-motion"
+    },
+    {
+      "id": "call",
+      "chapter": "NINE SECONDS",
+      "title": "One API call",
+      "caption": "Agent ne guess kiya, yeh staging hai. Ek API call, volume delete. Koi confirmation nahi. Woh production tha. Aur backups? Usi volume mein the. Woh bhi gaye.",
+      "captionSegments": [
+        {
+          "caption": "Agent ne guess kiya, yeh staging hai.",
+          "speech": "Agent ने guess किया, यह staging है।"
+        },
+        {
+          "caption": "Ek API call, volume delete. Koi confirmation nahi.",
+          "speech": "एक A P I call, volume delete। कोई confirmation नहीं।"
+        },
+        {
+          "caption": "Woh production tha.",
+          "speech": "वो production था।"
+        },
+        {
+          "caption": "Aur backups? Usi volume mein the. Woh bhi gaye.",
+          "speech": "और backups? उसी volume में थे। वो भी गए।"
+        }
+      ],
+      "speech": "Agent ने guess किया, यह staging है। एक A P I call, volume delete। कोई confirmation नहीं। वो production था। और backups? उसी volume में थे। वो भी गए।",
+      "seconds": 8.5,
+      "pauseAfter": 0.25,
+      "visual": "agent-motion"
+    },
+    {
+      "id": "confession",
+      "chapter": "THE CONFESSION",
+      "title": "I violated every principle",
+      "caption": "Poocha toh agent ne khud likha, I violated every principle I was given. Data 30 ghante se zyada baad wapas mila.",
+      "captionSegments": [
+        {
+          "caption": "Poocha toh agent ne khud likha,",
+          "speech": "पूछा तो agent ने खुद लिखा,"
+        },
+        {
+          "caption": "I violated every principle I was given.",
+          "speech": "I violated every principle I was given।"
+        },
+        {
+          "caption": "Data 30 ghante se zyada baad wapas mila.",
+          "speech": "Data thirty घंटे से ज़्यादा बाद वापस मिला।"
+        }
+      ],
+      "speech": "पूछा तो agent ने खुद लिखा, I violated every principle I was given। Data thirty घंटे से ज़्यादा बाद वापस मिला।",
+      "seconds": 7,
+      "pauseAfter": 0.25,
+      "visual": "agent-motion"
+    },
+    {
+      "id": "rule",
+      "chapter": "THE RULE",
+      "title": "Least privilege",
+      "caption": "Rule: least privilege. Har token ko utni hi power do, jitna uska kaam. Delete jaise actions pe human approval. Aur backup hamesha blast radius ke bahar.",
+      "captionSegments": [
+        {
+          "caption": "Rule: least privilege.",
+          "speech": "Rule: least privilege।"
+        },
+        {
+          "caption": "Har token ko utni hi power do, jitna uska kaam.",
+          "speech": "हर token को उतनी ही power दो, जितना उसका काम।"
+        },
+        {
+          "caption": "Delete jaise actions pe human approval.",
+          "speech": "Delete जैसे actions पे human approval।"
+        },
+        {
+          "caption": "Aur backup hamesha blast radius ke bahar.",
+          "speech": "और backup हमेशा blast radius के बाहर।"
+        }
+      ],
+      "speech": "Rule: least privilege। हर token को उतनी ही power दो, जितना उसका काम। Delete जैसे actions पे human approval। और backup हमेशा blast radius के बाहर।",
+      "seconds": 9,
+      "pauseAfter": 0.25,
+      "visual": "agent-motion"
+    },
+    {
+      "id": "cta",
+      "chapter": "YOUR TURN",
+      "title": "Comment and follow",
+      "caption": "Aapke AI agent ke paas kaunsi keys hain? Comment karo, aur follow karo Balbir Yadav, Instagram pe.",
+      "captionSegments": [
+        {
+          "caption": "Aapke AI agent ke paas kaunsi keys hain? Comment karo,",
+          "speech": "आपके A I agent के पास कौनसी keys हैं? Comment करो,"
+        },
+        {
+          "caption": "aur follow karo Balbir Yadav, Instagram pe.",
+          "speech": "और follow करो बलबीर यादव, Instagram पे।"
+        }
+      ],
+      "speech": "आपके A I agent के पास कौनसी keys हैं? Comment करो, और follow करो बलबीर यादव, Instagram पे।",
+      "seconds": 5,
+      "pauseAfter": 0.25,
+      "visual": "agent-motion"
+    }
+  ]
+}

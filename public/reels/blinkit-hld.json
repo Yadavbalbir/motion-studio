@@ -1,0 +1,283 @@
+{
+  "slug": "blinkit-hld",
+  "title": "Design Blinkit in 60 Seconds",
+  "topic": "High-level design of a Blinkit-style 10-minute delivery app, built box by box",
+  "audience": "Hinglish-speaking developers preparing for system design interviews",
+  "takeaway": "Dark stores near users, geohash-to-store lookup in a cache, per-store stock with an atomic reserve, a Kafka order event fanned out in parallel, WebSocket tracking, shard by store.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "The GIS Journey at Blinkit (Blinkit blog, 9 Dec 2021)",
+      "url": "https://blinkit.com/blog/gis-journey-blinkit/",
+      "supports": "Store service areas are polygons that split a city across a network of stores."
+    },
+    {
+      "title": "Iris — Merchant Discovery at Grofers (Blinkit blog, 3 Jun 2016)",
+      "url": "https://blinkit.com/blog/iris-merchant-discovery-grofers/",
+      "supports": "Location to cell ID to a cached set of serving stores, precomputed so no computation happens per request."
+    },
+    {
+      "title": "Redis: Transactions and atomic operations",
+      "url": "https://redis.io/docs/latest/develop/interact/transactions/",
+      "supports": "Commands run atomically; the basis for a conditional stock decrement."
+    },
+    {
+      "title": "Apache Kafka: Introduction",
+      "url": "https://kafka.apache.org/intro",
+      "supports": "Events are published once and read independently by many consumer groups."
+    },
+    {
+      "title": "MDN: The WebSocket API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+      "supports": "A two-way connection so the server can push updates without polling."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Design Blinkit in 60 Seconds 🛵 | System Design Interview #shorts",
+    "instagramCaption": "YouTube only. Design Blinkit in 60 seconds: dark stores, geo lookup, atomic stock, Kafka events and sharding.",
+    "hashtags": [
+      "#SystemDesign",
+      "#Blinkit",
+      "#HLD",
+      "#SystemDesignInterview",
+      "#shorts"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Design Blinkit in 60 s",
+      "caption": "Interview mein bola: Blinkit design karo, 10 minute delivery wala. 60 second mein yeh diagram banao. Requirements: user ko paas wale store ka saaman dikhe, order ho, aur das minute mein pahunche. Aur jo item stock mein nahi, woh kabhi bike nahi.",
+      "captionSegments": [
+        {
+          "caption": "Interview mein bola: Blinkit design karo, 10 minute delivery wala.",
+          "speech": "Interview में बोला: Blink it design करो, ten minute delivery वाला।"
+        },
+        {
+          "caption": "60 second mein yeh diagram banao.",
+          "speech": "sixty second में ये diagram बनाओ।"
+        },
+        {
+          "caption": "Requirements: user ko paas wale store ka saaman dikhe,",
+          "speech": "रिक्वायरमेंट्स: user को पास वाले store का सामान दिखे,"
+        },
+        {
+          "caption": "order ho, aur das minute mein pahunche.",
+          "speech": "order हो, और दस minute में पहुँचे।"
+        },
+        {
+          "caption": "Aur jo item stock mein nahi, woh kabhi bike nahi.",
+          "speech": "और जो item stock में नहीं, वो कभी बिके नहीं।"
+        }
+      ],
+      "speech": "Interview में बोला: Blink it design करो, ten minute delivery वाला। sixty second में ये diagram बनाओ। रिक्वायरमेंट्स: user को पास वाले store का सामान दिखे, order हो, और दस minute में पहुँचे। और जो item stock में नहीं, वो कभी बिके नहीं।",
+      "seconds": 12.5,
+      "pauseAfter": 0.25,
+      "visual": "blinkit-hld"
+    },
+    {
+      "id": "stores",
+      "chapter": "DARK STORES",
+      "title": "Many small dark stores",
+      "caption": "Pehla decision: ek bada warehouse nahi. Har area mein chhota dark store, jo sirf do teen kilometre serve kare. Ab system ka kaam: user ko sahi store se jodna.",
+      "captionSegments": [
+        {
+          "caption": "Pehla decision: ek bada warehouse nahi.",
+          "speech": "पहला decision: एक बड़ा warehouse नहीं।"
+        },
+        {
+          "caption": "Har area mein chhota dark store, jo sirf do teen kilometre serve kare.",
+          "speech": "हर area में छोटा dark store, जो सिर्फ़ दो तीन kilometre serve करे।"
+        },
+        {
+          "caption": "Ab system ka kaam: user ko sahi store se jodna.",
+          "speech": "अब system का काम: user को सही store से जोड़ना।"
+        }
+      ],
+      "speech": "पहला decision: एक बड़ा warehouse नहीं। हर area में छोटा dark store, जो सिर्फ़ दो तीन kilometre serve करे। अब system का काम: user को सही store से जोड़ना।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "blinkit-hld"
+    },
+    {
+      "id": "geo",
+      "chapter": "SERVICEABILITY",
+      "title": "Location to store",
+      "caption": "Serviceability service: location ko geohash cell mein badlo. Cell se store ka mapping, Redis cache mein. Ek lookup, aur store mil gaya. Catalog service per store chalta hai. Same app, par do mohallon ka catalog alag. Stock count Redis mein fast read ke liye, asli record database mein.",
+      "captionSegments": [
+        {
+          "caption": "Serviceability service: location ko geohash cell mein badlo.",
+          "speech": "Serviceability service: location को geo hash cell में बदलो।"
+        },
+        {
+          "caption": "Cell se store ka mapping, Redis cache mein.",
+          "speech": "Cell से store का mapping, Redis cache में।"
+        },
+        {
+          "caption": "Ek lookup, aur store mil gaya.",
+          "speech": "एक lookup, और store मिल गया।"
+        },
+        {
+          "caption": "Catalog service per store chalta hai.",
+          "speech": "Catalog service per store चलता है।"
+        },
+        {
+          "caption": "Same app, par do mohallon ka catalog alag.",
+          "speech": "Same app, पर दो मोहल्लों का catalog अलग।"
+        },
+        {
+          "caption": "Stock count Redis mein fast read ke liye, asli record database mein.",
+          "speech": "Stock count Redis में fast read के लिए, असली record database में।"
+        }
+      ],
+      "speech": "Serviceability service: location को geo hash cell में बदलो। Cell से store का mapping, Redis cache में। एक lookup, और store मिल गया। Catalog service per store चलता है। Same app, पर दो मोहल्लों का catalog अलग। Stock count Redis में fast read के लिए, असली record database में।",
+      "seconds": 15.5,
+      "pauseAfter": 0.25,
+      "visual": "blinkit-hld"
+    },
+    {
+      "id": "race",
+      "chapter": "TWIST",
+      "title": "The last milk packet",
+      "caption": "Ab twist. Store mein last ek doodh ka packet. Do log, same second, checkout karte hain. Dono ko confirm mila, toh ek order cancel. Yeh hai overselling.",
+      "captionSegments": [
+        {
+          "caption": "Ab twist. Store mein last ek doodh ka packet.",
+          "speech": "अब twist। Store में last एक दूध का packet।"
+        },
+        {
+          "caption": "Do log, same second, checkout karte hain.",
+          "speech": "दो लोग, same second, checkout करते हैं।"
+        },
+        {
+          "caption": "Dono ko confirm mila, toh ek order cancel. Yeh hai overselling.",
+          "speech": "दोनों को confirm मिला, तो एक order cancel। ये है overselling।"
+        }
+      ],
+      "speech": "अब twist। Store में last एक दूध का packet। दो लोग, same second, checkout करते हैं। दोनों को confirm मिला, तो एक order cancel। ये है overselling।",
+      "seconds": 8.5,
+      "pauseAfter": 0.25,
+      "visual": "blinkit-hld"
+    },
+    {
+      "id": "atomic",
+      "chapter": "ATOMIC",
+      "title": "Atomic reserve",
+      "caption": "Fix: Order service checkout pe atomic reserve karta hai. Stock tabhi ghate, jab zero se zyada ho. Ek jeetega, doosre ko turant out of stock. Payment fail, toh stock release.",
+      "captionSegments": [
+        {
+          "caption": "Fix: Order service checkout pe atomic reserve karta hai.",
+          "speech": "Fix: Order service checkout पे atomic reserve करता है।"
+        },
+        {
+          "caption": "Stock tabhi ghate, jab zero se zyada ho.",
+          "speech": "Stock तभी घटे, जब zero से ज़्यादा हो।"
+        },
+        {
+          "caption": "Ek jeetega, doosre ko turant out of stock.",
+          "speech": "एक जीतेगा, दूसरे को तुरंत out of stock।"
+        },
+        {
+          "caption": "Payment fail, toh stock release.",
+          "speech": "Payment fail, तो stock release।"
+        }
+      ],
+      "speech": "Fix: Order service checkout पे atomic reserve करता है। Stock तभी घटे, जब zero से ज़्यादा हो। एक जीतेगा, दूसरे को तुरंत out of stock। Payment fail, तो stock release।",
+      "seconds": 9.5,
+      "pauseAfter": 0.25,
+      "visual": "blinkit-hld"
+    },
+    {
+      "id": "events",
+      "chapter": "EVENTS",
+      "title": "Kafka fan-out",
+      "caption": "Order confirm hote hi Kafka pe ek event. Picker app, rider dispatch, notification, teeno parallel mein. Picker pack kar raha hota hai, tab tak rider assign.",
+      "captionSegments": [
+        {
+          "caption": "Order confirm hote hi Kafka pe ek event.",
+          "speech": "Order confirm होते ही Kafka पे एक event।"
+        },
+        {
+          "caption": "Picker app, rider dispatch, notification, teeno parallel mein.",
+          "speech": "पिकर app, rider dispatch, notification, तीनों parallel में।"
+        },
+        {
+          "caption": "Picker pack kar raha hota hai, tab tak rider assign.",
+          "speech": "पिकर pack कर रहा होता है, तब तक rider assign।"
+        }
+      ],
+      "speech": "Order confirm होते ही Kafka पे एक event। पिकर app, rider dispatch, notification, तीनों parallel में। पिकर pack कर रहा होता है, तब तक rider assign।",
+      "seconds": 8.5,
+      "pauseAfter": 0.25,
+      "visual": "blinkit-hld"
+    },
+    {
+      "id": "track",
+      "chapter": "TRACKING",
+      "title": "Live tracking",
+      "caption": "Rider ka phone har kuch second mein location bhejta hai. Customer ko WebSocket pe live map. Baar baar poochna nahi, seedha push. Scale ke liye, data store ID pe shard karo. Party night pe ek area mein spike aaye, toh sirf uska shard busy.",
+      "captionSegments": [
+        {
+          "caption": "Rider ka phone har kuch second mein location bhejta hai.",
+          "speech": "Rider का phone हर कुछ second में location भेजता है।"
+        },
+        {
+          "caption": "Customer ko WebSocket pe live map.",
+          "speech": "Customer को Web Socket पे live map।"
+        },
+        {
+          "caption": "Baar baar poochna nahi, seedha push.",
+          "speech": "बार बार पूछना नहीं, सीधा push।"
+        },
+        {
+          "caption": "Scale ke liye, data store ID pe shard karo.",
+          "speech": "Scale के लिए, data store I D पे shard करो।"
+        },
+        {
+          "caption": "Party night pe ek area mein spike aaye, toh sirf uska shard busy.",
+          "speech": "Party night पे एक area में spike आए, तो सिर्फ़ उसका shard busy।"
+        }
+      ],
+      "speech": "Rider का phone हर कुछ second में location भेजता है। Customer को Web Socket पे live map। बार बार पूछना नहीं, सीधा push। Scale के लिए, data store I D पे shard करो। Party night पे एक area में spike आए, तो सिर्फ़ उसका shard busy।",
+      "seconds": 13.5,
+      "pauseAfter": 0.25,
+      "visual": "blinkit-hld"
+    },
+    {
+      "id": "rule",
+      "chapter": "RECAP",
+      "title": "Recap and CTA",
+      "caption": "Recap: dark store, geo lookup, atomic stock, event queue, shard by store. Interview mein yahi diagram banao. Agla kaunsa system design karein? Comment karo, aur subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "Recap: dark store, geo lookup, atomic stock, event queue, shard by store.",
+          "speech": "Recap: dark store, geo lookup, atomic stock, event queue, shard by store।"
+        },
+        {
+          "caption": "Interview mein yahi diagram banao.",
+          "speech": "Interview में यही diagram बनाओ।"
+        },
+        {
+          "caption": "Agla kaunsa system design karein? Comment karo, aur subscribe karo.",
+          "speech": "अगला कौनसा system design करें? Comment करो, और subscribe करो।"
+        }
+      ],
+      "speech": "Recap: dark store, geo lookup, atomic stock, event queue, shard by store। Interview में यही diagram बनाओ। अगला कौनसा system design करें? Comment करो, और subscribe करो।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "blinkit-hld"
+    }
+  ]
+}

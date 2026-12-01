@@ -4,9 +4,12 @@ Read README.md and `.github/skills/motion-reel/SKILL.md` before creating or
 modifying reels. When the user gives only a topic, follow the skill end to end.
 When asked for a reel without a topic, choose a useful engineering topic.
 
-- Purpose: accurate, high-quality engineering explainers in Hinglish, using
-  original 3D motion graphics. Deliver vertical 1080×1920 masters for YouTube
-  Shorts and Instagram Reels.
+- Purpose: accurate, high-quality engineering explainers, using original 3D
+  motion graphics or 2D animated diagrams. Deliver vertical 1080×1920 masters
+  for YouTube Shorts and Instagram Reels, and 1920×1080 long-form YouTube
+  videos (`format: "long"`, see `.github/skills/motion-reel/long-form-2d.md`).
+- Visuals: suggest a beat-by-beat 2D animated visual plan with the script and
+  build only after the user agrees.
 - Voice: Sarvam Shubh (`shubh_enhi_companion`, `bulbul:v4-flash`).
   - Use free or trial credits only: no paid top-ups, no automatic retries.
   - Never persist credentials in files.
@@ -22,6 +25,9 @@ When asked for a reel without a topic, choose a useful engineering topic.
   credits.
 - Facts: check claims against authoritative sources and include limitations.
   Never invent performance numbers.
+  For real stories, show short, credited cutouts of the sources
+  (`npm run proof`, `ProofCard`), as described in
+  `.github/skills/motion-reel/public-sources.md`.
 - Visuals: no brand logos or real card or account details; label illustrative
   props as illustrative.
 - Previews: keep silent previews and narrated reels clearly distinguished.

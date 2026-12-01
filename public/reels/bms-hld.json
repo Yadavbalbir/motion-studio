@@ -1,0 +1,247 @@
+{
+  "slug": "bms-hld",
+  "title": "Design BookMyShow",
+  "topic": "High-level design of a BookMyShow-style ticketing app, built box by box",
+  "audience": "Hinglish-speaking developers preparing for system design interviews",
+  "takeaway": "Cache the reads, a waiting room for the spike, a Redis seat hold with a TTL, a unique constraint plus an idempotent payment at confirm, Kafka for side effects, shard by show.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Redis SET command (NX and EX options)",
+      "url": "https://redis.io/docs/latest/commands/set/",
+      "supports": "SET with NX only sets the key if it does not exist; EX sets an expiry in seconds."
+    },
+    {
+      "title": "PostgreSQL: Unique constraints",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "supports": "A unique constraint on (show_id, seat_id) rejects a second row for the same seat."
+    },
+    {
+      "title": "Stripe API: Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "supports": "Retrying with the same idempotency key returns the first result instead of charging again."
+    },
+    {
+      "title": "Apache Kafka: Introduction",
+      "url": "https://kafka.apache.org/intro",
+      "supports": "Events are published once and read independently by many consumers."
+    },
+    {
+      "title": "Cloudflare Waiting Room",
+      "url": "https://developers.cloudflare.com/waiting-room/",
+      "supports": "A virtual waiting room queues excess visitors and lets them in at a set rate during traffic spikes."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Design BookMyShow 🎟️ | System Design Interview (HLD) #shorts",
+    "instagramCaption": "YouTube only. Design BookMyShow: cache, waiting room, Redis seat hold with TTL, unique constraint and Kafka.",
+    "hashtags": [
+      "#SystemDesign",
+      "#BookMyShow",
+      "#HLD",
+      "#SystemDesignInterview",
+      "#shorts"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Ticket rush",
+      "caption": "Coldplay ke tickets 12 baje khulte hain. Lakhs log, same seats. BookMyShow jaisa system design karo. Requirements: seat chuno, pay karo, aur ek seat kabhi do logon ko nahi.",
+      "captionSegments": [
+        {
+          "caption": "Coldplay ke tickets 12 baje khulte hain. Lakhs log, same seats.",
+          "speech": "Coldplay के tickets twelve बजे खुलते हैं। लाखों लोग, same seats।"
+        },
+        {
+          "caption": "BookMyShow jaisa system design karo.",
+          "speech": "Book My Show जैसा system design करो।"
+        },
+        {
+          "caption": "Requirements: seat chuno, pay karo, aur ek seat kabhi do logon ko nahi.",
+          "speech": "रिक्वायरमेंट्स: seat चुनो, pay करो, और एक seat कभी दो लोगों को नहीं।"
+        }
+      ],
+      "speech": "Coldplay के tickets twelve बजे खुलते हैं। लाखों लोग, same seats। Book My Show जैसा system design करो। रिक्वायरमेंट्स: seat चुनो, pay करो, और एक seat कभी दो लोगों को नहीं।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "bms-hld"
+    },
+    {
+      "id": "reads",
+      "chapter": "READS",
+      "title": "Cache the reads",
+      "caption": "Sabse pehle, reads. Shows aur seat map baar baar padhe jaate hain, badalte kam hain. Toh CDN aur Redis cache se serve karo.",
+      "captionSegments": [
+        {
+          "caption": "Sabse pehle, reads. Shows aur seat map baar baar padhe jaate hain, badalte kam hain.",
+          "speech": "सबसे पहले, reads। Shows और seat map बार बार पढ़े जाते हैं, बदलते कम हैं।"
+        },
+        {
+          "caption": "Toh CDN aur Redis cache se serve karo.",
+          "speech": "तो C D N और Redis cache से serve करो।"
+        }
+      ],
+      "speech": "सबसे पहले, reads। Shows और seat map बार बार पढ़े जाते हैं, बदलते कम हैं। तो C D N और Redis cache से serve करो।",
+      "seconds": 6.0,
+      "pauseAfter": 0.25,
+      "visual": "bms-hld"
+    },
+    {
+      "id": "queue",
+      "chapter": "WAITING ROOM",
+      "title": "Waiting room",
+      "caption": "Ab 12 baje ka spike. Sabko seedha andar mat aane do. Virtual waiting room: queue mein token, aur har second sirf utne log andar, jitne system handle kar sake.",
+      "captionSegments": [
+        {
+          "caption": "Ab 12 baje ka spike. Sabko seedha andar mat aane do.",
+          "speech": "अब twelve बजे का spike। सबको सीधा अंदर मत आने दो।"
+        },
+        {
+          "caption": "Virtual waiting room: queue mein token,",
+          "speech": "Virtual waiting room: queue में token,"
+        },
+        {
+          "caption": "aur har second sirf utne log andar, jitne system handle kar sake.",
+          "speech": "और हर second सिर्फ़ उतने लोग अंदर, जितने system handle कर सके।"
+        }
+      ],
+      "speech": "अब twelve बजे का spike। सबको सीधा अंदर मत आने दो। Virtual waiting room: queue में token, और हर second सिर्फ़ उतने लोग अंदर, जितने system handle कर सके।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "bms-hld"
+    },
+    {
+      "id": "race",
+      "chapter": "TWIST",
+      "title": "Same seat, same second",
+      "caption": "Ab twist. Do log, same second, seat A12 pe click. Dono ko seat free dikhi, dono ne book kiya. Result: ek seat, do tickets.",
+      "captionSegments": [
+        {
+          "caption": "Ab twist. Do log, same second, seat A12 pe click.",
+          "speech": "अब twist। दो लोग, same second, seat A twelve पे click।"
+        },
+        {
+          "caption": "Dono ko seat free dikhi, dono ne book kiya.",
+          "speech": "दोनों को seat free दिखी, दोनों ने book किया।"
+        },
+        {
+          "caption": "Result: ek seat, do tickets.",
+          "speech": "Result: एक seat, दो tickets।"
+        }
+      ],
+      "speech": "अब twist। दो लोग, same second, seat A twelve पे click। दोनों को seat free दिखी, दोनों ने book किया। Result: एक seat, दो tickets।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "bms-hld"
+    },
+    {
+      "id": "hold",
+      "chapter": "SEAT HOLD",
+      "title": "Redis seat hold",
+      "caption": "Fix: Redis mein seat hold. SET NX, matlab key tabhi bane jab pehle se na ho. Pehla jeetega, doosre ko seat taken. Hold pe 10 minute ka TTL, pay nahi kiya toh seat free.",
+      "captionSegments": [
+        {
+          "caption": "Fix: Redis mein seat hold.",
+          "speech": "Fix: रेडिस में seat hold।"
+        },
+        {
+          "caption": "SET NX, matlab key tabhi bane jab pehle se na ho.",
+          "speech": "SET N X, मतलब key तभी बने जब पहले से ना हो।"
+        },
+        {
+          "caption": "Pehla jeetega, doosre ko seat taken.",
+          "speech": "पहला जीतेगा, दूसरे को seat taken।"
+        },
+        {
+          "caption": "Hold pe 10 minute ka TTL, pay nahi kiya toh seat free.",
+          "speech": "Hold पे ten minute का T T L, pay नहीं किया तो seat free।"
+        }
+      ],
+      "speech": "Fix: रेडिस में seat hold। SET N X, मतलब key तभी बने जब पहले से ना हो। पहला जीतेगा, दूसरे को seat taken। Hold पे ten minute का T T L, pay नहीं किया तो seat free।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "bms-hld"
+    },
+    {
+      "id": "pay",
+      "chapter": "CONFIRM",
+      "title": "Confirm and pay",
+      "caption": "Payment success pe booking database mein confirm, show ID plus seat ID pe unique constraint. Payment retry pe idempotency key, taaki paisa do baar na kate.",
+      "captionSegments": [
+        {
+          "caption": "Payment success pe booking database mein confirm,",
+          "speech": "Payment success पे booking database में confirm,"
+        },
+        {
+          "caption": "show ID plus seat ID pe unique constraint.",
+          "speech": "show I D plus seat I D पे unique constraint।"
+        },
+        {
+          "caption": "Payment retry pe idempotency key, taaki paisa do baar na kate.",
+          "speech": "Payment retry पे idem potency key, ताकि पैसा दो बार ना कटे।"
+        }
+      ],
+      "speech": "Payment success पे booking database में confirm, show I D plus seat I D पे unique constraint। Payment retry पे idem potency key, ताकि पैसा दो बार ना कटे।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "bms-hld"
+    },
+    {
+      "id": "events",
+      "chapter": "EVENTS",
+      "title": "Kafka and shards",
+      "caption": "Phir Kafka event: ticket QR, SMS, email, sab parallel. Scale ke liye show ID pe shard karo.",
+      "captionSegments": [
+        {
+          "caption": "Phir Kafka event: ticket QR, SMS, email, sab parallel.",
+          "speech": "फिर Kafka event: ticket Q R, S M S, email, सब parallel।"
+        },
+        {
+          "caption": "Scale ke liye show ID pe shard karo.",
+          "speech": "Scale के लिए show I D पे shard करो।"
+        }
+      ],
+      "speech": "फिर Kafka event: ticket Q R, S M S, email, सब parallel। Scale के लिए show I D पे shard करो।",
+      "seconds": 5.5,
+      "pauseAfter": 0.25,
+      "visual": "bms-hld"
+    },
+    {
+      "id": "rule",
+      "chapter": "RECAP",
+      "title": "Recap and CTA",
+      "caption": "Recap: cache, waiting room, Redis lock with TTL, unique constraint, Kafka. Interview mein yahi diagram banao. Agla kaunsa system design karein? Comment karo, aur subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "Recap: cache, waiting room, Redis lock with TTL, unique constraint, Kafka.",
+          "speech": "Recap: cache, waiting room, Redis lock with T T L, unique constraint, Kafka।"
+        },
+        {
+          "caption": "Interview mein yahi diagram banao.",
+          "speech": "Interview में यही diagram बनाओ।"
+        },
+        {
+          "caption": "Agla kaunsa system design karein? Comment karo, aur subscribe karo.",
+          "speech": "अगला कौनसा system design करें? Comment करो, और subscribe करो।"
+        }
+      ],
+      "speech": "Recap: cache, waiting room, Redis lock with T T L, unique constraint, Kafka। Interview में यही diagram बनाओ। अगला कौनसा system design करें? Comment करो, और subscribe करो।",
+      "seconds": 8.5,
+      "pauseAfter": 0.25,
+      "visual": "bms-hld"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+/* Distributed systems (Day 1) motion reel shots; shared motion styles live in src/motion/motion.css. */
+.ds-motion .motion-kinetic strong { font: 700 112px/1.02 "Space Grotesk", sans-serif; letter-spacing: -4px; }
+.ds-motion .motion-kinetic em { font: italic 400 1.05em/1 Georgia, serif; color: #cd5137; letter-spacing: -2px; }
+.ds-motion .motion-kinetic small { margin-bottom: 8px; }
+.motion-dark.ds-motion .motion-kinetic { color: #f3f0e4; }
+.motion-dark.ds-motion .motion-kinetic small { color: #ffb27e; }
+.motion-dark.ds-motion .motion-kinetic em { color: #ffb27e; }
+.ds-count { font: 700 200px/1 "Space Grotesk", sans-serif !important; letter-spacing: -8px !important; font-variant-numeric: tabular-nums; color: #cd5137; }
+.ds-hook .motion-pill { font-size: 32px; }
+.ds-orange { background: #cd5137; }
+.ds-red-pill { background: #c64a32; }
+.ds-big-pill { margin: 0 0 18px; padding: 22px 56px; font-size: 92px; letter-spacing: -2px; }
+.ds-stamp {
+  display: inline-block;
+  padding: 18px 46px 22px;
+  border: 12px solid #247b69;
+  border-radius: 26px;
+  color: #247b69;
+  font: 700 128px/1 "Space Grotesk", sans-serif;
+  letter-spacing: -4px;
+  transform: rotate(-4deg);
+  background: #f6efe1e6;
+}
+.ds-tag small { margin-top: 26px; }
+.ds-red { border-color: #c64a32; color: #c64a32; font-size: 116px; }
+.ds-crash small { margin-top: 26px; }
+.ds-clock { font: 700 170px/1 "Space Grotesk", monospace !important; letter-spacing: -6px !important; color: #202d32; }
+.ds-arrow { font-style: normal; color: #cd5137; }
+.ds-chips { display: flex; gap: 22px; margin-top: 26px; }
+.ds-chip { padding: 22px 34px; border-radius: 24px; color: #f6efe1; font: 700 72px/1 "Space Grotesk", sans-serif; letter-spacing: -2px; box-shadow: 0 14px 30px #3b2a1226; }
+.ds-chip-0 { background: #247b69; }
+.ds-chip-1 { background: #cd5137; }
+.ds-chip-2 { background: #b8862d; }
+.ds-congrats strong { font-size: 104px !important; }
+.ds-boss .motion-word { font: 700 170px/1 "Space Grotesk", sans-serif; letter-spacing: -6px; color: #ff8a5c; }
+.ds-lost strong { display: flex; gap: 30px; font-size: 104px !important; }
+.ds-lost strong span { display: inline-block; }
+.ds-choice { flex-direction: row; gap: 22px; }
+.ds-choice em { font: italic 400 76px/1 Georgia, serif !important; color: #f3f0e4 !important; }
+.ds-tag.ds-teal, .ds-tag.ds-orange { display: inline-block; padding: 12px 28px 16px; border-radius: 26px; color: #f6efe1; font: 700 80px/1 "Space Grotesk", sans-serif; letter-spacing: -3px; white-space: nowrap; }
+.ds-tag.ds-teal { background: #247b69; }
+.ds-dim { opacity: .35 !important; filter: saturate(.4); }
+.ds-cap .motion-word { font: 700 220px/.9 "Space Grotesk", sans-serif; letter-spacing: -8px; color: #9ff3d9; }
+.ds-cap p { margin: 22px 0 0; font: 600 52px/1.1 Inter, sans-serif; color: #f3f0e4; }
+.ds-cap p i { color: #ffb27e; }
+.ds-rule strong { font-size: 92px !important; line-height: 1.08 !important; }
+.ds-endcard { color: #202d32; }
+.ds-endcard small { color: #cd5137; }
+.ds-endcard strong { font-size: 96px; }
+.ds-endcard em { color: #cd5137; }
+.ds-cta { display: flex; gap: 20px; }
+.ds-endcard .motion-pill { background: #247b69; color: #f6efe1; }
+.ds-endcard .ds-orange { background: #cd5137; }
+.ds-note {
+  position: absolute;
+  left: 80px;
+  top: 1440px;
+  width: 920px;
+  text-align: center;
+  font: 600 22px/1 Inter, sans-serif;
+  letter-spacing: 3px;
+  color: #6f6a5e;
+}
+.motion-dark .ds-note { color: #9fb2ad; }
+
+/* Full-screen series card (Day N / 100). */
+.ds-series { position: absolute; inset: 0; overflow: hidden; }
+.ds-band { position: absolute; inset: 0; display: block; }
+.ds-band-amber { background: #eaa23c; }
+.ds-band-teal { background: #247b69; }
+.ds-band-ink { background: #14211f; }
+.ds-series-body { position: absolute; left: 80px; right: 80px; top: 280px; height: 1120px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f6efe1; text-align: center; }
+.ds-series-body small { font: 600 34px/1 "Space Grotesk", sans-serif; letter-spacing: 10px; color: #eaa23c; }
+.ds-day { display: flex; align-items: baseline; gap: 26px; margin: 18px 0 6px; }
+.ds-day span { font: 700 64px/1 "Space Grotesk", sans-serif; letter-spacing: 8px; color: #9fb2ad; }
+.ds-day b { font: 700 430px/.9 "Space Grotesk", sans-serif; letter-spacing: -20px; color: #f6efe1; }
+.ds-day em { font: italic 400 100px/1 Georgia, serif; color: #eaa23c; }
+.ds-dots { display: grid; grid-template-columns: repeat(20, 22px); gap: 12px; margin-top: 34px; }
+.ds-dots i { display: block; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #3a4b48; box-sizing: border-box; }
+.ds-dots i.ds-dot-on { background: #eaa23c; border-color: #eaa23c; box-shadow: 0 0 18px #eaa23c88; }
+.ds-series-body p { margin: 48px 0 0; font: 600 40px/1 Inter, sans-serif; letter-spacing: 1px; color: #f6efe1; }
+
+/* Closing profile card. */
+.ds-profile { position: absolute; inset: 0; box-sizing: border-box; padding: 210px 90px 0; display: flex; flex-direction: column; align-items: center; text-align: center; background: #f6efe1; color: #202d32; }
+.ds-profile > small { font: 600 32px/1 "Space Grotesk", sans-serif; letter-spacing: 8px; color: #cd5137; }
+.ds-profile > strong { margin-top: 18px; font: 700 88px/1.02 "Space Grotesk", sans-serif; letter-spacing: -3px; white-space: nowrap; }
+.ds-profile > strong em { font: italic 400 1.05em/1 Georgia, serif; color: #cd5137; }
+.ds-comment { margin-top: 30px; padding: 16px 36px; border-radius: 999px; background: #202d32; color: #f6efe1; font: 700 40px/1.1 "Space Grotesk", sans-serif; }
+.ds-profile-row { margin-top: 70px; width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 40px; padding: 40px 44px; border-radius: 40px; background: #fffdf8; box-shadow: 0 24px 50px #3b2a121a; text-align: left; }
+.ds-profile-row img { width: 220px; height: 220px; flex: none; border-radius: 50%; border: 8px solid #eaa23c; object-fit: cover; }
+.ds-profile-row b { display: block; font: 700 62px/1.05 "Space Grotesk", sans-serif; letter-spacing: -2px; }
+.ds-profile-row span { display: block; margin-top: 10px; font: 500 34px/1.2 Inter, sans-serif; color: #5d6863; }
+.ds-profile-row p { margin: 14px 0 0; font: 600 34px/1.2 Inter, sans-serif; color: #202d32; }
+.ds-handles { margin-top: 26px; width: 100%; display: flex; gap: 20px; }
+.ds-handles span { flex: 1; padding: 18px 0 20px; border-radius: 24px; background: #fffdf8; box-shadow: 0 12px 30px #3b2a1214; font: 700 36px/1.1 "Space Grotesk", sans-serif; letter-spacing: -1px; color: #202d32; }
+.ds-handles small { display: block; margin-bottom: 8px; font: 600 22px/1 "Space Grotesk", sans-serif; letter-spacing: 5px; color: #cd5137; }
+.ds-follow { margin-top: 26px; width: 100%; box-sizing: border-box; padding: 30px 0; border-radius: 28px; background: #247b69; color: #fff; font: 700 56px/1 "Space Grotesk", sans-serif; }
+.ds-next { margin-top: 30px; font: 600 26px/1 "Space Grotesk", sans-serif; letter-spacing: 6px; color: #8a7a5c; }

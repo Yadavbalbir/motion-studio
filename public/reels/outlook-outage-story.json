@@ -1,0 +1,333 @@
+{
+  "slug": "outlook-outage-story",
+  "title": "Outlook Went Down Worldwide: The Full Story and the Fix",
+  "topic": "The 12 Nov 2026 Microsoft 365 outage: cascading failure, the failed restarts and the five-step fix",
+  "audience": "Hinglish-speaking developers and students following the Decoding System Design series",
+  "takeaway": "A months-old update, lost capacity, a Teams failover and peak load toppled gateway servers; load balancing spread it; a revert applied in groups fixed it.",
+  "format": "explainer",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Microsoft 365 Post Incident Report, EX1550543 / MO1550821 (final, 20 Nov 2026)",
+      "url": "https://tianyin.github.io/misc/pir_microsoft_365_11-12-2026.pdf",
+      "supports": "14% capacity in routine maintenance; Teams failover after a US East routing issue; newer high-core servers only; load spread over fewer servers, then other regions; 80%+ down; queued traffic; revert; five-step recovery in groups; next steps."
+    },
+    {
+      "title": "Microsoft 365 Preliminary Post Incident Report (15 Nov 2026)",
+      "url": "https://next.ink/wp-content/uploads/2026/11/PostIncidentReport.pdf",
+      "supports": "UTC timeline; failed attempts (health checks, more capacity); regions in business hours recovered first."
+    },
+    {
+      "title": "BleepingComputer: Microsoft says months-old bug caused global Microsoft 365 outage",
+      "url": "https://bleepingcomputer.com/news/microsoft/microsoft-says-months-old-bug-caused-global-microsoft-365-outage",
+      "supports": "Outage began about 11:20 AM ET on 12 Nov; impact ended 13 Nov."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Outlook Went Down Worldwide 💀 How One Bug Took Out 80% of Servers",
+    "instagramCaption": "12 November. Lakhon log Outlook kholte hain, aur inbox khulta hi nahi. 💀\n\nEk bug July se chupa tha. Teams ka traffic aaya, 14% servers pehle se band, aur servers domino ki tarah gire: cascading failure.\n\nRule: failover kaafi nahi. Load shedding karo, servers dheere wapas lao.\n\nFollow @balbiryadav.ai.\n\nSources: Microsoft preliminary PIR via The Register and BleepingComputer; TechRepublic (Downdetector).",
+    "hashtags": [
+      "#SystemDesign",
+      "#Outlook",
+      "#Microsoft365",
+      "#TechInHindi",
+      "#CascadingFailure"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "setting",
+      "chapter": "12 NOV 2026",
+      "title": "Nothing loads",
+      "caption": "Office pahunch ke log apna Outlook kholte hain… aur kuch bhi load nahi hota. Refresh. Phir refresh. Kuch nahi. Na mail, na calendar. Aur yeh kisi ek office mein nahi, poori duniya mein ho raha tha. Lagbhag ek poora din.",
+      "captionSegments": [
+        {
+          "caption": "Office pahunch ke log apna Outlook kholte hain…",
+          "speech": "Office पहुँच के लोग अपना Outlook खोलते हैं…"
+        },
+        {
+          "caption": "aur kuch bhi load nahi hota. Refresh. Phir refresh. Kuch nahi.",
+          "speech": "और कुछ भी load नहीं होता। Refresh। फिर refresh। कुछ नहीं।"
+        },
+        {
+          "caption": "Na mail, na calendar. Aur yeh kisi ek office mein nahi,",
+          "speech": "ना mail, ना calendar। और यह किसी एक office में नहीं,"
+        },
+        {
+          "caption": "poori duniya mein ho raha tha. Lagbhag ek poora din.",
+          "speech": "पूरी दुनिया में हो रहा था। लगभग एक पूरा दिन।"
+        }
+      ],
+      "speech": "Office पहुँच के लोग अपना Outlook खोलते हैं… और कुछ भी load नहीं होता। Refresh। फिर refresh। कुछ नहीं। ना mail, ना calendar। और यह किसी एक office में नहीं, पूरी दुनिया में हो रहा था। लगभग एक पूरा दिन।",
+      "seconds": 12,
+      "pauseAfter": 0.35,
+      "visual": "outlook-story"
+    },
+    {
+      "id": "gate",
+      "chapter": "THE GATE",
+      "title": "Gateway servers",
+      "caption": "Hack nahi tha. Is wale outage mein hua yeh tha, dekho. 12 November. Outlook ki requests pehle Microsoft ke gateway servers pe aati hain, jaise building ka main gate. Us din routine maintenance ki wajah se, lagbhag 14% gateway servers pehle se off the.",
+      "captionSegments": [
+        {
+          "caption": "Hack nahi tha.",
+          "speech": "Hack नहीं था।"
+        },
+        {
+          "caption": "Is wale outage mein hua yeh tha, dekho.",
+          "speech": "इस वाले outage में हुआ यह था, देखो।"
+        },
+        {
+          "caption": "12 November.",
+          "speech": "Twelve November।"
+        },
+        {
+          "caption": "Outlook ki requests pehle Microsoft ke gateway servers pe aati hain,",
+          "speech": "Outlook की requests पहले Microsoft के gateway servers पे आती हैं,"
+        },
+        {
+          "caption": "jaise building ka main gate.",
+          "speech": "जैसे building का main gate।"
+        },
+        {
+          "caption": "Us din routine maintenance ki wajah se,",
+          "speech": "उस दिन routine maintenance की वजह से,"
+        },
+        {
+          "caption": "lagbhag 14% gateway servers pehle se off the.",
+          "speech": "लगभग fourteen percent gateway servers पहले से off थे।"
+        }
+      ],
+      "speech": "Hack नहीं था। इस वाले outage में हुआ यह था, देखो। Twelve November। Outlook की requests पहले Microsoft के gateway servers पे आती हैं, जैसे building का main gate। उस दिन routine maintenance की वजह से, लगभग fourteen percent gateway servers पहले से off थे।",
+      "seconds": 12,
+      "pauseAfter": 0.35,
+      "visual": "outlook-story"
+    },
+    {
+      "id": "trigger",
+      "chapter": "THE TRIGGER",
+      "title": "Teams moves in",
+      "caption": "Pichhli raat ek routing issue ki wajah se, Teams ka traffic bhi isi gateway pe aa gaya. Aisa failover normal hai. Par subah America mein office khule, traffic peak pe pahuncha, aur ek bug jaag gaya, jo July se chupa baitha tha.",
+      "captionSegments": [
+        {
+          "caption": "Pichhli raat ek routing issue ki wajah se, Teams ka traffic bhi isi gateway pe aa gaya.",
+          "speech": "पिछली रात एक routing issue की वजह से, Teams का traffic भी इसी gateway पे आ गया।"
+        },
+        {
+          "caption": "Aisa failover normal hai.",
+          "speech": "ऐसा failover normal है।"
+        },
+        {
+          "caption": "Par subah America mein office khule,",
+          "speech": "पर सुबह America में office खुले,"
+        },
+        {
+          "caption": "traffic peak pe pahuncha, aur ek bug jaag gaya, jo July se chupa baitha tha.",
+          "speech": "traffic peak पे पहुँचा, और एक bug जाग गया, जो July से छुपा बैठा था।"
+        }
+      ],
+      "speech": "पिछली रात एक routing issue की वजह से, Teams का traffic भी इसी gateway पे आ गया। ऐसा failover normal है। पर सुबह America में office खुले, traffic peak पे पहुँचा, और एक bug जाग गया, जो July से छुपा बैठा था।",
+      "seconds": 12,
+      "pauseAfter": 0.35,
+      "visual": "outlook-story"
+    },
+    {
+      "id": "bug",
+      "chapter": "THE BUG",
+      "title": "Lock contention",
+      "caption": "July mein in servers pe ek update gaya tha. Usme chhupi problem: load badhe, toh ek internal process ke andar sab ek hi lock ke liye ladne lagte, aur CPU, memory, sab khatam. Test mein kyun nahi pakda? Test purani, kam cores wali machines pe hua. Bug nayi, zyada cores wali machines pe hi aata tha.",
+      "captionSegments": [
+        {
+          "caption": "July mein in servers pe ek update gaya tha. Usme chhupi problem:",
+          "speech": "July में इन servers पे एक update गया था। उसमें छुपी problem:"
+        },
+        {
+          "caption": "load badhe, toh ek internal process ke andar",
+          "speech": "load बढ़े, तो एक internal process के अंदर"
+        },
+        {
+          "caption": "sab ek hi lock ke liye ladne lagte,",
+          "speech": "सब एक ही lock के लिए लड़ने लगते,"
+        },
+        {
+          "caption": "aur CPU, memory, sab khatam.",
+          "speech": "और C P U, memory, सब खत्म।"
+        },
+        {
+          "caption": "Test mein kyun nahi pakda?",
+          "speech": "Test में क्यों नहीं पकड़ा?"
+        },
+        {
+          "caption": "Test purani, kam cores wali machines pe hua.",
+          "speech": "Test पुरानी, कम cores वाली machines पे हुआ।"
+        },
+        {
+          "caption": "Bug nayi, zyada cores wali machines pe hi aata tha.",
+          "speech": "Bug नई, ज़्यादा cores वाली machines पे ही आता था।"
+        }
+      ],
+      "speech": "July में इन servers पे एक update गया था। उसमें छुपी problem: load बढ़े, तो एक internal process के अंदर सब एक ही lock के लिए लड़ने लगते, और C P U, memory, सब खत्म। Test में क्यों नहीं पकड़ा? Test पुरानी, कम cores वाली machines पे हुआ। Bug नई, ज़्यादा cores वाली machines पे ही आता था।",
+      "seconds": 12,
+      "pauseAfter": 0.35,
+      "visual": "outlook-story"
+    },
+    {
+      "id": "cascade",
+      "chapter": "CASCADE",
+      "title": "Load spreads, servers fall",
+      "caption": "Ab asli khel dekho. Kuch servers ruke, toh load balancer ne unka traffic baaki servers mein baant diya. Har server pe aur load, toh aur servers ruke. Region bhar gaya, toh traffic doosre regions mein gaya, wahan bhi wahi bug. Do ghante mein poori duniya, 80% se zyada servers down.",
+      "captionSegments": [
+        {
+          "caption": "Ab asli khel dekho.",
+          "speech": "अब असली खेल देखो।"
+        },
+        {
+          "caption": "Kuch servers ruke, toh load balancer ne",
+          "speech": "कुछ servers रुके, तो load balancer ने"
+        },
+        {
+          "caption": "unka traffic baaki servers mein baant diya.",
+          "speech": "उनका traffic बाकी servers में बाँट दिया।"
+        },
+        {
+          "caption": "Har server pe aur load, toh aur servers ruke.",
+          "speech": "हर server पे और load, तो और servers रुके।"
+        },
+        {
+          "caption": "Region bhar gaya, toh traffic doosre regions mein gaya,",
+          "speech": "Region भर गया, तो traffic दूसरे regions में गया,"
+        },
+        {
+          "caption": "wahan bhi wahi bug.",
+          "speech": "वहाँ भी वही bug।"
+        },
+        {
+          "caption": "Do ghante mein poori duniya, 80% se zyada servers down.",
+          "speech": "दो घंटे में पूरी दुनिया, eighty percent से ज़्यादा servers down।"
+        }
+      ],
+      "speech": "अब असली खेल देखो। कुछ servers रुके, तो load balancer ने उनका traffic बाकी servers में बाँट दिया। हर server पे और load, तो और servers रुके। Region भर गया, तो traffic दूसरे regions में गया, वहाँ भी वही bug। दो घंटे में पूरी दुनिया, eighty percent से ज़्यादा servers down।",
+      "seconds": 12,
+      "pauseAfter": 0.35,
+      "visual": "outlook-story"
+    },
+    {
+      "id": "attempts",
+      "chapter": "RECOVERY",
+      "title": "Restarts fail",
+      "caption": "Isse kehte hain cascading failure. Engineers ne servers restart kiye. Server on hota, aur traffic aate hi phir atak jaata, kyunki line mein ruka saara traffic ek saath toot padta. Health checks badle, capacity badhayi, par recovery tik nahi rahi. Rollback bhi nahi, update chaar mahine purana tha.",
+      "captionSegments": [
+        {
+          "caption": "Isse kehte hain cascading failure.",
+          "speech": "इसे कहते हैं cascading failure।"
+        },
+        {
+          "caption": "Engineers ne servers restart kiye.",
+          "speech": "Engineers ने servers restart किए।"
+        },
+        {
+          "caption": "Server on hota, aur traffic aate hi phir atak jaata,",
+          "speech": "Server on होता, और traffic आते ही फिर अटक जाता,"
+        },
+        {
+          "caption": "kyunki line mein ruka saara traffic ek saath toot padta.",
+          "speech": "क्योंकि line में रुका सारा traffic एक साथ टूट पड़ता।"
+        },
+        {
+          "caption": "Health checks badle, capacity badhayi,",
+          "speech": "Health checks बदले, capacity बढ़ाई,"
+        },
+        {
+          "caption": "par recovery tik nahi rahi.",
+          "speech": "पर recovery टिक नहीं रही।"
+        },
+        {
+          "caption": "Rollback bhi nahi, update chaar mahine purana tha.",
+          "speech": "Rollback भी नहीं, update चार महीने पुराना था।"
+        }
+      ],
+      "speech": "इसे कहते हैं cascading failure। Engineers ने servers restart किए। Server on होता, और traffic आते ही फिर अटक जाता, क्योंकि line में रुका सारा traffic एक साथ टूट पड़ता। Health checks बदले, capacity बढ़ाई, पर recovery टिक नहीं रही। Rollback भी नहीं, update चार महीने पुराना था।",
+      "seconds": 12,
+      "pauseAfter": 0.35,
+      "visual": "outlook-story"
+    },
+    {
+      "id": "fix",
+      "chapter": "THE FIX",
+      "title": "Revert, five steps, groups",
+      "caption": "Ghanton baad mila: connection banane wala process hi jam raha tha. Fix: July wala change hi wapas lo. Har server pe paanch step: traffic se bahar, restart, patch, phir restart, phir wapas. Yeh servers ke bade groups mein kiya, pehle wahan jahan office khul rahe the.",
+      "captionSegments": [
+        {
+          "caption": "Ghanton baad mila: connection banane wala process hi jam raha tha.",
+          "speech": "घंटों बाद मिला: connection बनाने वाला process ही जम रहा था।"
+        },
+        {
+          "caption": "Fix: July wala change hi wapas lo.",
+          "speech": "Fix: July वाला change ही वापस लो।"
+        },
+        {
+          "caption": "Har server pe paanch step:",
+          "speech": "हर server पे पाँच step:"
+        },
+        {
+          "caption": "traffic se bahar, restart, patch, phir restart, phir wapas.",
+          "speech": "traffic से बाहर, restart, patch, फिर restart, फिर वापस।"
+        },
+        {
+          "caption": "Yeh servers ke bade groups mein kiya,",
+          "speech": "यह servers के बड़े groups में किया,"
+        },
+        {
+          "caption": "pehle wahan jahan office khul rahe the.",
+          "speech": "पहले वहाँ जहाँ office खुल रहे थे।"
+        }
+      ],
+      "speech": "घंटों बाद मिला: connection बनाने वाला process ही जम रहा था। Fix: July वाला change ही वापस लो। हर server पे पाँच step: traffic से बाहर, restart, patch, फिर restart, फिर वापस। यह servers के बड़े groups में किया, पहले वहाँ जहाँ office खुल रहे थे।",
+      "seconds": 12,
+      "pauseAfter": 0.35,
+      "visual": "outlook-story"
+    },
+    {
+      "id": "cta",
+      "chapter": "NEXT",
+      "title": "Microsoft's plan",
+      "caption": "Aage ke liye Microsoft ka plan: server wapas aaye toh traffic dheere dheere badhao, failover sirf us region ka ho, aur testing nayi machines pe. Us din aapka Outlook chala tha? Comment karo, aur follow karo is page ko.",
+      "captionSegments": [
+        {
+          "caption": "Aage ke liye Microsoft ka plan:",
+          "speech": "आगे के लिए Microsoft का plan:"
+        },
+        {
+          "caption": "server wapas aaye toh traffic dheere dheere badhao,",
+          "speech": "server वापस आए तो traffic धीरे धीरे बढ़ाओ,"
+        },
+        {
+          "caption": "failover sirf us region ka ho,",
+          "speech": "failover सिर्फ उस region का हो,"
+        },
+        {
+          "caption": "aur testing nayi machines pe.",
+          "speech": "और testing नई machines पे।"
+        },
+        {
+          "caption": "Us din aapka Outlook chala tha? Comment karo, aur follow karo is page ko.",
+          "speech": "उस दिन आपका Outlook चला था? Comment करो, और follow करो इस page को।"
+        }
+      ],
+      "speech": "आगे के लिए Microsoft का plan: server वापस आए तो traffic धीरे धीरे बढ़ाओ, failover सिर्फ उस region का हो, और testing नई machines पे। उस दिन आपका Outlook चला था? Comment करो, और follow करो इस page को।",
+      "seconds": 12,
+      "pauseAfter": 0.35,
+      "visual": "outlook-story"
+    }
+  ]
+}

@@ -1,0 +1,1026 @@
+{
+  "slug": "netflix-design",
+  "title": "Design Netflix: System Design Interview",
+  "topic": "High level design of a video streaming service like Netflix",
+  "audience": "Developers and students preparing for system design interviews",
+  "takeaway": "Two paths: a heavy offline upload and encoding path, and a fast watch path served from a CDN close to users with adaptive bitrate.",
+  "format": "long",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.1,
+    "language": "en-IN"
+  },
+  "sources": [
+    {
+      "title": "Netflix Q4 2024 shareholder letter (SEC exhibit 99.1)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000033/ex991_q424.htm",
+      "supports": "301.63M global paid memberships at the end of 2024."
+    },
+    {
+      "title": "Netflix Help: recommended internet speeds",
+      "url": "https://help.netflix.com/en/node/306",
+      "supports": "About 5 Mbps for Full HD, 15 Mbps for 4K."
+    },
+    {
+      "title": "InfoQ: Video encoding at Netflix (talk by Netflix engineers)",
+      "url": "https://www.infoq.com/presentations/video-encoding-netflix",
+      "supports": "Chunks of about 30 s to a couple of minutes, encoded in parallel, reassembled."
+    },
+    {
+      "title": "Streaming Media: How Netflix pioneered per-title encoding",
+      "url": "https://streamingmedia.com/Articles/Editorial/Featured-Articles/How-Netflix-Pioneered-Per-Title-Video-Encoding-Optimization-108547.aspx",
+      "supports": "Each title gets its own bitrate ladder."
+    },
+    {
+      "title": "Netflix: How Netflix works with ISPs around the globe (2016)",
+      "url": "https://about.netflix.com/en/news/how-netflix-works-with-isps-around-the-globe-to-deliver-a-great-viewing-experience",
+      "supports": "Open Connect delivers 100% of video traffic; free OCAs to ISPs; everything before play happens in AWS; off-peak fill with popularity models."
+    },
+    {
+      "title": "Netflix Open Connect Overview (PDF)",
+      "url": "https://openconnect.netflix.com/Open-Connect-Overview.pdf",
+      "supports": "OCAs at IXPs and embedded in ISPs; report health and files to AWS control plane; playback checks authorization and licensing; steering returns OCA URLs; proactive nightly fill."
+    },
+    {
+      "title": "Netflix keynote on Open Connect (Gutarin, slides)",
+      "url": "https://cspages.ucalgary.ca/~cwill/CPSC641/archive/Jan2020/slides/netflix/Gutarin-Keynote-Talk.pdf",
+      "supports": "Steering returns a set of OCAs for each playback session."
+    },
+    {
+      "title": "Netflix TechBlog: Scaling Time Series Data Storage, Part I (repost)",
+      "url": "https://cassandra.link/post/scaling-time-series-data-storage-part-i",
+      "supports": "Viewing history in Cassandra with EVCache; writes to reads about 9:1."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Design Netflix: System Design Interview",
+    "instagramCaption": "YouTube long-form only.",
+    "hashtags": [
+      "#SystemDesign",
+      "#Netflix",
+      "#SystemDesignInterview",
+      "#BackendEngineering"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "open1",
+      "chapter": "OPEN",
+      "title": "0 · Design Netflix",
+      "caption": "Design Netflix. It's one of the most asked system design interview questions. Let's design it step by step, exactly the way you'd answer it in the interview.",
+      "captionSegments": [
+        {
+          "caption": "Design Netflix.",
+          "speech": "Design Netflix."
+        },
+        {
+          "caption": "It's one of the most asked system design interview questions.",
+          "speech": "It's one of the most asked system design interview questions."
+        },
+        {
+          "caption": "Let's design it step by step, exactly the way you'd answer it in the interview.",
+          "speech": "Let's design it step by step, exactly the way you'd answer it in the interview."
+        }
+      ],
+      "speech": "Design Netflix. It's one of the most asked system design interview questions. Let's design it step by step, exactly the way you'd answer it in the interview.",
+      "seconds": 10.4,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "open2",
+      "chapter": "OPEN",
+      "title": "0 · Design Netflix",
+      "caption": "Here's the plan. Requirements, a quick estimate, the APIs, the high-level design, and then deep dives into the parts that really matter.",
+      "captionSegments": [
+        {
+          "caption": "Here's the plan. Requirements, a quick estimate, the APIs,",
+          "speech": "Here's the plan. Requirements, a quick estimate, the A P Is,"
+        },
+        {
+          "caption": "the high-level design, and then deep dives into the parts that really matter.",
+          "speech": "The high-level design, and then deep dives into the parts that really matter."
+        }
+      ],
+      "speech": "Here's the plan. Requirements, a quick estimate, the A P Is, The high-level design, and then deep dives into the parts that really matter.",
+      "seconds": 9.3,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "req1",
+      "chapter": "REQUIREMENTS",
+      "title": "1 · Requirements",
+      "caption": "Always start by clarifying what we're building. For Netflix, the core features are simple. Studios upload movies and shows. Users browse and search the catalog. And users watch videos on any device.",
+      "captionSegments": [
+        {
+          "caption": "Always start by clarifying what we're building.",
+          "speech": "Always start by clarifying what we're building."
+        },
+        {
+          "caption": "For Netflix, the core features are simple. Studios upload movies and shows.",
+          "speech": "For Netflix, the core features are simple. Studios upload movies and shows."
+        },
+        {
+          "caption": "Users browse and search the catalog. And users watch videos on any device.",
+          "speech": "Users browse and search the catalog. And users watch videos on any device."
+        }
+      ],
+      "speech": "Always start by clarifying what we're building. For Netflix, the core features are simple. Studios upload movies and shows. Users browse and search the catalog. And users watch videos on any device.",
+      "seconds": 12.2,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "req2",
+      "chapter": "REQUIREMENTS",
+      "title": "1 · Requirements",
+      "caption": "Two more that interviewers like. Resume from where you left off. And video quality that adjusts to your internet speed. Payments and recommendations, we'll keep mostly out of scope.",
+      "captionSegments": [
+        {
+          "caption": "Two more that interviewers like. Resume from where you left off.",
+          "speech": "Two more that interviewers like. Resume from where you left off."
+        },
+        {
+          "caption": "And video quality that adjusts to your internet speed.",
+          "speech": "And video quality that adjusts to your internet speed."
+        },
+        {
+          "caption": "Payments and recommendations, we'll keep mostly out of scope.",
+          "speech": "Payments and recommendations, we'll keep mostly out of scope."
+        }
+      ],
+      "speech": "Two more that interviewers like. Resume from where you left off. And video quality that adjusts to your internet speed. Payments and recommendations, we'll keep mostly out of scope.",
+      "seconds": 11.1,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "req3",
+      "chapter": "REQUIREMENTS",
+      "title": "1 · Requirements",
+      "caption": "Now the non-functional requirements. The service must be highly available. Video must start fast and never buffer. And it must work globally, for hundreds of millions of users.",
+      "captionSegments": [
+        {
+          "caption": "Now the non-functional requirements. The service must be highly available.",
+          "speech": "Now the non-functional requirements. The service must be highly available."
+        },
+        {
+          "caption": "Video must start fast and never buffer.",
+          "speech": "Video must start fast and never buffer."
+        },
+        {
+          "caption": "And it must work globally, for hundreds of millions of users.",
+          "speech": "And it must work globally, for hundreds of millions of users."
+        }
+      ],
+      "speech": "Now the non-functional requirements. The service must be highly available. Video must start fast and never buffer. And it must work globally, for hundreds of millions of users.",
+      "seconds": 10.8,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "req4",
+      "chapter": "REQUIREMENTS",
+      "title": "1 · Requirements",
+      "caption": "And notice one thing. This system is extremely read-heavy. A movie is uploaded once, but watched millions of times. That one fact drives most of our design.",
+      "captionSegments": [
+        {
+          "caption": "And notice one thing. This system is extremely read-heavy.",
+          "speech": "And notice one thing. This system is extremely read-heavy."
+        },
+        {
+          "caption": "A movie is uploaded once, but watched millions of times.",
+          "speech": "A movie is uploaded once, but watched millions of times."
+        },
+        {
+          "caption": "That one fact drives most of our design.",
+          "speech": "That one fact drives most of our design."
+        }
+      ],
+      "speech": "And notice one thing. This system is extremely read-heavy. A movie is uploaded once, but watched millions of times. That one fact drives most of our design.",
+      "seconds": 10.4,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "est1",
+      "chapter": "ESTIMATE",
+      "title": "2 · Estimate",
+      "caption": "Next, a quick estimate. Netflix reported over 300 million paid memberships at the end of 2024. Let's assume 100 million people watch every day.",
+      "captionSegments": [
+        {
+          "caption": "Next, a quick estimate.",
+          "speech": "Next, a quick estimate."
+        },
+        {
+          "caption": "Netflix reported over 300 million paid memberships at the end of 2024.",
+          "speech": "Netflix reported over three hundred million paid memberships at the end of twenty twenty-four."
+        },
+        {
+          "caption": "Let's assume 100 million people watch every day.",
+          "speech": "Let's assume one hundred million people watch every day."
+        }
+      ],
+      "speech": "Next, a quick estimate. Netflix reported over three hundred million paid memberships at the end of twenty twenty-four. Let's assume one hundred million people watch every day.",
+      "seconds": 10.4,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "est2",
+      "chapter": "ESTIMATE",
+      "title": "2 · Estimate",
+      "caption": "Netflix recommends about 5 megabits per second for Full HD. Let's assume 10 million people stream at the same time at peak. 10 million times 5 megabits is 50 terabits per second.",
+      "captionSegments": [
+        {
+          "caption": "Netflix recommends about 5 megabits per second for Full HD.",
+          "speech": "Netflix recommends about five megabits per second for Full HD."
+        },
+        {
+          "caption": "Let's assume 10 million people stream at the same time at peak.",
+          "speech": "Let's assume ten million people stream at the same time at peak."
+        },
+        {
+          "caption": "10 million times 5 megabits is 50 terabits per second.",
+          "speech": "Ten million times five megabits is fifty terabits per second."
+        }
+      ],
+      "speech": "Netflix recommends about five megabits per second for Full HD. Let's assume ten million people stream at the same time at peak. Ten million times five megabits is fifty terabits per second.",
+      "seconds": 12.2,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "est3",
+      "chapter": "ESTIMATE",
+      "title": "2 · Estimate",
+      "caption": "No single data center can send that much video. So the video must be served from servers close to the users. That's a CDN, and we'll come back to it.",
+      "captionSegments": [
+        {
+          "caption": "No single data center can send that much video.",
+          "speech": "No single data center can send that much video."
+        },
+        {
+          "caption": "So the video must be served from servers close to the users.",
+          "speech": "So the video must be served from servers close to the users."
+        },
+        {
+          "caption": "That's a CDN, and we'll come back to it.",
+          "speech": "That's a C D N, and we'll come back to it."
+        }
+      ],
+      "speech": "No single data center can send that much video. So the video must be served from servers close to the users. That's a C D N, and we'll come back to it.",
+      "seconds": 12.2,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "est4",
+      "chapter": "ESTIMATE",
+      "title": "2 · Estimate",
+      "caption": "Storage grows in a different way. Each title is stored in many versions: different resolutions, bitrates, and formats for different devices. So one hour of video becomes many files.",
+      "captionSegments": [
+        {
+          "caption": "Storage grows in a different way. Each title is stored in many versions:",
+          "speech": "Storage grows in a different way. Each title is stored in many versions:"
+        },
+        {
+          "caption": "different resolutions, bitrates, and formats for different devices.",
+          "speech": "Different resolutions, bitrates, and formats for different devices."
+        },
+        {
+          "caption": "So one hour of video becomes many files.",
+          "speech": "So one hour of video becomes many files."
+        }
+      ],
+      "speech": "Storage grows in a different way. Each title is stored in many versions: Different resolutions, bitrates, and formats for different devices. So one hour of video becomes many files.",
+      "seconds": 11.1,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "api1",
+      "chapter": "APIS",
+      "title": "3 · APIs",
+      "caption": "Now the APIs. For studios, an upload API that sends the video file and its details, like title, description, and cast. Big files are uploaded in parts, so a failed upload can resume.",
+      "captionSegments": [
+        {
+          "caption": "Now the APIs. For studios, an upload API",
+          "speech": "Now the A P Is. For studios, an upload A P I"
+        },
+        {
+          "caption": "that sends the video file and its details, like title, description, and cast.",
+          "speech": "That sends the video file and its details, like title, description, and cast."
+        },
+        {
+          "caption": "Big files are uploaded in parts, so a failed upload can resume.",
+          "speech": "Big files are uploaded in parts, so a failed upload can resume."
+        }
+      ],
+      "speech": "Now the A P Is. For studios, an upload A P I That sends the video file and its details, like title, description, and cast. Big files are uploaded in parts, so a failed upload can resume.",
+      "seconds": 14.1,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "api2",
+      "chapter": "APIS",
+      "title": "3 · APIs",
+      "caption": "For viewers, a home page and a search API, to find something to watch. Then a play API. It doesn't return the video itself. It returns a manifest: the list of video files, and the server addresses to fetch them from.",
+      "captionSegments": [
+        {
+          "caption": "For viewers, a home page and a search API, to find something to watch.",
+          "speech": "For viewers, a home page and a search A P I, to find something to watch."
+        },
+        {
+          "caption": "Then a play API. It doesn't return the video itself.",
+          "speech": "Then a play A P I. It doesn't return the video itself."
+        },
+        {
+          "caption": "It returns a manifest: the list of video files, and the server addresses to fetch them from.",
+          "speech": "It returns a manifest: the list of video files, and the server addresses to fetch them from."
+        }
+      ],
+      "speech": "For viewers, a home page and a search A P I, to find something to watch. Then a play A P I. It doesn't return the video itself. It returns a manifest: the list of video files, and the server addresses to fetch them from.",
+      "seconds": 17.0,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "api3",
+      "chapter": "APIS",
+      "title": "3 · APIs",
+      "caption": "And a progress API. Every few seconds, the player saves your position, so you can resume later, even on another device.",
+      "captionSegments": [
+        {
+          "caption": "And a progress API. Every few seconds, the player saves your position,",
+          "speech": "And a progress A P I. Every few seconds, the player saves your position,"
+        },
+        {
+          "caption": "so you can resume later, even on another device.",
+          "speech": "So you can resume later, even on another device."
+        }
+      ],
+      "speech": "And a progress A P I. Every few seconds, the player saves your position, So you can resume later, even on another device.",
+      "seconds": 9.0,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "hld1",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "4 · High-level design",
+      "caption": "Here's the high-level design. It has two paths. The upload path, used by studios. And the watch path, used by viewers. Both enter through a load balancer and an API gateway.",
+      "captionSegments": [
+        {
+          "caption": "Here's the high-level design. It has two paths.",
+          "speech": "Here's the high-level design. It has two paths."
+        },
+        {
+          "caption": "The upload path, used by studios. And the watch path, used by viewers.",
+          "speech": "The upload path, used by studios. And the watch path, used by viewers."
+        },
+        {
+          "caption": "Both enter through a load balancer and an API gateway.",
+          "speech": "Both enter through a load balancer and an A P I gateway."
+        }
+      ],
+      "speech": "Here's the high-level design. It has two paths. The upload path, used by studios. And the watch path, used by viewers. Both enter through a load balancer and an A P I gateway.",
+      "seconds": 12.6,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "hld2",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "4 · High-level design",
+      "caption": "On the upload path, the upload service stores the raw video in object storage, like Amazon S3, and saves its details in the metadata database.",
+      "captionSegments": [
+        {
+          "caption": "On the upload path, the upload service stores the raw video in object storage, like Amazon S3,",
+          "speech": "On the upload path, the upload service stores the raw video in object storage, like Amazon S three,"
+        },
+        {
+          "caption": "and saves its details in the metadata database.",
+          "speech": "And saves its details in the metadata database."
+        }
+      ],
+      "speech": "On the upload path, the upload service stores the raw video in object storage, like Amazon S three, And saves its details in the metadata database.",
+      "seconds": 10.1,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "hld3",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "4 · High-level design",
+      "caption": "Then it puts a job on a queue. The video processing pipeline picks it up, transcodes the video into every version we need, and pushes the finished files out to the CDN.",
+      "captionSegments": [
+        {
+          "caption": "Then it puts a job on a queue. The video processing pipeline picks it up,",
+          "speech": "Then it puts a job on a queue. The video processing pipeline picks it up,"
+        },
+        {
+          "caption": "transcodes the video into every version we need,",
+          "speech": "Transcodes the video into every version we need,"
+        },
+        {
+          "caption": "and pushes the finished files out to the CDN.",
+          "speech": "And pushes the finished files out to the C D N."
+        }
+      ],
+      "speech": "Then it puts a job on a queue. The video processing pipeline picks it up, Transcodes the video into every version we need, And pushes the finished files out to the C D N.",
+      "seconds": 13.0,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "hld4",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "4 · High-level design",
+      "caption": "On the watch path, the viewer opens the app. The playback service reads title details from a metadata cache, backed by the metadata database, so pages load fast.",
+      "captionSegments": [
+        {
+          "caption": "On the watch path, the viewer opens the app.",
+          "speech": "On the watch path, the viewer opens the app."
+        },
+        {
+          "caption": "The playback service reads title details from a metadata cache,",
+          "speech": "The playback service reads title details from a metadata cache,"
+        },
+        {
+          "caption": "backed by the metadata database, so pages load fast.",
+          "speech": "Backed by the metadata database, so pages load fast."
+        }
+      ],
+      "speech": "On the watch path, the viewer opens the app. The playback service reads title details from a metadata cache, Backed by the metadata database, so pages load fast.",
+      "seconds": 10.8,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "hld5",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "4 · High-level design",
+      "caption": "When the user presses play, the playback service returns CDN addresses. The video then flows straight from the CDN to the device. Our own servers never stream the video bytes.",
+      "captionSegments": [
+        {
+          "caption": "When the user presses play, the playback service returns CDN addresses.",
+          "speech": "When the user presses play, the playback service returns C D N addresses."
+        },
+        {
+          "caption": "The video then flows straight from the CDN to the device.",
+          "speech": "The video then flows straight from the C D N to the device."
+        },
+        {
+          "caption": "Our own servers never stream the video bytes.",
+          "speech": "Our own servers never stream the video bytes."
+        }
+      ],
+      "speech": "When the user presses play, the playback service returns C D N addresses. The video then flows straight from the C D N to the device. Our own servers never stream the video bytes.",
+      "seconds": 13.0,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "pipe1",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "Let's deep dive into the processing pipeline. A two-hour movie is a huge file. Encoding it on one machine would take far too long.",
+      "captionSegments": [
+        {
+          "caption": "Let's deep dive into the processing pipeline. A two-hour movie is a huge file.",
+          "speech": "Let's deep dive into the processing pipeline. A two-hour movie is a huge file."
+        },
+        {
+          "caption": "Encoding it on one machine would take far too long.",
+          "speech": "Encoding it on one machine would take far too long."
+        }
+      ],
+      "speech": "Let's deep dive into the processing pipeline. A two-hour movie is a huge file. Encoding it on one machine would take far too long.",
+      "seconds": 9.3,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "pipe2",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "So we split it into chunks. Netflix describes chunks of about 30 seconds to a couple of minutes. Each chunk is encoded in parallel on many machines, and then the pieces are joined back together.",
+      "captionSegments": [
+        {
+          "caption": "So we split it into chunks.",
+          "speech": "So we split it into chunks."
+        },
+        {
+          "caption": "Netflix describes chunks of about 30 seconds to a couple of minutes.",
+          "speech": "Netflix describes chunks of about thirty seconds to a couple of minutes."
+        },
+        {
+          "caption": "Each chunk is encoded in parallel on many machines, and then the pieces are joined back together.",
+          "speech": "Each chunk is encoded in parallel on many machines, and then the pieces are joined back together."
+        }
+      ],
+      "speech": "So we split it into chunks. Netflix describes chunks of about thirty seconds to a couple of minutes. Each chunk is encoded in parallel on many machines, and then the pieces are joined back together.",
+      "seconds": 13.3,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "pipe3",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "Each chunk is encoded into a ladder of versions, from a low resolution at a small bitrate, up to 4K at a high bitrate. Different devices need different formats, so we encode a few codecs too.",
+      "captionSegments": [
+        {
+          "caption": "Each chunk is encoded into a ladder of versions,",
+          "speech": "Each chunk is encoded into a ladder of versions,"
+        },
+        {
+          "caption": "from a low resolution at a small bitrate, up to 4K at a high bitrate.",
+          "speech": "From a low resolution at a small bitrate, up to four K at a high bitrate."
+        },
+        {
+          "caption": "Different devices need different formats, so we encode a few codecs too.",
+          "speech": "Different devices need different formats, so we encode a few codecs too."
+        }
+      ],
+      "speech": "Each chunk is encoded into a ladder of versions, From a low resolution at a small bitrate, up to four K at a high bitrate. Different devices need different formats, so we encode a few codecs too.",
+      "seconds": 14.1,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "pipe4",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "A smart detail. Netflix gives each title its own ladder. A simple cartoon needs far fewer bits than a fast action movie to look just as good. This saves bandwidth without hurting quality.",
+      "captionSegments": [
+        {
+          "caption": "A smart detail. Netflix gives each title its own ladder.",
+          "speech": "A smart detail. Netflix gives each title its own ladder."
+        },
+        {
+          "caption": "A simple cartoon needs far fewer bits than a fast action movie to look just as good.",
+          "speech": "A simple cartoon needs far fewer bits than a fast action movie to look just as good."
+        },
+        {
+          "caption": "This saves bandwidth without hurting quality.",
+          "speech": "This saves bandwidth without hurting quality."
+        }
+      ],
+      "speech": "A smart detail. Netflix gives each title its own ladder. A simple cartoon needs far fewer bits than a fast action movie to look just as good. This saves bandwidth without hurting quality.",
+      "seconds": 12.6,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "pipe5",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "Finally, the video is cut into small segments of a few seconds each, protected with DRM, and described by a manifest file that lists every version. The files are stored, and the metadata is updated.",
+      "captionSegments": [
+        {
+          "caption": "Finally, the video is cut into small segments of a few seconds each, protected with DRM,",
+          "speech": "Finally, the video is cut into small segments of a few seconds each, protected with D R M,"
+        },
+        {
+          "caption": "and described by a manifest file that lists every version.",
+          "speech": "And described by a manifest file that lists every version."
+        },
+        {
+          "caption": "The files are stored, and the metadata is updated.",
+          "speech": "The files are stored, and the metadata is updated."
+        }
+      ],
+      "speech": "Finally, the video is cut into small segments of a few seconds each, protected with D R M, And described by a manifest file that lists every version. The files are stored, and the metadata is updated.",
+      "seconds": 14.1,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "abr1",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "Deep dive two. How does playback stay smooth? This is called adaptive bitrate streaming.",
+      "captionSegments": [
+        {
+          "caption": "Deep dive two. How does playback stay smooth?",
+          "speech": "Deep dive two. How does playback stay smooth?"
+        },
+        {
+          "caption": "This is called adaptive bitrate streaming.",
+          "speech": "This is called adaptive bit rate streaming."
+        }
+      ],
+      "speech": "Deep dive two. How does playback stay smooth? This is called adaptive bit rate streaming.",
+      "seconds": 5.7,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "abr2",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "The player first reads the manifest. Then it downloads the video one small segment at a time. Before each segment, it checks two things: how fast the network is, and how much video is already buffered.",
+      "captionSegments": [
+        {
+          "caption": "The player first reads the manifest. Then it downloads the video one small segment at a time.",
+          "speech": "The player first reads the manifest. Then it downloads the video one small segment at a time."
+        },
+        {
+          "caption": "Before each segment, it checks two things:",
+          "speech": "Before each segment, it checks two things:"
+        },
+        {
+          "caption": "how fast the network is, and how much video is already buffered.",
+          "speech": "How fast the network is, and how much video is already buffered."
+        }
+      ],
+      "speech": "The player first reads the manifest. Then it downloads the video one small segment at a time. Before each segment, it checks two things: How fast the network is, and how much video is already buffered.",
+      "seconds": 13.7,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "abr3",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "If the network is fast, it picks a higher quality for the next segment. If the network slows down, it drops to a lower quality instead of stopping to buffer. That's why the picture sometimes looks soft for a moment, but keeps playing.",
+      "captionSegments": [
+        {
+          "caption": "If the network is fast, it picks a higher quality for the next segment.",
+          "speech": "If the network is fast, it picks a higher quality for the next segment."
+        },
+        {
+          "caption": "If the network slows down, it drops to a lower quality instead of stopping to buffer.",
+          "speech": "If the network slows down, it drops to a lower quality instead of stopping to buffer."
+        },
+        {
+          "caption": "That's why the picture sometimes looks soft for a moment, but keeps playing.",
+          "speech": "That's why the picture sometimes looks soft for a moment, but keeps playing."
+        }
+      ],
+      "speech": "If the network is fast, it picks a higher quality for the next segment. If the network slows down, it drops to a lower quality instead of stopping to buffer. That's why the picture sometimes looks soft for a moment, but keeps playing.",
+      "seconds": 16.2,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "cdn1",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "Deep dive three: the CDN, the content delivery network. Netflix built its own, called Open Connect. Netflix says it delivers 100 percent of its video traffic.",
+      "captionSegments": [
+        {
+          "caption": "Deep dive three: the CDN, the content delivery network. Netflix built its own, called Open Connect.",
+          "speech": "Deep dive three: the C D N, the content delivery network. Netflix built its own, called Open Connect."
+        },
+        {
+          "caption": "Netflix says it delivers 100 percent of its video traffic.",
+          "speech": "Netflix says it delivers one hundred percent of its video traffic."
+        }
+      ],
+      "speech": "Deep dive three: the C D N, the content delivery network. Netflix built its own, called Open Connect. Netflix says it delivers one hundred percent of its video traffic.",
+      "seconds": 9.7,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "cdn2",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "Netflix places its own servers, called Open Connect Appliances, at internet exchange points, and even inside internet providers' networks. Qualifying providers get them free of charge.",
+      "captionSegments": [
+        {
+          "caption": "Netflix places its own servers, called Open Connect Appliances,",
+          "speech": "Netflix places its own servers, called Open Connect Appliances,"
+        },
+        {
+          "caption": "at internet exchange points, and even inside internet providers' networks.",
+          "speech": "At internet exchange points, and even inside internet providers' networks."
+        },
+        {
+          "caption": "Qualifying providers get them free of charge.",
+          "speech": "Qualifying providers get them free of charge."
+        }
+      ],
+      "speech": "Netflix places its own servers, called Open Connect Appliances, At internet exchange points, and even inside internet providers' networks. Qualifying providers get them free of charge.",
+      "seconds": 10.1,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "cdn3",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "Here's the clever part. A normal CDN caches a video after someone asks for it. Netflix fills its servers in advance. It predicts what people will watch, and copies those files during off-peak hours, at night.",
+      "captionSegments": [
+        {
+          "caption": "Here's the clever part. A normal CDN caches a video after someone asks for it.",
+          "speech": "Here's the clever part. A normal C D N caches a video after someone asks for it."
+        },
+        {
+          "caption": "Netflix fills its servers in advance. It predicts what people will watch,",
+          "speech": "Netflix fills its servers in advance. It predicts what people will watch,"
+        },
+        {
+          "caption": "and copies those files during off-peak hours, at night.",
+          "speech": "And copies those files during off-peak hours, at night."
+        }
+      ],
+      "speech": "Here's the clever part. A normal C D N caches a video after someone asks for it. Netflix fills its servers in advance. It predicts what people will watch, And copies those files during off-peak hours, at night.",
+      "seconds": 14.4,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "play1",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "So what happens when you press play? First, the appliances keep reporting their health and the files they store to the control plane in AWS.",
+      "captionSegments": [
+        {
+          "caption": "So what happens when you press play?",
+          "speech": "So what happens when you press play?"
+        },
+        {
+          "caption": "First, the appliances keep reporting their health and the files they store",
+          "speech": "First, the appliances keep reporting their health and the files they store"
+        },
+        {
+          "caption": "to the control plane in AWS.",
+          "speech": "To the control plane in A W S."
+        }
+      ],
+      "speech": "So what happens when you press play? First, the appliances keep reporting their health and the files they store To the control plane in A W S.",
+      "seconds": 10.4,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "play2",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "The playback service checks that you're allowed to watch this title in your region, and picks the right files for your device and network.",
+      "captionSegments": [
+        {
+          "caption": "The playback service checks that you're allowed to watch this title in your region,",
+          "speech": "The playback service checks that you're allowed to watch this title in your region,"
+        },
+        {
+          "caption": "and picks the right files for your device and network.",
+          "speech": "And picks the right files for your device and network."
+        }
+      ],
+      "speech": "The playback service checks that you're allowed to watch this title in your region, And picks the right files for your device and network.",
+      "seconds": 9.3,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "play3",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "A steering service then picks the best appliances near you, by file availability, health, and network distance, and returns their addresses.",
+      "captionSegments": [
+        {
+          "caption": "A steering service then picks the best appliances near you,",
+          "speech": "A steering service then picks the best appliances near you,"
+        },
+        {
+          "caption": "by file availability, health, and network distance, and returns their addresses.",
+          "speech": "By file availability, health, and network distance, and returns their addresses."
+        }
+      ],
+      "speech": "A steering service then picks the best appliances near you, By file availability, health, and network distance, and returns their addresses.",
+      "seconds": 8.2,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "play4",
+      "chapter": "DEEP DIVE",
+      "title": "5 · Deep dives",
+      "caption": "Your device then streams straight from that appliance. Netflix sums it up well: essentially everything before you hit play happens in AWS. Everything after that happens on Open Connect.",
+      "captionSegments": [
+        {
+          "caption": "Your device then streams straight from that appliance.",
+          "speech": "Your device then streams straight from that appliance."
+        },
+        {
+          "caption": "Netflix sums it up well: essentially everything before you hit play happens in AWS.",
+          "speech": "Netflix sums it up well: essentially everything before you hit play happens in A W S."
+        },
+        {
+          "caption": "Everything after that happens on Open Connect.",
+          "speech": "Everything after that happens on Open Connect."
+        }
+      ],
+      "speech": "Your device then streams straight from that appliance. Netflix sums it up well: essentially everything before you hit play happens in A W S. Everything after that happens on Open Connect.",
+      "seconds": 11.9,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "data1",
+      "chapter": "DATA",
+      "title": "6 · Data",
+      "caption": "Now the data. Metadata, like titles, episodes, and artwork, is read far more than it's written. So we keep it in a database, with a cache in front.",
+      "captionSegments": [
+        {
+          "caption": "Now the data. Metadata, like titles, episodes, and artwork,",
+          "speech": "Now the data. Meta data, like titles, episodes, and artwork,"
+        },
+        {
+          "caption": "is read far more than it's written. So we keep it in a database, with a cache in front.",
+          "speech": "Is read far more than it's written. So we keep it in a database, with a cache in front."
+        }
+      ],
+      "speech": "Now the data. Meta data, like titles, episodes, and artwork, Is read far more than it's written. So we keep it in a database, with a cache in front.",
+      "seconds": 10.8,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "data2",
+      "chapter": "DATA",
+      "title": "6 · Data",
+      "caption": "Viewing history and resume positions are different. Every player writes them every few seconds. Netflix has said its viewing history writes outnumber reads about nine to one.",
+      "captionSegments": [
+        {
+          "caption": "Viewing history and resume positions are different. Every player writes them every few seconds.",
+          "speech": "Viewing history and resume positions are different. Every player writes them every few seconds."
+        },
+        {
+          "caption": "Netflix has said its viewing history writes outnumber reads about nine to one.",
+          "speech": "Netflix has said its viewing history writes outnumber reads about nine to one."
+        }
+      ],
+      "speech": "Viewing history and resume positions are different. Every player writes them every few seconds. Netflix has said its viewing history writes outnumber reads about nine to one.",
+      "seconds": 10.4,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "data3",
+      "chapter": "DATA",
+      "title": "6 · Data",
+      "caption": "It stores them in Cassandra, a wide-column store built for heavy writes, with a cache called EVCache in front.",
+      "captionSegments": [
+        {
+          "caption": "It stores them in Cassandra, a wide-column store built for heavy writes,",
+          "speech": "It stores them in Cassandra, a wide-column store built for heavy writes,"
+        },
+        {
+          "caption": "with a cache called EVCache in front.",
+          "speech": "With a cache called E V Cache in front."
+        }
+      ],
+      "speech": "It stores them in Cassandra, a wide-column store built for heavy writes, With a cache called E V Cache in front.",
+      "seconds": 8.2,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "data4",
+      "chapter": "DATA",
+      "title": "6 · Data",
+      "caption": "Search uses a separate search index. And recommendations are computed offline, ahead of time, and stored per user, so the home page just reads them.",
+      "captionSegments": [
+        {
+          "caption": "Search uses a separate search index.",
+          "speech": "Search uses a separate search index."
+        },
+        {
+          "caption": "And recommendations are computed offline, ahead of time, and stored per user,",
+          "speech": "And recommendations are computed offline, ahead of time, and stored per user,"
+        },
+        {
+          "caption": "so the home page just reads them.",
+          "speech": "So the home page just reads them."
+        }
+      ],
+      "speech": "Search uses a separate search index. And recommendations are computed offline, ahead of time, and stored per user, So the home page just reads them.",
+      "seconds": 9.7,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "scale1",
+      "chapter": "SCALE",
+      "title": "7 · Scale",
+      "caption": "Finally, scale and reliability. Our services are stateless, behind load balancers, so we just add servers when traffic grows. The queue protects the pipeline from upload spikes.",
+      "captionSegments": [
+        {
+          "caption": "Finally, scale and reliability. Our services are stateless, behind load balancers,",
+          "speech": "Finally, scale and reliability. Our services are stateless, behind load balancers,"
+        },
+        {
+          "caption": "so we just add servers when traffic grows.",
+          "speech": "So we just add servers when traffic grows."
+        },
+        {
+          "caption": "The queue protects the pipeline from upload spikes.",
+          "speech": "The queue protects the pipeline from upload spikes."
+        }
+      ],
+      "speech": "Finally, scale and reliability. Our services are stateless, behind load balancers, So we just add servers when traffic grows. The queue protects the pipeline from upload spikes.",
+      "seconds": 10.4,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "scale2",
+      "chapter": "SCALE",
+      "title": "7 · Scale",
+      "caption": "We run in more than one region, so one region failing doesn't take the service down. And the player gets more than one CDN server, so if one fails, it simply switches to another.",
+      "captionSegments": [
+        {
+          "caption": "We run in more than one region, so one region failing doesn't take the service down.",
+          "speech": "We run in more than one region, so one region failing doesn't take the service down."
+        },
+        {
+          "caption": "And the player gets more than one CDN server,",
+          "speech": "And the player gets more than one C D N server,"
+        },
+        {
+          "caption": "so if one fails, it simply switches to another.",
+          "speech": "So if one fails, it simply switches to another."
+        }
+      ],
+      "speech": "We run in more than one region, so one region failing doesn't take the service down. And the player gets more than one C D N server, So if one fails, it simply switches to another.",
+      "seconds": 13.7,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "recap1",
+      "chapter": "RECAP",
+      "title": "8 · Recap",
+      "caption": "Let's recap. There are two paths. The upload path is heavy, but offline: store the raw file, queue a job, encode chunks into many versions, and push them to the CDN.",
+      "captionSegments": [
+        {
+          "caption": "Let's recap. There are two paths. The upload path is heavy, but offline:",
+          "speech": "Let's recap. There are two paths. The upload path is heavy, but offline:"
+        },
+        {
+          "caption": "store the raw file, queue a job, encode chunks into many versions, and push them to the CDN.",
+          "speech": "Store the raw file, queue a job, encode chunks into many versions, and push them to the C D N."
+        }
+      ],
+      "speech": "Let's recap. There are two paths. The upload path is heavy, but offline: Store the raw file, queue a job, encode chunks into many versions, and push them to the C D N.",
+      "seconds": 12.6,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "recap2",
+      "chapter": "RECAP",
+      "title": "8 · Recap",
+      "caption": "The watch path must be fast: metadata from a cache, a manifest from the playback service, and video from a CDN server close to you, at a quality that adapts to your network.",
+      "captionSegments": [
+        {
+          "caption": "The watch path must be fast: metadata from a cache, a manifest from the playback service,",
+          "speech": "The watch path must be fast: meta data from a cache, a manifest from the playback service,"
+        },
+        {
+          "caption": "and video from a CDN server close to you, at a quality that adapts to your network.",
+          "speech": "And video from a C D N server close to you, at a quality that adapts to your network."
+        }
+      ],
+      "speech": "The watch path must be fast: meta data from a cache, a manifest from the playback service, And video from a C D N server close to you, at a quality that adapts to your network.",
+      "seconds": 13.3,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    },
+    {
+      "id": "cta",
+      "chapter": "SUBSCRIBE",
+      "title": "9 · Subscribe",
+      "caption": "If this helped, subscribe to sudoengineer, for more system design, explained step by step.",
+      "captionSegments": [
+        {
+          "caption": "If this helped, subscribe to sudoengineer,",
+          "speech": "If this helped, subscribe to sudoengineer,"
+        },
+        {
+          "caption": "for more system design, explained step by step.",
+          "speech": "For more system design, explained step by step."
+        }
+      ],
+      "speech": "If this helped, subscribe to sudoengineer, For more system design, explained step by step.",
+      "seconds": 5.7,
+      "pauseAfter": 0.45,
+      "visual": "netflix-2d"
+    }
+  ]
+}

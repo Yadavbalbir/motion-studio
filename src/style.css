@@ -68,3 +68,7 @@ h2 span { color: #b7bbca; }
   .preview-toolbar { margin-bottom: 16px; }
   .transport { margin-top: 16px; }
 }
+
+/* Long-form 16:9 (format: long) */
+.wide .reel, .wide.render-mode { width: 1920px; height: 1080px; }
+.wide .scaled-reel { width: 1920px; height: 1080px; transform: scale(.4); }

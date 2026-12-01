@@ -1,0 +1,963 @@
+{
+  "slug": "uber-design",
+  "title": "Design Uber: System Design Interview",
+  "topic": "Uber HLD interview: requirements, estimate, APIs, HLD, geo index, matching, tracking, surge",
+  "audience": "Developers and students preparing for system design interviews",
+  "takeaway": "Two hot paths: location writes into a sharded in-memory geo index, and ride matching by nearby cells, ETA and an atomic driver reservation.",
+  "format": "long",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5,
+    "language": "en-IN"
+  },
+  "sources": [
+    {
+      "title": "Uber Announces Results for Third Quarter 2026",
+      "url": "https://seekingalpha.com/pr/20712391",
+      "supports": "4,061 million trips in Q3 2026 (~44M/day, ~500/s average, my division)."
+    },
+    {
+      "title": "How Uber Scales Their Real-time Market Platform (High Scalability, 2015)",
+      "url": "https://highscalability.com/blog/2015/9/14/how-uber-scales-their-real-time-market-platform.html",
+      "supports": "Drivers update every 4 s; geo index goal 1M writes/s; cell ID as shard key; ringpop; nearby shards, ETA sort, offer; read replicas; State Digest on driver phones."
+    },
+    {
+      "title": "H3: Uber's Hexagonal Hierarchical Spatial Index",
+      "url": "https://www.uber.com/us/en/blog/h3/",
+      "supports": "Open-source hexagon grid for pricing and dispatch; 64-bit cell index; surge from supply and demand per hexagon."
+    },
+    {
+      "title": "Ringpop (Uber Engineering, 2016)",
+      "url": "https://eng.uber.com/ringpop-open-source-nodejs-library/",
+      "supports": "Consistent hash ring + SWIM gossip; used by Uber's geospatial service."
+    },
+    {
+      "title": "Uber's Real-Time Push Platform (Uber Engineering)",
+      "url": "https://www.uber.com/blog/real-time-push-platform/",
+      "supports": "Moved from polling to server push (RAMEN)."
+    },
+    {
+      "title": "Uber's Next Gen Push Platform on gRPC",
+      "url": "https://eng.uber.com/blog/ubers-next-gen-push-platform-on-grpc/",
+      "supports": "Push platform moved to gRPC bidirectional streaming."
+    },
+    {
+      "title": "Designing Schemaless, Uber Engineering's Scalable Datastore Using MySQL",
+      "url": "https://eng.uber.com/schemaless-part-one-mysql-datastore/",
+      "supports": "Trips data moved to Schemaless, built on sharded MySQL."
+    },
+    {
+      "title": "Evolving Schemaless into a Distributed SQL Database (Docstore)",
+      "url": "https://eng.uber.com/schemaless-sql-database/",
+      "supports": "Schemaless evolved into Docstore."
+    },
+    {
+      "title": "Introducing uForwarder (Uber Engineering)",
+      "url": "https://www.uber.com/en-IN/blog/introducing-ufowarder/",
+      "supports": "One of the largest Kafka deployments, trillions of messages and petabytes per day."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Design Uber 🚕 | System Design Interview",
+    "instagramCaption": "YouTube only. Design Uber: system design interview, step by step.",
+    "hashtags": [
+      "#SystemDesign",
+      "#Uber",
+      "#SystemDesignInterview",
+      "#BackendEngineering"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "open1",
+      "chapter": "DESIGN UBER",
+      "title": "Design Uber",
+      "caption": "Design Uber. It's one of the most common system design interview questions. Let's answer it the way an interviewer expects, step by step.",
+      "captionSegments": [
+        {
+          "caption": "Design Uber.",
+          "speech": "Design Uber."
+        },
+        {
+          "caption": "It's one of the most common system design interview questions.",
+          "speech": "It's one of the most common system design interview questions."
+        },
+        {
+          "caption": "Let's answer it the way an interviewer expects, step by step.",
+          "speech": "Let's answer it the way an interviewer expects, step by step."
+        }
+      ],
+      "speech": "Design Uber. It's one of the most common system design interview questions. Let's answer it the way an interviewer expects, step by step.",
+      "seconds": 7.1,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "open2",
+      "chapter": "PLAN",
+      "title": "How we'll answer",
+      "caption": "First, requirements. Then a quick estimate, and the APIs. Then the high-level design, and deep dives into the hard parts: finding nearby drivers, matching, live tracking, and surge pricing.",
+      "captionSegments": [
+        {
+          "caption": "First, requirements. Then a quick estimate, and the APIs.",
+          "speech": "First, requirements. Then a quick estimate, and the A P Is."
+        },
+        {
+          "caption": "Then the high-level design, and deep dives into the hard parts:",
+          "speech": "Then the high-level design, and deep dives into the hard parts:"
+        },
+        {
+          "caption": "finding nearby drivers, matching, live tracking, and surge pricing.",
+          "speech": "finding nearby drivers, matching, live tracking, and surge pricing."
+        }
+      ],
+      "speech": "First, requirements. Then a quick estimate, and the A P Is. Then the high-level design, and deep dives into the hard parts: finding nearby drivers, matching, live tracking, and surge pricing.",
+      "seconds": 8.8,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "req1",
+      "chapter": "REQUIREMENTS",
+      "title": "Functional",
+      "caption": "Functional requirements. A rider enters pickup and drop, and sees a price and an ETA. The rider requests a ride, and the system matches a nearby driver. The driver accepts, and both see each other's location live. When the trip ends, the rider pays.",
+      "captionSegments": [
+        {
+          "caption": "Functional requirements. A rider enters pickup and drop, and sees a price and an ETA.",
+          "speech": "Functional requirements. A rider enters pickup and drop, and sees a price and an E T A."
+        },
+        {
+          "caption": "The rider requests a ride, and the system matches a nearby driver.",
+          "speech": "The rider requests a ride, and the system matches a nearby driver."
+        },
+        {
+          "caption": "The driver accepts, and both see each other's location live.",
+          "speech": "The driver accepts, and both see each other's location live."
+        },
+        {
+          "caption": "When the trip ends, the rider pays.",
+          "speech": "When the trip ends, the rider pays."
+        }
+      ],
+      "speech": "Functional requirements. A rider enters pickup and drop, and sees a price and an E T A. The rider requests a ride, and the system matches a nearby driver. The driver accepts, and both see each other's location live. When the trip ends, the rider pays.",
+      "seconds": 13.2,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "req2",
+      "chapter": "SCOPE",
+      "title": "Out of scope",
+      "caption": "We'll leave out food delivery, driver signup, and ratings, for now.",
+      "captionSegments": [
+        {
+          "caption": "We'll leave out food delivery, driver signup, and ratings, for now.",
+          "speech": "We'll leave out food delivery, driver signup, and ratings, for now."
+        }
+      ],
+      "speech": "We'll leave out food delivery, driver signup, and ratings, for now.",
+      "seconds": 3.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "req3",
+      "chapter": "NON-FUNCTIONAL",
+      "title": "Non-functional",
+      "caption": "Non-functional requirements. Matching must be fast, within seconds. One driver gets one ride at a time. No double booking. The system must be highly available, because people are waiting on the street. And it must scale to millions of rides a day.",
+      "captionSegments": [
+        {
+          "caption": "Non-functional requirements. Matching must be fast, within seconds.",
+          "speech": "Non-functional requirements. Matching must be fast, within seconds."
+        },
+        {
+          "caption": "One driver gets one ride at a time. No double booking.",
+          "speech": "One driver gets one ride at a time. No double booking."
+        },
+        {
+          "caption": "The system must be highly available, because people are waiting on the street.",
+          "speech": "The system must be highly available, because people are waiting on the street."
+        },
+        {
+          "caption": "And it must scale to millions of rides a day.",
+          "speech": "And it must scale to millions of rides a day."
+        }
+      ],
+      "speech": "Non-functional requirements. Matching must be fast, within seconds. One driver gets one ride at a time. No double booking. The system must be highly available, because people are waiting on the street. And it must scale to millions of rides a day.",
+      "seconds": 12.7,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "req4",
+      "chapter": "INSIGHT",
+      "title": "Write-heavy",
+      "caption": "Here's the key insight. Drivers keep sending their location, so the system is very write-heavy. And the main read is one question: which drivers are near this point?",
+      "captionSegments": [
+        {
+          "caption": "Here's the key insight.",
+          "speech": "Here's the key insight."
+        },
+        {
+          "caption": "Drivers keep sending their location, so the system is very write-heavy.",
+          "speech": "Drivers keep sending their location, so the system is very write-heavy."
+        },
+        {
+          "caption": "And the main read is one question: which drivers are near this point?",
+          "speech": "And the main read is one question: which drivers are near this point?"
+        }
+      ],
+      "speech": "Here's the key insight. Drivers keep sending their location, so the system is very write-heavy. And the main read is one question: which drivers are near this point?",
+      "seconds": 8.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "est1",
+      "chapter": "ESTIMATE",
+      "title": "Trips",
+      "caption": "Now a quick estimate. Uber reported about 4.1 billion trips in the third quarter of 2026. That's around 44 million trips a day, or about 500 trips every second on average.",
+      "captionSegments": [
+        {
+          "caption": "Now a quick estimate.",
+          "speech": "Now a quick estimate."
+        },
+        {
+          "caption": "Uber reported about 4.1 billion trips in the third quarter of 2026.",
+          "speech": "Uber reported about four point one billion trips in the third quarter of twenty twenty six."
+        },
+        {
+          "caption": "That's around 44 million trips a day, or about 500 trips every second on average.",
+          "speech": "That's around forty four million trips a day, or about five hundred trips every second on average."
+        }
+      ],
+      "speech": "Now a quick estimate. Uber reported about four point one billion trips in the third quarter of twenty twenty six. That's around forty four million trips a day, or about five hundred trips every second on average.",
+      "seconds": 9.4,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "est2",
+      "chapter": "ESTIMATE",
+      "title": "Location writes",
+      "caption": "Location updates are the bigger load. Let's assume 2 million drivers online at peak. Each phone sends its location every 4 seconds. That's 500,000 location writes per second.",
+      "captionSegments": [
+        {
+          "caption": "Location updates are the bigger load.",
+          "speech": "Location updates are the bigger load."
+        },
+        {
+          "caption": "Let's assume 2 million drivers online at peak.",
+          "speech": "Let's assume two million drivers online at peak."
+        },
+        {
+          "caption": "Each phone sends its location every 4 seconds.",
+          "speech": "Each phone sends its location every four seconds."
+        },
+        {
+          "caption": "That's 500,000 location writes per second.",
+          "speech": "That's five hundred thousand location writes per second."
+        }
+      ],
+      "speech": "Location updates are the bigger load. Let's assume two million drivers online at peak. Each phone sends its location every four seconds. That's five hundred thousand location writes per second.",
+      "seconds": 8.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "est3",
+      "chapter": "ESTIMATE",
+      "title": "In memory",
+      "caption": "Each update is tiny: a driver ID, latitude, longitude, and time. We only need the latest position for matching, so it can live in memory. Uber's own geo system was designed for a million writes per second.",
+      "captionSegments": [
+        {
+          "caption": "Each update is tiny: a driver ID, latitude, longitude, and time.",
+          "speech": "Each update is tiny: a driver I D, latitude, longitude, and time."
+        },
+        {
+          "caption": "We only need the latest position for matching, so it can live in memory.",
+          "speech": "We only need the latest position for matching, so it can live in memory."
+        },
+        {
+          "caption": "Uber's own geo system was designed for a million writes per second.",
+          "speech": "Uber's own geo system was designed for a million writes per second."
+        }
+      ],
+      "speech": "Each update is tiny: a driver I D, latitude, longitude, and time. We only need the latest position for matching, so it can live in memory. Uber's own geo system was designed for a million writes per second.",
+      "seconds": 11.2,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "api1",
+      "chapter": "APIS",
+      "title": "Rider APIs",
+      "caption": "Now the API endpoints. For riders: POST rides, with pickup and drop. It returns a ride ID, price, and ETA. GET ride by ID returns the status: searching, driver on the way, or in trip.",
+      "captionSegments": [
+        {
+          "caption": "Now the API endpoints.",
+          "speech": "Now the A P I endpoints."
+        },
+        {
+          "caption": "For riders: POST rides, with pickup and drop. It returns a ride ID, price, and ETA.",
+          "speech": "For riders: post rides, with pickup and drop. It returns a ride I D, price, and E T A."
+        },
+        {
+          "caption": "GET ride by ID returns the status: searching, driver on the way, or in trip.",
+          "speech": "get ride by I D returns the status: searching, driver on the way, or in trip."
+        }
+      ],
+      "speech": "Now the A P I endpoints. For riders: post rides, with pickup and drop. It returns a ride I D, price, and E T A. get ride by I D returns the status: searching, driver on the way, or in trip.",
+      "seconds": 10.6,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "api2",
+      "chapter": "APIS",
+      "title": "Driver APIs",
+      "caption": "For drivers: POST location, every 4 seconds. And POST accept, when the driver takes an offer.",
+      "captionSegments": [
+        {
+          "caption": "For drivers: POST location, every 4 seconds.",
+          "speech": "For drivers: post location, every four seconds."
+        },
+        {
+          "caption": "And POST accept, when the driver takes an offer.",
+          "speech": "And post accept, when the driver takes an offer."
+        }
+      ],
+      "speech": "For drivers: post location, every four seconds. And post accept, when the driver takes an offer.",
+      "seconds": 5.0,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "api3",
+      "chapter": "APIS",
+      "title": "Push",
+      "caption": "One more thing. Apps shouldn't keep asking the server for updates, again and again. Each app keeps one open connection, and the server pushes updates. Uber moved from repeated requests to its own push platform, now on gRPC streams.",
+      "captionSegments": [
+        {
+          "caption": "One more thing. Apps shouldn't keep asking the server for updates, again and again.",
+          "speech": "One more thing. Apps shouldn't keep asking the server for updates, again and again."
+        },
+        {
+          "caption": "Each app keeps one open connection, and the server pushes updates.",
+          "speech": "Each app keeps one open connection, and the server pushes updates."
+        },
+        {
+          "caption": "Uber moved from repeated requests to its own push platform, now on gRPC streams.",
+          "speech": "Uber moved from repeated requests to its own push platform, now on g R P C streams."
+        }
+      ],
+      "speech": "One more thing. Apps shouldn't keep asking the server for updates, again and again. Each app keeps one open connection, and the server pushes updates. Uber moved from repeated requests to its own push platform, now on g R P C streams.",
+      "seconds": 11.8,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "hld1",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "Clients and gateway",
+      "caption": "Now the high-level design. Two clients: the rider app and the driver app. Both talk to a load balancer and an API gateway, which handles auth and routing.",
+      "captionSegments": [
+        {
+          "caption": "Now the high-level design.",
+          "speech": "Now the high-level design."
+        },
+        {
+          "caption": "Two clients: the rider app and the driver app.",
+          "speech": "Two clients: the rider app and the driver app."
+        },
+        {
+          "caption": "Both talk to a load balancer and an API gateway, which handles auth and routing.",
+          "speech": "Both talk to a load balancer and an A P I gateway, which handles auth and routing."
+        }
+      ],
+      "speech": "Now the high-level design. Two clients: the rider app and the driver app. Both talk to a load balancer and an A P I gateway, which handles auth and routing.",
+      "seconds": 8.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "hld2",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "Location path",
+      "caption": "Driver locations go to the location service. It writes the latest position into an in-memory geo index.",
+      "captionSegments": [
+        {
+          "caption": "Driver locations go to the location service.",
+          "speech": "Driver locations go to the location service."
+        },
+        {
+          "caption": "It writes the latest position into an in-memory geo index.",
+          "speech": "It writes the latest position into an in-memory geo index."
+        }
+      ],
+      "speech": "Driver locations go to the location service. It writes the latest position into an in-memory geo index.",
+      "seconds": 5.3,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "hld3",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "Ride path",
+      "caption": "Ride requests go to the ride service, which stores the trip in the trips database. It asks the pricing service for a fare, and the matching service for a driver. The matching service reads nearby drivers from the geo index.",
+      "captionSegments": [
+        {
+          "caption": "Ride requests go to the ride service, which stores the trip in the trips database.",
+          "speech": "Ride requests go to the ride service, which stores the trip in the trips database."
+        },
+        {
+          "caption": "It asks the pricing service for a fare, and the matching service for a driver.",
+          "speech": "It asks the pricing service for a fare, and the matching service for a driver."
+        },
+        {
+          "caption": "The matching service reads nearby drivers from the geo index.",
+          "speech": "The matching service reads nearby drivers from the geo index."
+        }
+      ],
+      "speech": "Ride requests go to the ride service, which stores the trip in the trips database. It asks the pricing service for a fare, and the matching service for a driver. The matching service reads nearby drivers from the geo index.",
+      "seconds": 12.1,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "hld4",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "Push and async",
+      "caption": "Offers and live updates go out through the push gateway. Trip events go into Kafka, a message queue. Payments, receipts, and analytics read from there.",
+      "captionSegments": [
+        {
+          "caption": "Offers and live updates go out through the push gateway.",
+          "speech": "Offers and live updates go out through the push gateway."
+        },
+        {
+          "caption": "Trip events go into Kafka, a message queue.",
+          "speech": "Trip events go into Kafka, a message queue."
+        },
+        {
+          "caption": "Payments, receipts, and analytics read from there.",
+          "speech": "Payments, receipts, and analytics read from there."
+        }
+      ],
+      "speech": "Offers and live updates go out through the push gateway. Trip events go into Kafka, a message queue. Payments, receipts, and analytics read from there.",
+      "seconds": 7.7,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "hld5",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "Two hot paths",
+      "caption": "So there are two hot paths: location writes, and ride matching. Everything else can be async.",
+      "captionSegments": [
+        {
+          "caption": "So there are two hot paths: location writes, and ride matching.",
+          "speech": "So there are two hot paths: location writes, and ride matching."
+        },
+        {
+          "caption": "Everything else can be async.",
+          "speech": "Everything else can be async."
+        }
+      ],
+      "speech": "So there are two hot paths: location writes, and ride matching. Everything else can be async.",
+      "seconds": 5.0,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "geo1",
+      "chapter": "DEEP DIVE 1",
+      "title": "The problem",
+      "caption": "Deep dive one: how do we find nearby drivers fast? Scanning latitude and longitude ranges in a database is too slow, when every position changes every 4 seconds.",
+      "captionSegments": [
+        {
+          "caption": "Deep dive one: how do we find nearby drivers fast?",
+          "speech": "Deep dive one: how do we find nearby drivers fast?"
+        },
+        {
+          "caption": "Scanning latitude and longitude ranges in a database is too slow,",
+          "speech": "Scanning latitude and longitude ranges in a database is too slow,"
+        },
+        {
+          "caption": "when every position changes every 4 seconds.",
+          "speech": "when every position changes every four seconds."
+        }
+      ],
+      "speech": "Deep dive one: how do we find nearby drivers fast? Scanning latitude and longitude ranges in a database is too slow, when every position changes every four seconds.",
+      "seconds": 8.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "geo2",
+      "chapter": "DEEP DIVE 1",
+      "title": "H3 cells",
+      "caption": "Instead, we cut the map into cells. Uber built H3, an open-source grid of hexagons. Every point on Earth falls in one hexagon, with a 64-bit cell ID.",
+      "captionSegments": [
+        {
+          "caption": "Instead, we cut the map into cells.",
+          "speech": "Instead, we cut the map into cells."
+        },
+        {
+          "caption": "Uber built H3, an open-source grid of hexagons.",
+          "speech": "Uber built H three, an open-source grid of hexagons."
+        },
+        {
+          "caption": "Every point on Earth falls in one hexagon, with a 64-bit cell ID.",
+          "speech": "Every point on Earth falls in one hexagon, with a sixty four bit cell I D."
+        }
+      ],
+      "speech": "Instead, we cut the map into cells. Uber built H three, an open-source grid of hexagons. Every point on Earth falls in one hexagon, with a sixty four bit cell I D.",
+      "seconds": 8.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "geo3",
+      "chapter": "DEEP DIVE 1",
+      "title": "Geo index",
+      "caption": "Our geo index is simple: cell ID to the set of drivers in it. When a driver moves to a new cell, remove them from the old one, add them to the new one. Finding nearby drivers is now a lookup of a few cells, not a scan.",
+      "captionSegments": [
+        {
+          "caption": "Our geo index is simple: cell ID to the set of drivers in it.",
+          "speech": "Our geo index is simple: cell I D to the set of drivers in it."
+        },
+        {
+          "caption": "When a driver moves to a new cell, remove them from the old one, add them to the new one.",
+          "speech": "When a driver moves to a new cell, remove them from the old one, add them to the new one."
+        },
+        {
+          "caption": "Finding nearby drivers is now a lookup of a few cells, not a scan.",
+          "speech": "Finding nearby drivers is now a lookup of a few cells, not a scan."
+        }
+      ],
+      "speech": "Our geo index is simple: cell I D to the set of drivers in it. When a driver moves to a new cell, remove them from the old one, add them to the new one. Finding nearby drivers is now a lookup of a few cells, not a scan.",
+      "seconds": 14.4,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "geo4",
+      "chapter": "DEEP DIVE 1",
+      "title": "Sharding",
+      "caption": "One machine can't hold the whole world, so we shard the index by cell ID. Uber used a consistent hash ring, called Ringpop, to spread the work across servers. A query only touches the few servers that own the nearby cells.",
+      "captionSegments": [
+        {
+          "caption": "One machine can't hold the whole world, so we shard the index by cell ID.",
+          "speech": "One machine can't hold the whole world, so we shard the index by cell I D."
+        },
+        {
+          "caption": "Uber used a consistent hash ring, called Ringpop, to spread the work across servers.",
+          "speech": "Uber used a consistent hash ring, called Ringpop, to spread the work across servers."
+        },
+        {
+          "caption": "A query only touches the few servers that own the nearby cells.",
+          "speech": "A query only touches the few servers that own the nearby cells."
+        }
+      ],
+      "speech": "One machine can't hold the whole world, so we shard the index by cell I D. Uber used a consistent hash ring, called Ringpop, to spread the work across servers. A query only touches the few servers that own the nearby cells.",
+      "seconds": 12.4,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "match1",
+      "chapter": "DEEP DIVE 2",
+      "title": "Candidates",
+      "caption": "Deep dive two: matching. The rider's pickup point maps to a cell. We take that cell and the ring of cells around it, and collect the available drivers.",
+      "captionSegments": [
+        {
+          "caption": "Deep dive two: matching.",
+          "speech": "Deep dive two: matching."
+        },
+        {
+          "caption": "The rider's pickup point maps to a cell.",
+          "speech": "The rider's pickup point maps to a cell."
+        },
+        {
+          "caption": "We take that cell and the ring of cells around it, and collect the available drivers.",
+          "speech": "We take that cell and the ring of cells around it, and collect the available drivers."
+        }
+      ],
+      "speech": "Deep dive two: matching. The rider's pickup point maps to a cell. We take that cell and the ring of cells around it, and collect the available drivers.",
+      "seconds": 8.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "match2",
+      "chapter": "DEEP DIVE 2",
+      "title": "Rank by ETA",
+      "caption": "Straight-line distance can lie, because of rivers and one-way roads. So an ETA service computes the real drive time on the road map, and we sort by it.",
+      "captionSegments": [
+        {
+          "caption": "Straight-line distance can lie, because of rivers and one-way roads.",
+          "speech": "Straight-line distance can lie, because of rivers and one-way roads."
+        },
+        {
+          "caption": "So an ETA service computes the real drive time on the road map, and we sort by it.",
+          "speech": "So an E T A service computes the real drive time on the road map, and we sort by it."
+        }
+      ],
+      "speech": "Straight-line distance can lie, because of rivers and one-way roads. So an E T A service computes the real drive time on the road map, and we sort by it.",
+      "seconds": 8.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "match3",
+      "chapter": "DEEP DIVE 2",
+      "title": "Offer",
+      "caption": "We send an offer to the best driver, with a short timeout. If they decline or time out, the offer goes to the next driver.",
+      "captionSegments": [
+        {
+          "caption": "We send an offer to the best driver, with a short timeout.",
+          "speech": "We send an offer to the best driver, with a short timeout."
+        },
+        {
+          "caption": "If they decline or time out, the offer goes to the next driver.",
+          "speech": "If they decline or time out, the offer goes to the next driver."
+        }
+      ],
+      "speech": "We send an offer to the best driver, with a short timeout. If they decline or time out, the offer goes to the next driver.",
+      "seconds": 7.7,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "match4",
+      "chapter": "DEEP DIVE 2",
+      "title": "No double booking",
+      "caption": "Now the tricky part: no double booking. Two riders might pick the same driver at the same moment. So we reserve the driver with an atomic update: set busy, only if still available. Only one request wins. The other moves on to the next driver.",
+      "captionSegments": [
+        {
+          "caption": "Now the tricky part: no double booking.",
+          "speech": "Now the tricky part: no double booking."
+        },
+        {
+          "caption": "Two riders might pick the same driver at the same moment.",
+          "speech": "Two riders might pick the same driver at the same moment."
+        },
+        {
+          "caption": "So we reserve the driver with an atomic update: set busy, only if still available.",
+          "speech": "So we reserve the driver with an atomic update: set busy, only if still available."
+        },
+        {
+          "caption": "Only one request wins. The other moves on to the next driver.",
+          "speech": "Only one request wins. The other moves on to the next driver."
+        }
+      ],
+      "speech": "Now the tricky part: no double booking. Two riders might pick the same driver at the same moment. So we reserve the driver with an atomic update: set busy, only if still available. Only one request wins. The other moves on to the next driver.",
+      "seconds": 13.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "match5",
+      "chapter": "DEEP DIVE 2",
+      "title": "Idempotency",
+      "caption": "And every booking carries a unique idempotency key, so a retry never books a second trip.",
+      "captionSegments": [
+        {
+          "caption": "And every booking carries a unique idempotency key, so a retry never books a second trip.",
+          "speech": "And every booking carries a unique, idem potency key, so a retry never books a second trip."
+        }
+      ],
+      "speech": "And every booking carries a unique, idem potency key, so a retry never books a second trip.",
+      "seconds": 5.0,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "track1",
+      "chapter": "DEEP DIVE 3",
+      "title": "Live tracking",
+      "caption": "Deep dive three: live tracking. The driver app keeps sending its location. The ride service knows which rider is waiting for this driver. So the push gateway streams each new position to that rider's open connection.",
+      "captionSegments": [
+        {
+          "caption": "Deep dive three: live tracking.",
+          "speech": "Deep dive three: live tracking."
+        },
+        {
+          "caption": "The driver app keeps sending its location.",
+          "speech": "The driver app keeps sending its location."
+        },
+        {
+          "caption": "The ride service knows which rider is waiting for this driver.",
+          "speech": "The ride service knows which rider is waiting for this driver."
+        },
+        {
+          "caption": "So the push gateway streams each new position to that rider's open connection.",
+          "speech": "So the push gateway streams each new position to that rider's open connection."
+        }
+      ],
+      "speech": "Deep dive three: live tracking. The driver app keeps sending its location. The ride service knows which rider is waiting for this driver. So the push gateway streams each new position to that rider's open connection.",
+      "seconds": 10.9,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "track2",
+      "chapter": "DEEP DIVE 3",
+      "title": "Push wins",
+      "caption": "No polling, less battery, and the car moves on the map in near real time.",
+      "captionSegments": [
+        {
+          "caption": "No polling, less battery, and the car moves on the map in near real time.",
+          "speech": "No polling, less battery, and the car moves on the map in near real time."
+        }
+      ],
+      "speech": "No polling, less battery, and the car moves on the map in near real time.",
+      "seconds": 4.7,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "surge1",
+      "chapter": "DEEP DIVE 4",
+      "title": "Supply vs demand",
+      "caption": "Deep dive four: surge pricing. Uber measures supply and demand in each hexagon of a city. More ride requests than drivers in a cell? The price multiplier goes up.",
+      "captionSegments": [
+        {
+          "caption": "Deep dive four: surge pricing.",
+          "speech": "Deep dive four: surge pricing."
+        },
+        {
+          "caption": "Uber measures supply and demand in each hexagon of a city.",
+          "speech": "Uber measures supply and demand in each hexagon of a city."
+        },
+        {
+          "caption": "More ride requests than drivers in a cell? The price multiplier goes up.",
+          "speech": "More ride requests than drivers in a cell? The price multiplier goes up."
+        }
+      ],
+      "speech": "Deep dive four: surge pricing. Uber measures supply and demand in each hexagon of a city. More ride requests than drivers in a cell? The price multiplier goes up.",
+      "seconds": 8.8,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "surge2",
+      "chapter": "DEEP DIVE 4",
+      "title": "Balance",
+      "caption": "Higher prices bring more drivers to that area, and calm the demand. And the fare is shown before the rider confirms.",
+      "captionSegments": [
+        {
+          "caption": "Higher prices bring more drivers to that area, and calm the demand.",
+          "speech": "Higher prices bring more drivers to that area, and calm the demand."
+        },
+        {
+          "caption": "And the fare is shown before the rider confirms.",
+          "speech": "And the fare is shown before the rider confirms."
+        }
+      ],
+      "speech": "Higher prices bring more drivers to that area, and calm the demand. And the fare is shown before the rider confirms.",
+      "seconds": 6.5,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "data1",
+      "chapter": "DATA",
+      "title": "Trips",
+      "caption": "Now, data storage. Trips are critical, so they go in a durable database, sharded by trip ID. Uber built Schemaless on top of MySQL for this, and later Docstore.",
+      "captionSegments": [
+        {
+          "caption": "Now, data storage.",
+          "speech": "Now, data storage."
+        },
+        {
+          "caption": "Trips are critical, so they go in a durable database, sharded by trip ID.",
+          "speech": "Trips are critical, so they go in a durable database, sharded by trip I D."
+        },
+        {
+          "caption": "Uber built Schemaless on top of MySQL for this, and later Docstore.",
+          "speech": "Uber built Schemaless on top of My S Q L for this, and later Docstore."
+        }
+      ],
+      "speech": "Now, data storage. Trips are critical, so they go in a durable database, sharded by trip I D. Uber built Schemaless on top of My S Q L for this, and later Docstore.",
+      "seconds": 8.8,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "data2",
+      "chapter": "DATA",
+      "title": "Locations",
+      "caption": "Driver locations stay in memory for matching. The full stream also goes into Kafka, for ETAs, analytics, and audits. Uber runs one of the largest Kafka setups, with trillions of messages a day.",
+      "captionSegments": [
+        {
+          "caption": "Driver locations stay in memory for matching.",
+          "speech": "Driver locations stay in memory for matching."
+        },
+        {
+          "caption": "The full stream also goes into Kafka, for ETAs, analytics, and audits.",
+          "speech": "The full stream also goes into Kafka, for E T As, analytics, and audits."
+        },
+        {
+          "caption": "Uber runs one of the largest Kafka setups, with trillions of messages a day.",
+          "speech": "Uber runs one of the largest Kafka setups, with trillions of messages a day."
+        }
+      ],
+      "speech": "Driver locations stay in memory for matching. The full stream also goes into Kafka, for E T As, analytics, and audits. Uber runs one of the largest Kafka setups, with trillions of messages a day.",
+      "seconds": 10.0,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "data3",
+      "chapter": "DATA",
+      "title": "Payments",
+      "caption": "Payments happen after the trip, from an event in the queue. With retries and an idempotency key, a rider is never charged twice.",
+      "captionSegments": [
+        {
+          "caption": "Payments happen after the trip, from an event in the queue.",
+          "speech": "Payments happen after the trip, from an event in the queue."
+        },
+        {
+          "caption": "With retries and an idempotency key, a rider is never charged twice.",
+          "speech": "With retries and an idem potency key, a rider is never charged twice."
+        }
+      ],
+      "speech": "Payments happen after the trip, from an event in the queue. With retries and an idem potency key, a rider is never charged twice.",
+      "seconds": 7.1,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "scale1",
+      "chapter": "SCALE",
+      "title": "Stateless and sharded",
+      "caption": "Finally, scale and reliability. The API services are stateless, so we just add more servers behind the load balancer. The geo index and matching are sharded by cell. If a server dies, only its cells move.",
+      "captionSegments": [
+        {
+          "caption": "Finally, scale and reliability.",
+          "speech": "Finally, scale and reliability."
+        },
+        {
+          "caption": "The API services are stateless, so we just add more servers behind the load balancer.",
+          "speech": "The A P I services are stateless, so we just add more servers behind the load balancer."
+        },
+        {
+          "caption": "The geo index and matching are sharded by cell. If a server dies, only its cells move.",
+          "speech": "The geo index and matching are sharded by cell. If a server dies, only its cells move."
+        }
+      ],
+      "speech": "Finally, scale and reliability. The A P I services are stateless, so we just add more servers behind the load balancer. The geo index and matching are sharded by cell. If a server dies, only its cells move.",
+      "seconds": 10.9,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "scale2",
+      "chapter": "SCALE",
+      "title": "Hot cells",
+      "caption": "Busy places like airports get hot. We add read replicas for those cells, so one server isn't overloaded.",
+      "captionSegments": [
+        {
+          "caption": "Busy places like airports get hot.",
+          "speech": "Busy places like airports get hot."
+        },
+        {
+          "caption": "We add read replicas for those cells, so one server isn't overloaded.",
+          "speech": "We add read replicas for those cells, so one server isn't overloaded."
+        }
+      ],
+      "speech": "Busy places like airports get hot. We add read replicas for those cells, so one server isn't overloaded.",
+      "seconds": 5.6,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "scale3",
+      "chapter": "SCALE",
+      "title": "Data center failure",
+      "caption": "And if a whole data center fails? Uber described a clever trick. It keeps sending an encrypted summary of the trip to the driver's phone. The backup data center rebuilds the trip from the phone.",
+      "captionSegments": [
+        {
+          "caption": "And if a whole data center fails? Uber described a clever trick.",
+          "speech": "And if a whole data center fails? Uber described a clever trick."
+        },
+        {
+          "caption": "It keeps sending an encrypted summary of the trip to the driver's phone.",
+          "speech": "It keeps sending an encrypted summary of the trip to the driver's phone."
+        },
+        {
+          "caption": "The backup data center rebuilds the trip from the phone.",
+          "speech": "The backup data center rebuilds the trip from the phone."
+        }
+      ],
+      "speech": "And if a whole data center fails? Uber described a clever trick. It keeps sending an encrypted summary of the trip to the driver's phone. The backup data center rebuilds the trip from the phone.",
+      "seconds": 10.6,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "recap1",
+      "chapter": "RECAP",
+      "title": "Location path",
+      "caption": "Let's recap. Drivers send their location every 4 seconds into an in-memory geo index, sharded by H3 cell.",
+      "captionSegments": [
+        {
+          "caption": "Let's recap.",
+          "speech": "Let's recap."
+        },
+        {
+          "caption": "Drivers send their location every 4 seconds into an in-memory geo index, sharded by H3 cell.",
+          "speech": "Drivers send their location every four seconds into an in-memory geo index, sharded by H three cell."
+        }
+      ],
+      "speech": "Let's recap. Drivers send their location every four seconds into an in-memory geo index, sharded by H three cell.",
+      "seconds": 5.6,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "recap2",
+      "chapter": "RECAP",
+      "title": "Ride path",
+      "caption": "A ride request checks nearby cells, ranks drivers by ETA, and reserves one atomically. Updates are pushed over open connections, and everything else flows through Kafka.",
+      "captionSegments": [
+        {
+          "caption": "A ride request checks nearby cells, ranks drivers by ETA, and reserves one atomically.",
+          "speech": "A ride request checks nearby cells, ranks drivers by E T A, and reserves one atomically."
+        },
+        {
+          "caption": "Updates are pushed over open connections, and everything else flows through Kafka.",
+          "speech": "Updates are pushed over open connections, and everything else flows through Kafka."
+        }
+      ],
+      "speech": "A ride request checks nearby cells, ranks drivers by E T A, and reserves one atomically. Updates are pushed over open connections, and everything else flows through Kafka.",
+      "seconds": 7.9,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    },
+    {
+      "id": "cta",
+      "chapter": "SUBSCRIBE",
+      "title": "Subscribe",
+      "caption": "If this helped, subscribe to sudoengineer for more system design, step by step.",
+      "captionSegments": [
+        {
+          "caption": "If this helped, subscribe to sudoengineer for more system design, step by step.",
+          "speech": "If this helped, subscribe to sudo engineer for more system design, step by step."
+        }
+      ],
+      "speech": "If this helped, subscribe to sudo engineer for more system design, step by step.",
+      "seconds": 4.1,
+      "pauseAfter": 0.3,
+      "visual": "uber-2d"
+    }
+  ]
+}

@@ -62,11 +62,11 @@ export function paperTexture(base: string, speck: string, seed: number) {
 }
 
 /** Shared paper studio: renderer, lights, table and wall, with a cream-to-night mood control. */
-export function createStudio(output: HTMLCanvasElement) {
+export function createStudio(output: HTMLCanvasElement, width = WIDTH, height = HEIGHT) {
   const gl = document.createElement("canvas");
   const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
-  renderer.setSize(WIDTH, HEIGHT, false);
+  renderer.setSize(width, height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -123,13 +123,13 @@ export function createStudio(output: HTMLCanvasElement) {
     room.dispose(); environment.dispose(); pmrem.dispose(); renderer.dispose(); renderer.forceContextLoss();
   }
 
-  return { gl, renderer, out2d, scene, hemi, key, rim, tableMaterial, wallMaterial, mood, dispose };
+  return { gl, renderer, out2d, scene, hemi, key, rim, tableMaterial, wallMaterial, mood, dispose, width, height };
 }
 export type Studio = ReturnType<typeof createStudio>;
 
-export function createCamera(fov = 46) {
-  const camera = new THREE.PerspectiveCamera(fov, WIDTH / HEIGHT, .05, 160);
-  const halfWidth = (f: number) => Math.tan(THREE.MathUtils.degToRad(f) / 2) * WIDTH / HEIGHT;
+export function createCamera(fov = 46, aspect = WIDTH / HEIGHT) {
+  const camera = new THREE.PerspectiveCamera(fov, aspect, .05, 160);
+  const halfWidth = (f: number) => Math.tan(THREE.MathUtils.degToRad(f) / 2) * aspect;
   // Frame a target by the world width visible across the vertical canvas; nudge it below centre for the type zone.
   const shot = (target: XYZ, direction: XYZ, width: number, f = fov): Pose => {
     const dir = new THREE.Vector3(...direction).normalize();
@@ -170,7 +170,7 @@ export function blurredDraw(studio: Studio, camera: THREE.Camera, t: number, spe
     apply(t - (samples === 1 ? 0 : (i / (samples - 1)) / 60));
     renderer.render(scene, camera);
     out2d.globalAlpha = 1 / (i + 1);
-    out2d.drawImage(gl, 0, 0, WIDTH, HEIGHT);
+    out2d.drawImage(gl, 0, 0, studio.width, studio.height);
   }
   out2d.globalAlpha = 1;
 }

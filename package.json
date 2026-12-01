@@ -21,7 +21,8 @@
     "reel": "tsx scripts/reel.ts",
     "render": "tsx scripts/render.ts",
     "voice": "tsx scripts/reel.ts voice",
-    "captions": "tsx scripts/captions.ts"
+    "captions": "tsx scripts/captions.ts",
+    "proof": "tsx scripts/proof.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.5",

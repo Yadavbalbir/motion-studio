@@ -1,0 +1,276 @@
+{
+  "slug": "crowdstrike-canary",
+  "title": "Day 4/100: Ek File Ne Duniya Rok Di (CrowdStrike, Canary Deployments)",
+  "topic": "The CrowdStrike outage of 19 July 2024 and why staged canary rollouts exist",
+  "audience": "Hinglish-speaking developers and students following the Decoding System Design series",
+  "takeaway": "A faulty config update reached every online Windows host at once and crashed 8.5 million; ship to 1% first, then 10%, then all, and roll back fast.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "CrowdStrike: Channel File 291 remediation hub and Preliminary Post Incident Review",
+      "url": "https://www.crowdstrike.com/falcon-content-update-remediation-and-guidance-hub/",
+      "supports": "Released 19 Jul 2024 at 04:09 UTC, reverted 05:27 UTC; Rapid Response Content is configuration data, not code; commitment to a staggered deployment strategy starting with a canary deployment."
+    },
+    {
+      "title": "CrowdStrike: Channel File 291 Root Cause Analysis (6 Aug 2024)",
+      "url": "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf",
+      "supports": "The Template Type defined 21 input fields while the integration code supplied 20; reading the 21st caused an out-of-bounds memory read."
+    },
+    {
+      "title": "TechTarget: CrowdStrike details errors that led to mass IT outage",
+      "url": "https://www.techtarget.com/searchSecurity/news/366602392/CrowdStrike-details-errors-that-led-to-mass-IT-outage",
+      "supports": "Independent summary of the 21 vs 20 field mismatch and the validator bug."
+    },
+    {
+      "title": "Microsoft: Helping our customers through the CrowdStrike outage (20 Jul 2024)",
+      "url": "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/",
+      "supports": "Microsoft estimated the update affected 8.5 million Windows devices (85 lakh)."
+    },
+    {
+      "title": "SlashGear: Flights, banking and more brought to standstill in global outage",
+      "url": "https://www.slashgear.com/1626136/global-tech-outage-flights-banking-microsoft/",
+      "supports": "Delhi Airport went manual, writing boarding passes and baggage tags by hand; IndiGo, SpiceJet and Akasa switched to manual check-in."
+    },
+    {
+      "title": "CIO Dive: Delta grapples with $500M in CrowdStrike outage costs (31 Jul 2024)",
+      "url": "https://www.ciodive.com/news/delta-crowdstrike-outage-costs/722970/",
+      "supports": "Delta CEO Ed Bastian put the cost at $500 million over five days."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "One File Crashed 8.5 Million Computers 💀 Why Canary Deployments Exist | Day 4/100",
+    "instagramCaption": "19 July 2024. Delhi airport pe boarding pass haath se likhe ja rahe the. Wajah? Ek file. 💀\n\nCrowdStrike ki ek config update ne 85 lakh Windows computers crash kar diye. Asli galti bug nahi thi: update sabko ek saath gaya.\n\nRule: pehle 1% (canary), phir 10%, phir sab.\n\nDay 4/100 · Decoding System Design\nFollow @balbiryadav.ai for Day 5.\n\nSources: CrowdStrike PIR and RCA, Microsoft (8.5M estimate), SlashGear, CIO Dive.",
+    "hashtags": [
+      "#SystemDesign",
+      "#CrowdStrike",
+      "#CanaryDeployment",
+      "#TechInHindi",
+      "#SystemDesignDecoding"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "cold-open",
+      "chapter": "DAY 4 / 100",
+      "title": "One file, handwritten passes",
+      "caption": "19 July 2024. Delhi airport pe boarding pass haath se likhe ja rahe the. Aur wajah? Ek file. Microsoft ke hisaab se, 85 lakh computers ek saath crash. Welcome to Day 4 of 100, Decoding System Design.",
+      "captionSegments": [
+        {
+          "caption": "19 July 2024. Delhi airport pe boarding pass haath se likhe ja rahe the.",
+          "speech": "Nineteen July, twenty twenty four। Delhi airport पे boarding pass हाथ से लिखे जा रहे थे।"
+        },
+        {
+          "caption": "Aur wajah? Ek file.",
+          "speech": "और वजह? एक file।"
+        },
+        {
+          "caption": "Microsoft ke hisaab se, 85 lakh computers ek saath crash.",
+          "speech": "Microsoft के हिसाब से, eighty five lakh computers एक साथ crash।"
+        },
+        {
+          "caption": "Welcome to Day 4 of 100, Decoding System Design.",
+          "speech": "Welcome to Day four of one hundred, Decoding System Design।"
+        }
+      ],
+      "speech": "Nineteen July, twenty twenty four। Delhi airport पे boarding pass हाथ से लिखे जा रहे थे। और वजह? एक file। Microsoft के हिसाब से, eighty five lakh computers एक साथ crash। Welcome to Day four of one hundred, Decoding System Design।",
+      "seconds": 11,
+      "pauseAfter": 0.25,
+      "visual": "crowdstrike-motion"
+    },
+    {
+      "id": "company",
+      "chapter": "CROWDSTRIKE",
+      "title": "Security in the kernel",
+      "caption": "Dekho, yeh hai CrowdStrike. Badi companies ke computers ki security inke haath mein hai. Inka software Windows ke kernel mein chalta hai, yaani operating system ke dil mein.",
+      "captionSegments": [
+        {
+          "caption": "Dekho, yeh hai CrowdStrike.",
+          "speech": "देखो, यह है CrowdStrike।"
+        },
+        {
+          "caption": "Badi companies ke computers ki security inke haath mein hai.",
+          "speech": "बड़ी companies के computers की security इनके हाथ में है।"
+        },
+        {
+          "caption": "Inka software Windows ke kernel mein chalta hai, yaani operating system ke dil mein.",
+          "speech": "इनका software Windows के kernel में चलता है, यानी operating system के दिल में।"
+        }
+      ],
+      "speech": "देखो, यह है CrowdStrike। बड़ी companies के computers की security इनके हाथ में है। इनका software Windows के kernel में चलता है, यानी operating system के दिल में।",
+      "seconds": 8,
+      "pauseAfter": 0.25,
+      "visual": "crowdstrike-motion"
+    },
+    {
+      "id": "update",
+      "chapter": "19 JUL 2024",
+      "title": "Channel File 291",
+      "caption": "Subah 4:09 UTC, yaani India mein 9:39. CrowdStrike ek chhoti si update bhejta hai. Channel File 291. Code bhi nahi, bas ek config file.",
+      "captionSegments": [
+        {
+          "caption": "Subah 4:09 UTC, yaani India mein 9:39.",
+          "speech": "सुबह four oh nine U T C, यानी India में nine thirty nine।"
+        },
+        {
+          "caption": "CrowdStrike ek chhoti si update bhejta hai.",
+          "speech": "CrowdStrike एक छोटी सी update भेजता है।"
+        },
+        {
+          "caption": "Channel File 291.",
+          "speech": "Channel File two nine one।"
+        },
+        {
+          "caption": "Code bhi nahi, bas ek config file.",
+          "speech": "Code भी नहीं, बस एक config file।"
+        }
+      ],
+      "speech": "सुबह four oh nine U T C, यानी India में nine thirty nine। CrowdStrike एक छोटी सी update भेजता है। Channel File two nine one। Code भी नहीं, बस एक config file।",
+      "seconds": 8,
+      "pauseAfter": 0.25,
+      "visual": "crowdstrike-motion"
+    },
+    {
+      "id": "bug",
+      "chapter": "THE BUG",
+      "title": "21 fields vs 20",
+      "caption": "File kehti hai, 21 cheezein check karo. Lekin code ke paas sirf 20 thi. Code ne 21st dhoondha, memory ke bahar. Aur Windows ne seedha blue screen de di.",
+      "captionSegments": [
+        {
+          "caption": "File kehti hai, 21 cheezein check karo.",
+          "speech": "File कहती है, twenty one चीज़ें check करो।"
+        },
+        {
+          "caption": "Lekin code ke paas sirf 20 thi.",
+          "speech": "लेकिन code के पास सिर्फ़ twenty थीं।"
+        },
+        {
+          "caption": "Code ne 21st dhoondha, memory ke bahar.",
+          "speech": "Code ने twenty first ढूँढा, memory के बाहर।"
+        },
+        {
+          "caption": "Aur Windows ne seedha blue screen de di.",
+          "speech": "और Windows ने सीधा blue screen दे दी।"
+        }
+      ],
+      "speech": "File कहती है, twenty one चीज़ें check करो। लेकिन code के पास सिर्फ़ twenty थीं। Code ने twenty first ढूँढा, memory के बाहर। और Windows ने सीधा blue screen दे दी।",
+      "seconds": 8.5,
+      "pauseAfter": 0.25,
+      "visual": "crowdstrike-motion"
+    },
+    {
+      "id": "mistake",
+      "chapter": "THE REAL MISTAKE",
+      "title": "Everyone at once",
+      "caption": "Lekin asli galti bug nahi thi. Asli galti yeh thi ki jo bhi computer online tha, sabko ek saath update mil gaya. 78 minute mein wapas liya, par tab tak duniya ruk chuki thi.",
+      "captionSegments": [
+        {
+          "caption": "Lekin asli galti bug nahi thi.",
+          "speech": "लेकिन असली ग़लती bug नहीं थी।"
+        },
+        {
+          "caption": "Asli galti yeh thi ki jo bhi computer online tha, sabko ek saath update mil gaya.",
+          "speech": "असली ग़लती यह थी कि जो भी computer online था, सबको एक साथ update मिल गया।"
+        },
+        {
+          "caption": "78 minute mein wapas liya, par tab tak duniya ruk chuki thi.",
+          "speech": "seventy eight minute में वापस लिया, पर तब तक दुनिया रुक चुकी थी।"
+        }
+      ],
+      "speech": "लेकिन असली ग़लती bug नहीं थी। असली ग़लती यह थी कि जो भी computer online था, सबको एक साथ update मिल गया। seventy eight minute में वापस लिया, पर तब तक दुनिया रुक चुकी थी।",
+      "seconds": 9.5,
+      "pauseAfter": 0.25,
+      "visual": "crowdstrike-motion"
+    },
+    {
+      "id": "canary",
+      "chapter": "CANARY",
+      "title": "1% then 10% then all",
+      "caption": "Isiliye badi companies kabhi sabko ek saath update nahi bhejti. Pehle 1%, jise canary kehte hain. Sab theek? Phir 10%. Phir sab. Kuch toota? Rollback, aur nuksaan sirf 1% pe.",
+      "captionSegments": [
+        {
+          "caption": "Isiliye badi companies kabhi sabko ek saath update nahi bhejti.",
+          "speech": "इसीलिए बड़ी companies कभी सबको एक साथ update नहीं भेजतीं।"
+        },
+        {
+          "caption": "Pehle 1%, jise canary kehte hain.",
+          "speech": "पहले one percent, जिसे canary कहते हैं।"
+        },
+        {
+          "caption": "Sab theek? Phir 10%. Phir sab.",
+          "speech": "सब ठीक? फिर ten percent। फिर सब।"
+        },
+        {
+          "caption": "Kuch toota? Rollback, aur nuksaan sirf 1% pe.",
+          "speech": "कुछ टूटा? Rollback, और नुकसान सिर्फ़ one percent पे।"
+        }
+      ],
+      "speech": "इसीलिए बड़ी companies कभी सबको एक साथ update नहीं भेजतीं। पहले one percent, जिसे canary कहते हैं। सब ठीक? फिर ten percent। फिर सब। कुछ टूटा? Rollback, और नुकसान सिर्फ़ one percent पे।",
+      "seconds": 10.5,
+      "pauseAfter": 0.25,
+      "visual": "crowdstrike-motion"
+    },
+    {
+      "id": "proof",
+      "chapter": "THE AFTERMATH",
+      "title": "Canary, Delta's bill",
+      "caption": "Baad mein CrowdStrike ne khud likha, ab staggered deployment, canary se shuru. Aur sirf Delta Airlines ka nuksaan? 500 million dollar.",
+      "captionSegments": [
+        {
+          "caption": "Baad mein CrowdStrike ne khud likha,",
+          "speech": "बाद में CrowdStrike ने खुद लिखा,"
+        },
+        {
+          "caption": "ab staggered deployment, canary se shuru.",
+          "speech": "अब staggered deployment, canary से शुरू।"
+        },
+        {
+          "caption": "Aur sirf Delta Airlines ka nuksaan? 500 million dollar.",
+          "speech": "और सिर्फ़ Delta Airlines का नुकसान? Five hundred million dollar।"
+        }
+      ],
+      "speech": "बाद में CrowdStrike ने खुद लिखा, अब staggered deployment, canary से शुरू। और सिर्फ़ Delta Airlines का नुकसान? Five hundred million dollar।",
+      "seconds": 7.5,
+      "pauseAfter": 0.25,
+      "visual": "crowdstrike-motion"
+    },
+    {
+      "id": "rule",
+      "chapter": "THE RULE",
+      "title": "Ship to 1% first",
+      "caption": "Rule simple hai: update chhota ho ya bada, pehle 1% pe. Interview mein deployment pucha jaaye, toh yeh kahani sunao. Day 5 kal. Follow karo Balbir Yadav, Instagram pe.",
+      "captionSegments": [
+        {
+          "caption": "Rule simple hai: update chhota ho ya bada, pehle 1% pe.",
+          "speech": "Rule simple है: update छोटा हो या बड़ा, पहले one percent पे।"
+        },
+        {
+          "caption": "Interview mein deployment pucha jaaye, toh yeh kahani sunao.",
+          "speech": "Interview में deployment पूछा जाए, तो यह कहानी सुनाओ।"
+        },
+        {
+          "caption": "Day 5 kal.",
+          "speech": "Day five कल।"
+        },
+        {
+          "caption": "Follow karo Balbir Yadav, Instagram pe.",
+          "speech": "Follow करो बलबीर यादव, Instagram पे।"
+        }
+      ],
+      "speech": "Rule simple है: update छोटा हो या बड़ा, पहले one percent पे। Interview में deployment पूछा जाए, तो यह कहानी सुनाओ। Day five कल। Follow करो बलबीर यादव, Instagram पे।",
+      "seconds": 9,
+      "pauseAfter": 0.25,
+      "visual": "crowdstrike-motion"
+    }
+  ]
+}
