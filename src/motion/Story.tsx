@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { back } from "./Kinetic";
 import { clamp, inOut, out } from "./core";
+import { INSTAGRAM_HANDLE, VerifiedBadge } from "./Verified";
 
 /** Overlay pieces for story reels: real proof cards, datelines, counters, the series card and the end card. */
 const ease = (t: number, at: number, length: number) => out(clamp((t - at) / length));
@@ -48,10 +49,10 @@ export function silentSegment(segments: { caption: string }[], progress: number)
 }
 
 /** Full-screen "Day N / 100" card of the Decoding System Design series (styles in distributedMotion.css). */
-/** Where a reel is published: Instagram (@balbiryadav.ai) or YouTube (@sudoengineer). */
+/** Where a reel is published: Instagram (@sudoengineer.ai, verified) or YouTube (@sudoengineer). */
 export type Platform = "instagram" | "youtube";
-const HANDLE = { instagram: { label: "INSTAGRAM", handle: "@balbiryadav.ai", name: "balbiryadav.ai", title: "Balbir Yadav | System Design & AI", button: "Follow" },
-  youtube: { label: "YOUTUBE", handle: "@sudoengineer", name: "@sudoengineer", title: "Balbir Yadav | AI & Tech", button: "Subscribe" } } as const;
+const HANDLE = { instagram: { label: "INSTAGRAM", handle: `@${INSTAGRAM_HANDLE}`, name: INSTAGRAM_HANDLE, title: "Balbir Yadav | System Design & AI", button: "Follow", verified: true },
+  youtube: { label: "YOUTUBE", handle: "@sudoengineer", name: "@sudoengineer", title: "Balbir Yadav | AI & Tech", button: "Subscribe", verified: false } } as const;
 
 export function SeriesCard({ t, at, until, day, platform = "instagram" }: { t: number; at: number; until: number; day: number; platform?: Platform }) {
   if (t < at - .05 || t > until + .05) return null;
@@ -67,7 +68,7 @@ export function SeriesCard({ t, at, until, day, platform = "instagram" }: { t: n
       <div className="ds-day" style={rise(.38)}><span>DAY</span><b>{day}</b><em>/ 100</em></div>
       <div className="ds-dots">{Array.from({ length: 100 }, (_, i) =>
         <i key={i} className={i < day ? "ds-dot-on" : ""} style={{ opacity: ease(t, at + .5 + (i < day ? i * .09 : .55 + i * .004), .2) }} />)}</div>
-      <p style={rise(.75)}>{HANDLE[platform].label} · {HANDLE[platform].handle}</p>
+      <p style={rise(.75)}>{HANDLE[platform].label} · {HANDLE[platform].handle}{HANDLE[platform].verified && <VerifiedBadge />}</p>
     </div>
   </div>;
 }
@@ -85,10 +86,10 @@ export function EndCard({ t, at, follow, kicker, question, ask, footer, platform
     <span className="ds-comment" style={fade(.45)}>{ask}</span>
     <div className="ds-profile-row" style={fade(.6)}>
       <img src="/brand/avatar.png" alt={`${h.name} profile picture`} />
-      <div><b>{h.name}</b><span>{h.title}</span><p>Software Engineering, Simplified.</p></div>
+      <div><b>{h.name}{h.verified && <VerifiedBadge />}</b><span>{h.title}</span><p>Software Engineering, Simplified.</p></div>
     </div>
     <div className="ds-handles" style={fade(.68)}>
-      <span><small>{h.label}</small>{h.handle}</span>
+      <span><small>{h.label}</small>{h.handle}{h.verified && <VerifiedBadge />}</span>
     </div>
     <div className="ds-follow" style={{ ...fade(.75), transform: `scale(${t > follow + .15 && t < follow + .45 ? .94 : 1})`, boxShadow: `0 0 0 ${clamp((t - follow) / .3) * 14}px #247b6926` }}>{h.button}</div>
     {footer && <small className="ds-next" style={fade(.9)}>{footer}</small>}

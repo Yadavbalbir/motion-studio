@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { clamp, out } from "./core";
 import "./profile.css";
+import { VerifiedBadge } from "./Verified";
 
-export interface Creator { handle: string; name: string; bio: string; avatar: string }
+export interface Creator { handle: string; name: string; bio: string; avatar: string; verified?: boolean }
 
 const ease = (t: number, at: number, length: number) => out(clamp((t - at) / length));
 
@@ -24,7 +25,7 @@ export function ProfileCard({ t, at, follow, kicker, question, ask, creator, foo
     <span className="motion-profile-ask" style={rise(.45)}>{ask}</span>
     <div className="motion-profile-row" style={rise(.6)}>
       <img src={creator.avatar} alt={`${creator.handle} profile picture`} />
-      <div><b>{creator.handle}</b><span>{creator.name}</span><p>{creator.bio}</p></div>
+      <div><b>{creator.handle}{creator.verified && <VerifiedBadge />}</b><span>{creator.name}</span><p>{creator.bio}</p></div>
     </div>
     <div className="motion-profile-follow" style={{ ...rise(.75), transform: `scale(${press})`, boxShadow: `0 0 0 ${glow * 14}px #247b6926` }}>Follow</div>
     {footer && <small className="motion-profile-footer" style={rise(.9)}>{footer}</small>}
