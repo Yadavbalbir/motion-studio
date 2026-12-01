@@ -1,6 +1,6 @@
 ---
 name: motion-reel
-description: Turn a topic (e.g. "Rate Limiting") into a cinematic 3D motion-graphics Hinglish reel (Three.js scene + camera moves + kinetic typography + caption-locked SFX + Sarvam narration) for Instagram Reels and YouTube Shorts. Use whenever the user asks for a reel, gives a topic for one, or wants premium animated explainers.
+description: Turn a topic (e.g. "Rate Limiting") into a cinematic motion-graphics video with caption-locked SFX and Sarvam narration - a 3D or 2D-animated Hinglish reel for Instagram Reels and YouTube Shorts (9:16), or a 4-10 minute 16:9 long-form YouTube video with 2D whiteboard animation. Suggests 2D animated visuals beat by beat, and shows sourced facts as on-screen cutouts from public sources when the video needs them. Use whenever the user asks for a reel, Short, long-form video, gives a topic for one, or wants premium animated explainers.
 ---
 
 # Cinematic motion-graphics reel
@@ -23,12 +23,32 @@ Reference implementation:
 | Overflow selectors | `src/main.tsx` (`[data-settled]` kinetic text) |
 | Script craft: hooks, POV structure, Hinglish voice, packaging | `script-craft.md` (this folder) |
 | Frame-0 news hook (title bar, emoji, proof inset) + bold captions | `src/motion/NewsHook.tsx`, `.motion-caption-bold` in `src/motion/motion.css` |
+| Long-form 16:9 + 2D animated visuals (suggest, build, verify) | `long-form-2d.md` (this folder); `src/NetflixFrame.tsx` primitives, `src/HldIntroFrame.tsx`, `src/longform.css` |
+| Facts and cutouts from public sources (capture, credit, show) | `public-sources.md` (this folder); `npm run proof`, `ProofCard` in `src/motion/Story.tsx` |
 
 Always obey the project instructions and `README.md` first: Sarvam Shubh
 (free/trial credits only, local `atempo`, never double-apply speed), complete
 Roman-Hinglish `captionSegments` with local forced alignment, Devanagari
 speech, sourced facts, no invented numbers, review flags reset to `false`,
 no commit/push/publish without a separate request.
+
+## Pick the format and visual style first
+
+- **Short / Reel (9:16):** the defaults below. 3D (Three.js) for physical
+  metaphors and stories; 2D diagrams (`BlinkitHldFrame.tsx` primitives) for
+  architecture answers such as a rate limiter or a load balancer.
+- **Long-form YouTube (16:9, `format: "long"`, 4-10 min):** follow
+  `long-form-2d.md`. English narration (`voice.language: "en-IN"`) unless
+  the user asks for Hinglish, up to 60 beats, one growing 2D architecture
+  with concept cut-aways, chapter cards and a recap.
+- **Always suggest the visuals.** With the script (or right after its
+  approval), propose a beat-by-beat 2D visual plan (scene, what animates,
+  label, SFX) using the table in `long-form-2d.md`, and build only after the
+  user agrees. Suggest 2D animation for any beat that explains structure or
+  flow, even inside a 3D reel.
+- **Real story or factual claim?** Follow `public-sources.md`: source every
+  number, capture short credited cutouts with `npm run proof`, and show them
+  with `ProofCard` at the moment the voice makes the claim.
 
 ## Topic-only quickstart (defaults when the user gives just a topic)
 
@@ -65,8 +85,9 @@ no commit/push/publish without a separate request.
 1. **Story first, shot list second.** Confirm the topic and narration script
    with the user before spending voice credits. Then write a shot plan in the
    session artifacts folder (template: `shot-plan-template.md`). Every shot names:
-   the spoken caption that triggers it, the camera move, the object action,
-   the kinetic word(s), and the SFX hit.
+   the spoken caption that triggers it, the camera move (3D) or 2D scene and
+   what animates, the object action, the kinetic word(s), any proof cutout,
+   and the SFX hit.
 2. **Narration.** Reuse approved audio when possible (copy WAVs + `.sarvam.json`
    + filtered manifest + filtered `captions-aligned.json`, as the pilot did).
    Otherwise `npm run voice -- <slug> --trial-credits-confirmed`, then
@@ -111,7 +132,7 @@ no commit/push/publish without a separate request.
    back to SwiftShader (CPU) — check the renderer string. On macOS run long
    renders as `caffeinate -dims npm run render …`: a sleeping Mac freezes the
    render silently. Verify with ffprobe:
-   1080×1920, 30 fps, H.264 + AAC, expected duration; `ebur128` ≈ −16 LUFS.
+   1080×1920 (1920×1080 for `long`), 30 fps, H.264 + AAC, expected duration; `ebur128` ≈ −16 LUFS.
    Extract 6 frames from the *exported MP4* into a sheet and inspect it.
 9. **Deliver** with `publish_chat_update` (video attachment). Attachments
    must be < 64 MB: the 60-s preview is ~115 MB, so attach a share copy
