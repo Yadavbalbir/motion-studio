@@ -9,6 +9,7 @@ import { openclawCues } from "./openclawMotionModel";
 import "./motion/motion.css";
 import "./distributedMotion.css";
 import "./openclawMotion.css";
+import { INSTAGRAM_HANDLE, VerifiedBadge } from "./motion/Verified";
 
 const AVATAR = "/brand/avatar.png";
 const PROOF = "/proof/openclaw/";
@@ -132,11 +133,11 @@ export function OpenclawMotionFrame({ timeline, frame, guides = false }: { timel
       <strong style={{ opacity: ease(t, c.cta + .3, .3) }}>Kaunsa <em>banaoge?</em></strong>
       <span className="ds-comment" style={{ opacity: ease(t, c.cta + .45, .3) }}>💬 1, 2, 3, 4 ya 5</span>
       <div className="ds-profile-row" style={{ opacity: ease(t, c.cta + .6, .3) }}>
-        <img src={AVATAR} alt="balbiryadav.ai profile picture" />
-        <div><b>balbiryadav.ai</b><span>Balbir Yadav | System Design &amp; AI</span><p>Software Engineering, Simplified.</p></div>
+        <img src={AVATAR} alt={`${INSTAGRAM_HANDLE} profile picture`} />
+        <div><b>{INSTAGRAM_HANDLE}<VerifiedBadge /></b><span>Balbir Yadav | System Design &amp; AI</span><p>Software Engineering, Simplified.</p></div>
       </div>
       <div className="ds-handles" style={{ opacity: ease(t, c.cta + .68, .3) }}>
-        <span><small>INSTAGRAM</small>@balbiryadav.ai</span>
+        <span><small>INSTAGRAM</small>@{INSTAGRAM_HANDLE}<VerifiedBadge /></span>
       </div>
       <div className="ds-follow" style={{ opacity: ease(t, c.cta + .75, .3), transform: `scale(${t > c.follow + .15 && t < c.follow + .45 ? .94 : 1})`, boxShadow: `0 0 0 ${clamp((t - c.follow) / .3) * 14}px #247b6926` }}>Follow</div>
     </div>}

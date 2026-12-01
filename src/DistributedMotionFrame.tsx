@@ -6,6 +6,7 @@ import { createDistributedScene } from "./DistributedMotionScene";
 import { distributedCues } from "./distributedMotionModel";
 import "./motion/motion.css";
 import "./distributedMotion.css";
+import { INSTAGRAM_HANDLE, VerifiedBadge } from "./motion/Verified";
 
 const RECORD = 31814;
 const DAY = 1;
@@ -27,7 +28,7 @@ function SeriesCard({ t, at, until }: { t: number; at: number; until: number }) 
       <div className="ds-day" style={rise(.38)}><span>DAY</span><b>{DAY}</b><em>/ 100</em></div>
       <div className="ds-dots">{Array.from({ length: 100 }, (_, i) =>
         <i key={i} className={i < DAY ? "ds-dot-on" : ""} style={{ opacity: ease(t, at + .5 + (i < DAY ? i * .09 : .55 + i * .004), .2) }} />)}</div>
-      <p style={rise(.75)}>INSTAGRAM · @balbiryadav.ai</p>
+      <p style={rise(.75)}>INSTAGRAM · @{INSTAGRAM_HANDLE}<VerifiedBadge /></p>
     </div>
   </div>;
 }
@@ -44,15 +45,15 @@ function ProfileCard({ t, at, follow }: { t: number; at: number; follow: number 
     <strong style={rise(.3)}>Roko <em>ya</em> chalne do?</strong>
     <span className="ds-comment" style={rise(.45)}>💬 Comment karo</span>
     <div className="ds-profile-row" style={rise(.6)}>
-      <img src={AVATAR} alt="balbiryadav.ai profile picture" />
+      <img src={AVATAR} alt={`${INSTAGRAM_HANDLE} profile picture`} />
       <div>
-        <b>balbiryadav.ai</b>
+        <b>{INSTAGRAM_HANDLE}<VerifiedBadge /></b>
         <span>Balbir Yadav | System Design &amp; AI</span>
         <p>Software Engineering, Simplified.</p>
       </div>
     </div>
     <div className="ds-handles" style={rise(.68)}>
-      <span><small>INSTAGRAM</small>@balbiryadav.ai</span>
+      <span><small>INSTAGRAM</small>@{INSTAGRAM_HANDLE}<VerifiedBadge /></span>
     </div>
     <div className="ds-follow" style={{ ...rise(.75), transform: `scale(${press})`, boxShadow: `0 0 0 ${glow * 14}px #247b6926` }}>Follow</div>
     <small className="ds-next" style={rise(.9)}>DAY {DAY + 1} NEXT</small>

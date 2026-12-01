@@ -8,8 +8,9 @@ import { createCloudScene } from "./CloudMotionScene";
 import { cloudCues } from "./cloudMotionModel";
 import "./motion/motion.css";
 import "./cloudMotion.css";
+import { INSTAGRAM_HANDLE } from "./motion/Verified";
 
-const CREATOR: Creator = { handle: "balbiryadav.ai", name: "Balbir Yadav | System Design & AI", bio: "Software Engineering, Simplified.", avatar: "/brand/avatar.png" };
+const CREATOR: Creator = { handle: INSTAGRAM_HANDLE, verified: true, name: "Balbir Yadav | System Design & AI", bio: "Software Engineering, Simplified.", avatar: "/brand/avatar.png" };
 
 function silentSegment(segments: { caption: string }[], progress: number): string {
   const total = segments.reduce((sum, part) => sum + part.caption.length, 0);
