@@ -1,0 +1,247 @@
+{
+  "slug": "uber-geo",
+  "title": "How Uber Handles Millions of Rides Without Crashing",
+  "topic": "Geo sharding: Uber splits the map into cells, shards by cell ID, survives data center failure",
+  "audience": "Hinglish-speaking developers and students following the Decoding System Design series",
+  "takeaway": "Split load by location: cell ID as shard key on a consistent hash ring, query only nearby cells, and plan for whole data center failure.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.4
+  },
+  "sources": [
+    {
+      "title": "Uber Announces Results for Third Quarter 2026",
+      "url": "https://seekingalpha.com/pr/20712391",
+      "supports": "Trips grew 16% to 4,061 million in Q3 2026 (three months)."
+    },
+    {
+      "title": "How Uber Scales Their Real-time Market Platform (High Scalability, 14 Sep 2015)",
+      "url": "https://highscalability.com/blog/2015/9/14/how-uber-scales-their-real-time-market-platform.html",
+      "supports": "Write-up of Matt Ranney's QCon London 2015 talk: drivers update every 4 s; geo index goal 1M writes/s; cell ID as sharding key; ringpop hash ring + SWIM gossip; nearby shards, ETA sort, offer; State Digest on driver phones."
+    },
+    {
+      "title": "Scaling Uber's Real-time Market Platform (Matt Ranney, QCon London 2015, InfoQ)",
+      "url": "https://www.infoq.com/presentations/uber-market-platform/",
+      "supports": "The original talk: dispatch, geospatial index, datacenter failure handling."
+    },
+    {
+      "title": "H3: Uber's Hexagonal Hierarchical Spatial Index (Uber Engineering)",
+      "url": "https://www.uber.com/us/en/blog/h3/",
+      "supports": "Uber's open-source hexagon grid, used to optimise ride pricing and dispatch; each cell has a 64-bit index."
+    },
+    {
+      "title": "Ringpop: open-source Node.js library (Uber Engineering, Feb 2016)",
+      "url": "https://eng.uber.com/ringpop-open-source-nodejs-library/",
+      "supports": "Consistent hash ring + SWIM gossip; adding or losing a worker doesn't reassign everything; handle-or-forward routing; used by Uber's geospatial service."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "How Uber Handles Millions of Rides Without Crashing 🚕 #shorts",
+    "instagramCaption": "YouTube only. How Uber handles millions of rides without crashing: geo sharding, consistent hashing and a backup on the driver's phone.",
+    "hashtags": [
+      "#SystemDesign",
+      "#Uber",
+      "#Sharding",
+      "#BackendDevelopment",
+      "#TechInHindi"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "4B TRIPS",
+      "title": "4 billion trips, no crash",
+      "caption": "Sirf 3 mahine mein, Uber pe 4 billion trips. Phir bhi system crash nahi hota. Kyun?",
+      "captionSegments": [
+        {
+          "caption": "Sirf 3 mahine mein, Uber pe 4 billion trips.",
+          "speech": "सिर्फ़ तीन महीने में, Uber पे four billion trips।"
+        },
+        {
+          "caption": "Phir bhi system crash nahi hota. Kyun?",
+          "speech": "फिर भी system crash नहीं होता। क्यों?"
+        }
+      ],
+      "speech": "सिर्फ़ तीन महीने में, Uber पे four billion trips। फिर भी system crash नहीं होता। क्यों?",
+      "seconds": 5.2,
+      "pauseAfter": 0.25,
+      "visual": "uber-geo"
+    },
+    {
+      "id": "load",
+      "chapter": "LOAD",
+      "title": "Location every 4 seconds",
+      "caption": "Har driver ka phone, har 4 second mein apni location bhejta hai. Uber ne apna geo system, 1 million updates per second ke liye design kiya tha. Ek server pe sab daala, toh crash.",
+      "captionSegments": [
+        {
+          "caption": "Har driver ka phone, har 4 second mein apni location bhejta hai.",
+          "speech": "हर driver का phone, हर four second में अपनी location भेजता है।"
+        },
+        {
+          "caption": "Uber ne apna geo system, 1 million updates per second ke liye design kiya tha.",
+          "speech": "Uber ने अपना geo system, one million updates per second के लिए design किया था।"
+        },
+        {
+          "caption": "Ek server pe sab daala, toh crash.",
+          "speech": "एक server पे सब डाला, तो crash।"
+        }
+      ],
+      "speech": "हर driver का phone, हर four second में अपनी location भेजता है। Uber ने अपना geo system, one million updates per second के लिए design किया था। एक server पे सब डाला, तो crash।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "uber-geo"
+    },
+    {
+      "id": "cells",
+      "chapter": "CELLS",
+      "title": "Cut the map into cells",
+      "caption": "Solution: map ko chhote cells mein kaat do. Har cell ka apna ID. Uber ka open source grid, H3, yahi karta hai, hexagons se.",
+      "captionSegments": [
+        {
+          "caption": "Solution: map ko chhote cells mein kaat do.",
+          "speech": "Solution: map को छोटे cells में काट दो।"
+        },
+        {
+          "caption": "Har cell ka apna ID.",
+          "speech": "हर cell का अपना I D।"
+        },
+        {
+          "caption": "Uber ka open source grid, H3, yahi karta hai, hexagons se.",
+          "speech": "Uber का open source grid, H three, यही करता है, hexagons से।"
+        }
+      ],
+      "speech": "Solution: map को छोटे cells में काट दो। हर cell का अपना I D। Uber का open source grid, H three, यही करता है, hexagons से।",
+      "seconds": 7.2,
+      "pauseAfter": 0.25,
+      "visual": "uber-geo"
+    },
+    {
+      "id": "shard",
+      "chapter": "SHARD KEY",
+      "title": "Cell ID is the shard key",
+      "caption": "Yahi cell ID, shard key hai. Har server sirf kuch cells ka owner hai. Aapke area ka data ek server pe, agle area ka doosre pe.",
+      "captionSegments": [
+        {
+          "caption": "Yahi cell ID, shard key hai.",
+          "speech": "यही cell I D, shard key है।"
+        },
+        {
+          "caption": "Har server sirf kuch cells ka owner hai.",
+          "speech": "हर server सिर्फ़ कुछ cells का owner है।"
+        },
+        {
+          "caption": "Aapke area ka data ek server pe, agle area ka doosre pe.",
+          "speech": "आपके area का data एक server पे, अगले area का दूसरे पे।"
+        }
+      ],
+      "speech": "यही cell I D, shard key है। हर server सिर्फ़ कुछ cells का owner है। आपके area का data एक server पे, अगले area का दूसरे पे।",
+      "seconds": 7.2,
+      "pauseAfter": 0.25,
+      "visual": "uber-geo"
+    },
+    {
+      "id": "match",
+      "chapter": "MATCH",
+      "title": "Only nearby cells",
+      "caption": "Aap ride book karte ho. System sirf aapke aas paas ke cells dekhta hai, aur unke servers se drivers maangta hai. Phir ETA se sort karke, jo sabse jaldi pahunch sake, us driver ko offer jaata hai.",
+      "captionSegments": [
+        {
+          "caption": "Aap ride book karte ho. System sirf aapke aas paas ke cells dekhta hai,",
+          "speech": "आप ride book करते हो। System सिर्फ़ आपके आस पास के cells देखता है,"
+        },
+        {
+          "caption": "aur unke servers se drivers maangta hai.",
+          "speech": "और उनके servers से drivers माँगता है।"
+        },
+        {
+          "caption": "Phir ETA se sort karke, jo sabse jaldi pahunch sake, us driver ko offer jaata hai.",
+          "speech": "फिर E T A से sort करके, जो सबसे जल्दी पहुँच सके, उस driver को offer जाता है।"
+        }
+      ],
+      "speech": "आप ride book करते हो। System सिर्फ़ आपके आस पास के cells देखता है, और उनके servers से drivers माँगता है। फिर E T A से sort करके, जो सबसे जल्दी पहुँच सके, उस driver को offer जाता है।",
+      "seconds": 9.5,
+      "pauseAfter": 0.25,
+      "visual": "uber-geo"
+    },
+    {
+      "id": "ring",
+      "chapter": "RING",
+      "title": "Consistent hashing",
+      "caption": "Kaunsa cell kis server pe? Yeh decide karta hai consistent hashing ring, Ringpop. Naya server add karo, ya ek server gire, sirf uske cells shift hote hain. Baaki sab wahi rehta hai.",
+      "captionSegments": [
+        {
+          "caption": "Kaunsa cell kis server pe? Yeh decide karta hai consistent hashing ring, Ringpop.",
+          "speech": "कौनसा cell किस server पे? ये decide करता है consistent hashing ring, Ringpop।"
+        },
+        {
+          "caption": "Naya server add karo, ya ek server gire,",
+          "speech": "नया server add करो, या एक server गिरे,"
+        },
+        {
+          "caption": "sirf uske cells shift hote hain. Baaki sab wahi rehta hai.",
+          "speech": "सिर्फ़ उसके cells shift होते हैं। बाकी सब वही रहता है।"
+        }
+      ],
+      "speech": "कौनसा cell किस server पे? ये decide करता है consistent hashing ring, Ringpop। नया server add करो, या एक server गिरे, सिर्फ़ उसके cells shift होते हैं। बाकी सब वही रहता है।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "uber-geo"
+    },
+    {
+      "id": "twist",
+      "chapter": "TWIST",
+      "title": "Data center down",
+      "caption": "Ab twist. Poora data center hi down ho jaaye toh? Uber driver ke phone pe ek encrypted state digest bhejta rehta hai. Backup data center pe switch hua, toh phone se trip wapas ban jaati hai.",
+      "captionSegments": [
+        {
+          "caption": "Ab twist. Poora data center hi down ho jaaye toh?",
+          "speech": "अब twist। पूरा data center ही down हो जाए तो?"
+        },
+        {
+          "caption": "Uber driver ke phone pe ek encrypted state digest bhejta rehta hai.",
+          "speech": "Uber driver के phone पे एक encrypted state digest भेजता रहता है।"
+        },
+        {
+          "caption": "Backup data center pe switch hua, toh phone se trip wapas ban jaati hai.",
+          "speech": "Backup data center पे switch हुआ, तो phone से trip वापस बन जाती है।"
+        }
+      ],
+      "speech": "अब twist। पूरा data center ही down हो जाए तो? Uber driver के phone पे एक encrypted state digest भेजता रहता है। Backup data center पे switch हुआ, तो phone से trip वापस बन जाती है।",
+      "seconds": 10.0,
+      "pauseAfter": 0.25,
+      "visual": "uber-geo"
+    },
+    {
+      "id": "rule",
+      "chapter": "RULE",
+      "title": "Rule and CTA",
+      "caption": "Rule simple hai: load ko location se baanto, aur failure ke liye pehle se plan karo. Interview mein bolna: geo sharding. Agla kaunsa system decode karein? Comment karo, aur subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "Rule simple hai: load ko location se baanto, aur failure ke liye pehle se plan karo.",
+          "speech": "Rule simple है: load को location से बाँटो, और failure के लिए पहले से plan करो।"
+        },
+        {
+          "caption": "Interview mein bolna: geo sharding.",
+          "speech": "Interview में बोलना: geo sharding।"
+        },
+        {
+          "caption": "Agla kaunsa system decode karein? Comment karo, aur subscribe karo.",
+          "speech": "अगला कौनसा system decode करें? Comment करो, और subscribe करो।"
+        }
+      ],
+      "speech": "Rule simple है: load को location से बाँटो, और failure के लिए पहले से plan करो। Interview में बोलना: geo sharding। अगला कौनसा system decode करें? Comment करो, और subscribe करो।",
+      "seconds": 10.0,
+      "pauseAfter": 0.25,
+      "visual": "uber-geo"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+/* "Design Uber" long-form: Netflix whiteboard look (netflix.css) with Uber black accents. */
+.ub2 .nx-chapter small { color: #276ef1; }
+.ub2 .nx-chapter i { background: #000; }
+.ub2 .nx-steps b.on { background: #000; }
+.ub-brand { display: flex; align-items: center; gap: 14px; font: 700 22px/1 "Space Grotesk", sans-serif; letter-spacing: 4px; color: #1d2433; white-space: nowrap; }
+.ub-brand b { padding: 8px 14px; border-radius: 10px; background: #000; color: #fff; font: 600 24px/1 Inter, sans-serif; letter-spacing: -.5px; }
+.ub-deep { display: flex; justify-content: center; gap: 18px; margin-top: 54px; }
+.ub-deep span { padding: 14px 24px; border-radius: 30px; background: #000; color: #fff; font: 700 30px/1 Inter, sans-serif; }
+.ub-num { top: 150px; }
+.ub-num .nx-eq { margin-top: 34px; }
+.ub-num .nx-stat.sm { width: 400px; padding: 24px 20px; }
+.ub-num .nx-stat.sm b { font-size: 76px; }
+.ub-mem { display: flex; justify-content: center; gap: 22px; margin-top: 40px; }
+.ub-mem span { padding: 18px 26px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 2.5px #dde2ec; font: 600 26px/1.2 Inter, sans-serif; color: #4d5670; }
+.ub-mem code { font: 700 24px/1 "Space Grotesk", monospace; color: #1d2433; }
+.ub-mem b { color: #1d2433; }
+.ub-status { display: flex; gap: 10px; margin-top: 4px; }
+.ub-status b { padding: 12px 16px; border-radius: 16px; background: #eceff6; color: #8a93a8; font: 700 22px/1 Inter, sans-serif; white-space: nowrap; }
+.ub-status b.on { background: #276ef1; color: #fff; }
+.ub-tick { position: relative; height: 44px; margin: -2px 0 20px; border-radius: 22px; background: #eceff6; overflow: hidden; }
+.ub-tick i { position: absolute; left: 0; top: 0; bottom: 0; background: #06c16755; }
+.ub-tick span { position: relative; display: block; text-align: center; font: 700 22px/44px Inter, sans-serif; color: #1d2433; }
+.ub-vs { margin-bottom: 18px; padding: 22px 24px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 2.5px #dde2ec; }
+.ub-vs b { display: block; font: 700 32px/1 "Space Grotesk", sans-serif; }
+.ub-vs b.bad { color: #e5484d; } .ub-vs b.good { color: #1f9d55; }
+.ub-vs span { display: block; margin-top: 10px; font: 600 24px/1.25 Inter, sans-serif; color: #6b7489; }
+.ub-note { padding: 16px 20px; border-radius: 16px; background: #000; color: #fff; font: 700 22px/1.3 Inter, sans-serif; }
+.ub2 .nx-end button { background: #000; }
+.ub2 .nx-end img { box-shadow: 0 0 0 8px #0000001f; }
+.lf.ub2 .lf-progress i { background: #000; }

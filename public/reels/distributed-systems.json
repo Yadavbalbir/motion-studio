@@ -1,0 +1,257 @@
+{
+  "slug": "distributed-systems",
+  "title": "Day 1/100: 1 minute mein 31,814 tickets? Distributed Systems",
+  "topic": "Distributed systems basics: scale-out, replication, partitioning, network failures, CAP",
+  "audience": "Hinglish-speaking developers and students following the System Design Decoding series",
+  "takeaway": "A booking site survives a rush by scaling out, replicating and sharding; when the network splits it must choose consistency or availability. Start simple, distribute when needed.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "M. van Steen and A.S. Tanenbaum, Distributed Systems, 4th ed. (2023)",
+      "url": "https://www.distributed-systems.net/index.php/books/ds4/",
+      "supports": "Chapter 1 definition: a collection of autonomous computing elements that appears to its users as a single coherent system (beat 2)."
+    },
+    {
+      "title": "AWS: What is load balancing?",
+      "url": "https://aws.amazon.com/what-is/load-balancing/",
+      "supports": "A load balancer spreads incoming traffic across a pool of servers, lets you add servers, and redirects traffic away from failed servers (beat 3)."
+    },
+    {
+      "title": "Microsoft Azure Well-Architected Framework: Data partitioning recommendations",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/design-guides/partition-data",
+      "supports": "Partitioning avoids a single point of failure; sharding splits data into subsets across servers; replicas are copies and queries go to a working copy if one fails; small datasets a single server handles may not need partitioning (beats 2, 4, 5, 8)."
+    },
+    {
+      "title": "Jacob Gabrielson, Challenges with distributed systems (Amazon Builders' Library, 2019)",
+      "url": "https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems",
+      "supports": "Networks can lose or delay messages; after a timeout the outcome of a request is unknown (beat 6)."
+    },
+    {
+      "title": "Eric Brewer, CAP Twelve Years Later: How the 'Rules' Have Changed (InfoQ / IEEE Computer, 2012)",
+      "url": "https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/",
+      "supports": "During a partition, a system must trade consistency against availability for affected operations; it can limit operations or continue and compensate/merge after recovery (e.g. overbooking). Partitions are rare (beat 7)."
+    },
+    {
+      "title": "DD News: Indian Railways records highest-ever per-minute ticketing (4 June 2025)",
+      "url": "https://ddnews.gov.in/en/indian-railways-launches-ai-driven-crackdown-on-automated-ticket-bookings-records-highest-ever-per-minute-ticketing/",
+      "supports": "IRCTC booked 31,814 tickets in a single minute on 22 May (2025); spoken as 'more than 31,000' (beat 1)."
+    },
+    {
+      "title": "Business Today: Tatkal timings and IRCTC's clarification (11 April 2025)",
+      "url": "https://www.businesstoday.in/india/story/new-tatkal-ticket-rules-from-april-15-heres-what-irctc-has-to-say-471774-2025-04-11",
+      "supports": "Tatkal booking opens at 10 AM for AC classes (beat 2). The POV system in beats 2-8 is illustrative, not IRCTC's actual architecture."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "31,814 Tickets in 1 Minute 🤯 Ek Server Kaise Bachega? | Day 1/100",
+    "instagramCaption": "Ek minute mein 31,814 train tickets. Aap engineer hote, to Tatkal ka rush kaise handle karte?\n\nLoad balancer, replicas, sharding aur CAP theorem, ek POV story mein.\n\nNetwork toote to aap kya karte: booking roko ya chalne do? Comment karo 👇\n\nFollow @balbiryadav.ai for Day 2.\n\nDay 1/100 · Decoding System Design. Record: IRCTC, 22 May 2025. Architecture shown is illustrative, not IRCTC's actual design.",
+    "hashtags": [
+      "#SystemDesign",
+      "#DistributedSystems",
+      "#IRCTC",
+      "#SystemDesignDecoding",
+      "#TechInHindi"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "one-minute-record",
+      "chapter": "DAY 1 / 100",
+      "title": "31,814 tickets, 1 minute",
+      "caption": "Ek minute mein, 31,000 se zyada train tickets. Ye IRCTC ka record hai. Kaise? Welcome to Day 1 of 100, Decoding System Design.",
+      "captionSegments": [
+        {
+          "speech": "एक minute में, thirty-one thousand से ज़्यादा train tickets।",
+          "caption": "Ek minute mein, 31,000 se zyada train tickets."
+        },
+        {
+          "speech": "ये IRCTC का record है। कैसे?",
+          "caption": "Ye IRCTC ka record hai. Kaise?"
+        },
+        {
+          "speech": "Welcome to Day one of one hundred, Decoding System Design।",
+          "caption": "Welcome to Day 1 of 100, Decoding System Design."
+        }
+      ],
+      "speech": "एक minute में, thirty-one thousand से ज़्यादा train tickets। ये IRCTC का record है। कैसे? Welcome to Day one of one hundred, Decoding System Design।",
+      "seconds": 7,
+      "pauseAfter": 0.3,
+      "visual": "distributed-motion"
+    },
+    {
+      "id": "pov-one-server",
+      "chapter": "POV",
+      "title": "Aap engineer ho",
+      "caption": "Chalo, aap engineer ho. 10 AM, Tatkal open, aur aapke paas bas ek server hai. 10:01. Server down.",
+      "captionSegments": [
+        {
+          "speech": "चलो, आप engineer हो।",
+          "caption": "Chalo, aap engineer ho."
+        },
+        {
+          "speech": "Ten AM, Tatkal open, और आपके पास बस एक server है।",
+          "caption": "10 AM, Tatkal open, aur aapke paas bas ek server hai."
+        },
+        {
+          "speech": "Ten oh one. Server down।",
+          "caption": "10:01. Server down."
+        }
+      ],
+      "speech": "चलो, आप engineer हो। Ten AM, Tatkal open, और आपके पास बस एक server है। Ten oh one. Server down।",
+      "seconds": 6,
+      "pauseAfter": 0.3,
+      "visual": "distributed-motion"
+    },
+    {
+      "id": "fix-load-balancer",
+      "chapter": "FIX 1 · SCALE OUT",
+      "title": "Load balancer",
+      "caption": "Fix one: aur servers lagao, aur saamne ek load balancer, jo traffic distribute kare. Site wapas up. Par ab database par poora pressure.",
+      "captionSegments": [
+        {
+          "speech": "Fix one: और servers लगाओ, और सामने एक load balancer, जो traffic distribute करे।",
+          "caption": "Fix one: aur servers lagao, aur saamne ek load balancer, jo traffic distribute kare."
+        },
+        {
+          "speech": "Site वापस up। पर अब database पर पूरा pressure।",
+          "caption": "Site wapas up. Par ab database par poora pressure."
+        }
+      ],
+      "speech": "Fix one: और servers लगाओ, और सामने एक load balancer, जो traffic distribute करे। Site वापस up। पर अब database पर पूरा pressure।",
+      "seconds": 7,
+      "pauseAfter": 0.3,
+      "visual": "distributed-motion"
+    },
+    {
+      "id": "fix-replicas",
+      "chapter": "FIX 2 · REPLICAS",
+      "title": "Database ki copies",
+      "caption": "Fix two: database ki copies, yaani replicas. Ek down, to doosra ready. Par data ab itna bada, ki ek machine mein fit nahi.",
+      "captionSegments": [
+        {
+          "speech": "Fix two: database की copies, यानी replicas।",
+          "caption": "Fix two: database ki copies, yaani replicas."
+        },
+        {
+          "speech": "एक down, तो दूसरा ready।",
+          "caption": "Ek down, to doosra ready."
+        },
+        {
+          "speech": "पर data अब इतना बड़ा, कि एक machine में fit नहीं।",
+          "caption": "Par data ab itna bada, ki ek machine mein fit nahi."
+        }
+      ],
+      "speech": "Fix two: database की copies, यानी replicas। एक down, तो दूसरा ready। पर data अब इतना बड़ा, कि एक machine में fit नहीं।",
+      "seconds": 6,
+      "pauseAfter": 0.3,
+      "visual": "distributed-motion"
+    },
+    {
+      "id": "fix-sharding",
+      "chapter": "FIX 3 · SHARDING",
+      "title": "Data ke parts",
+      "caption": "Fix three: sharding. Data ko trains ke hisaab se split karo, har machine apna part handle kare. Congrats, aapne distributed system bana diya.",
+      "captionSegments": [
+        {
+          "speech": "Fix three: sharding।",
+          "caption": "Fix three: sharding."
+        },
+        {
+          "speech": "Data को trains के हिसाब से split करो, हर machine अपना part handle करे।",
+          "caption": "Data ko trains ke hisaab se split karo, har machine apna part handle kare."
+        },
+        {
+          "speech": "Congrats, आपने distributed system बना दिया।",
+          "caption": "Congrats, aapne distributed system bana diya."
+        }
+      ],
+      "speech": "Fix three: sharding। Data को trains के हिसाब से split करो, हर machine अपना part handle करे। Congrats, आपने distributed system बना दिया।",
+      "seconds": 7,
+      "pauseAfter": 0.3,
+      "visual": "distributed-motion"
+    },
+    {
+      "id": "network-boss",
+      "chapter": "THE TWIST",
+      "title": "Final boss: network",
+      "caption": "Par ab aata hai final boss: network. Ek message lost, aur aapko pata hi nahi, doosri machine zinda hai ya nahi.",
+      "captionSegments": [
+        {
+          "speech": "पर अब आता है final boss: network।",
+          "caption": "Par ab aata hai final boss: network."
+        },
+        {
+          "speech": "एक message lost, और आपको पता ही नहीं, दूसरी machine ज़िंदा है या नहीं।",
+          "caption": "Ek message lost, aur aapko pata hi nahi, doosri machine zinda hai ya nahi."
+        }
+      ],
+      "speech": "पर अब आता है final boss: network। एक message lost, और आपको पता ही नहीं, दूसरी machine ज़िंदा है या नहीं।",
+      "seconds": 7,
+      "pauseAfter": 0.3,
+      "visual": "distributed-motion"
+    },
+    {
+      "id": "cap-call",
+      "chapter": "YOUR CALL",
+      "title": "Roko ya chalne do?",
+      "caption": "Network toota, aur ek seat ke liye do log. Booking roko, taaki data sahi rahe? Ya chalne do, aur baad mein fix karo? Yahi hai CAP theorem: consistency ya availability.",
+      "captionSegments": [
+        {
+          "speech": "Network टूटा, और एक seat के लिए दो लोग।",
+          "caption": "Network toota, aur ek seat ke liye do log."
+        },
+        {
+          "speech": "Booking रोको, ताकि data सही रहे? या चलने दो, और बाद में fix करो?",
+          "caption": "Booking roko, taaki data sahi rahe? Ya chalne do, aur baad mein fix karo?"
+        },
+        {
+          "speech": "यही है CAP theorem: consistency या availability।",
+          "caption": "Yahi hai CAP theorem: consistency ya availability."
+        }
+      ],
+      "speech": "Network टूटा, और एक seat के लिए दो लोग। Booking रोको, ताकि data सही रहे? या चलने दो, और बाद में fix करो? यही है CAP theorem: consistency या availability।",
+      "seconds": 9,
+      "pauseAfter": 0.3,
+      "visual": "distributed-motion"
+    },
+    {
+      "id": "your-call",
+      "chapter": "THE RULE",
+      "title": "Aap kya choose karte?",
+      "caption": "Rule: ek machine se start karo, distribute tab karo jab zaroorat ho. Ab aap jaante ho, aise records ke peeche kya lagta hai. Aap hote, to kya choose karte: roko ya chalne do? Comment karo, aur follow karo Balbir Yadav, Instagram pe.",
+      "captionSegments": [
+        {
+          "speech": "Rule: एक machine से start करो, distribute तब करो जब ज़रूरत हो।",
+          "caption": "Rule: ek machine se start karo, distribute tab karo jab zaroorat ho."
+        },
+        {
+          "speech": "अब आप जानते हो, ऐसे records के पीछे क्या लगता है।",
+          "caption": "Ab aap jaante ho, aise records ke peeche kya lagta hai."
+        },
+        {
+          "speech": "आप होते, तो क्या choose करते: रोको या चलने दो?",
+          "caption": "Aap hote, to kya choose karte: roko ya chalne do?"
+        },
+        {
+          "speech": "Comment करो, और follow करो बलबीर यादव, Instagram पे।",
+          "caption": "Comment karo, aur follow karo Balbir Yadav, Instagram pe."
+        }
+      ],
+      "speech": "Rule: एक machine से start करो, distribute तब करो जब ज़रूरत हो। अब आप जानते हो, ऐसे records के पीछे क्या लगता है। आप होते, तो क्या choose करते: रोको या चलने दो? Comment करो, और follow करो बलबीर यादव, Instagram पे।",
+      "seconds": 10,
+      "pauseAfter": 1.2,
+      "visual": "distributed-motion"
+    }
+  ]
+}

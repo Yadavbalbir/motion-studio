@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Studio</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#2a313c;--ink:#eef2f6;--muted:#8a97a6;--red:#ff5a5f;--green:#3ee08a;--yellow:#ffd23f;--blue:#4f9dff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:18px}
+header .sub{color:var(--muted);font-size:13px}
+.meter{flex:1;max-width:320px;height:10px;border-radius:6px;background:#222a35;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .05s}
+.meter.hot i{background:var(--red)}
+select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+main{display:grid;grid-template-columns:260px 1fr;min-height:0}
+nav{border-right:1px solid var(--line);overflow:auto;padding:10px}
+nav .beat{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin-bottom:6px;padding:10px 12px}
+nav .beat.on{border-color:var(--yellow);background:#2a2510}
+nav .beat b{flex:1}
+nav .beat small{color:var(--muted)}
+nav .beat .star{color:var(--yellow)}
+section{display:grid;grid-template-rows:1fr auto;min-height:0}
+.prompter{padding:40px 60px;overflow:auto}
+.prompter .chap{color:var(--yellow);letter-spacing:4px;font-weight:700;font-size:14px}
+.prompter p{font-size:clamp(26px,3.2vw,44px);line-height:1.35;margin:18px 0;font-weight:600}
+.controls{display:flex;align-items:center;gap:14px;padding:18px 24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.rec{width:88px;height:88px;border-radius:50%;border:0;background:var(--red);color:#fff;font-weight:800;font-size:15px;box-shadow:0 0 0 6px #ff5a5f33}
+.rec.live{animation:pulse 1s infinite;background:#d61f26}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #ff5a5f22}}
+.timer{font:700 28px/1 ui-monospace,monospace;min-width:90px}
+.hint{color:var(--muted);font-size:13px}
+.takes{display:flex;flex-wrap:wrap;gap:10px;flex:1}
+.take{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.take.best{border-color:var(--yellow)}
+.take button{padding:4px 8px;border-radius:8px}
+.take audio{height:30px;width:200px}
+footer{display:flex;align-items:center;gap:14px;padding:10px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .done{margin-left:auto;background:var(--green);color:#06130c;border:0;font-weight:800;padding:10px 18px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#000c;padding:10px 18px;border-radius:12px;opacity:0;transition:.3s}
+.toast.show{opacity:1}
+.err{color:var(--red)}
+@media (max-width:760px){main{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav .beat{width:auto;white-space:nowrap}.prompter{padding:20px 16px}}
+</style></head>
+<body>
+<header>
+  <div><h1 id="title">Voice Studio</h1><div class="sub" id="folder"></div></div>
+  <div class="meter" id="meter" title="Mic level"><i></i></div>
+  <select id="device" title="Microphone"></select>
+  <span class="hint" id="levelHint"></span>
+</header>
+<main>
+  <nav id="beats"></nav>
+  <section>
+    <div class="prompter" id="prompter"></div>
+    <div class="controls">
+      <button class="rec" id="rec">REC</button>
+      <span class="timer" id="timer">0:00</span>
+      <button id="prev">← Prev</button><button id="next">Next →</button>
+      <div class="takes" id="takes"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span><b>Space</b> record / stop · <b>←/→</b> change beat · ⭐ marks your favourite take (optional, Claude can pick) · fumbled? just say the line again</span>
+  <button class="done" id="done">✅ I'm done, send to Claude</button>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+let reel, beat = 0, takes = [], favs = {}, stream, recorder, chunks = [], startAt = 0, tick, mime = "", ext = "webm";
+const toast = (m, err) => { const t = $("toast"); t.textContent = m; t.className = "toast show" + (err ? " err" : ""); clearTimeout(t._h); t._h = setTimeout(() => t.className = "toast", 2200); };
+
+function pickMime() {
+  for (const [m, e] of [["audio/webm;codecs=opus", "webm"], ["audio/ogg;codecs=opus", "ogg"], ["audio/mp4", "m4a"], ["audio/webm", "webm"]])
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return [m, e];
+  return ["", "webm"];
+}
+async function openMic(deviceId) {
+  stream?.getTracks().forEach((t) => t.stop());
+  stream = await navigator.mediaDevices.getUserMedia({ audio: {
+    deviceId: deviceId ? { exact: deviceId } : undefined, channelCount: 1, sampleRate: 48000,
+    echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  const ctx = new AudioContext(), src = ctx.createMediaStreamSource(stream), an = ctx.createAnalyser();
+  an.fftSize = 1024; src.connect(an); const buf = new Float32Array(an.fftSize);
+  let peakHold = 0;
+  (function loop() {
+    an.getFloatTimeDomainData(buf); let p = 0; for (const v of buf) p = Math.max(p, Math.abs(v));
+    peakHold = Math.max(p, peakHold * .97);
+    $("meter").firstElementChild.style.width = Math.min(100, peakHold * 100) + "%";
+    $("meter").className = "meter" + (peakHold > .97 ? " hot" : "");
+    $("levelHint").textContent = !recorder ? "" : peakHold > .97 ? "Too loud: move back a little" : peakHold < .05 ? "Very quiet: move closer" : "";
+    requestAnimationFrame(loop);
+  })();
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput");
+  const cur = stream.getAudioTracks()[0].getSettings().deviceId;
+  $("device").innerHTML = devs.map((d) => `<option value="${d.deviceId}" ${d.deviceId === cur ? "selected" : ""}>${d.label || "Microphone"}</option>`).join("");
+}
+async function refresh() {
+  const r = await (await fetch("/api/takes")).json(); takes = r.takes; favs = r.favorites; render();
+}
+function render() {
+  $("beats").innerHTML = reel.beats.map((b, i) => {
+    const n = takes.filter((t) => t.beat === b.id).length;
+    return `<button class="beat ${i === beat ? "on" : ""}" data-i="${i}"><b>${i + 1} · ${b.id}</b>${favs[b.id] ? '<span class="star">⭐</span>' : ""}<small>${n} take${n === 1 ? "" : "s"}</small></button>`;
+  }).join("");
+  const b = reel.beats[beat];
+  $("prompter").innerHTML = `<div class="chap">${b.chapter} · BEAT ${beat + 1} OF ${reel.beats.length}</div>` + b.lines.map((l) => `<p>${l}</p>`).join("");
+  $("takes").innerHTML = takes.filter((t) => t.beat === b.id).map((t) => `
+    <div class="take ${favs[b.id] === t.file ? "best" : ""}">
+      <small>#${t.n}</small><audio controls preload="none" src="/takes/${t.file}?v=${t.at}"></audio>
+      <button data-fav="${t.file}" title="Mark as best">${favs[b.id] === t.file ? "⭐" : "☆"}</button>
+      <button data-del="${t.file}" title="Delete (moved to a 'deleted' folder)">🗑</button>
+    </div>`).join("") || `<span class="hint">No takes yet. Press REC or Space.</span>`;
+}
+function startRec() {
+  chunks = []; recorder = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 256000 } : undefined);
+  recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  recorder.onstop = upload;
+  recorder.start(250); startAt = performance.now();
+  $("rec").textContent = "STOP"; $("rec").classList.add("live");
+  tick = setInterval(() => { const s = Math.floor((performance.now() - startAt) / 1000); $("timer").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 200);
+}
+function stopRec() { recorder?.state === "recording" && recorder.stop(); clearInterval(tick); $("rec").textContent = "REC"; $("rec").classList.remove("live"); }
+async function upload() {
+  const blob = new Blob(chunks, { type: mime || "audio/webm" }); recorder = null;
+  const id = reel.beats[beat].id;
+  const r = await fetch(`/api/take?beat=${id}&ext=${ext}`, { method: "POST", body: blob });
+  const j = await r.json();
+  if (!r.ok) { toast("Not saved: " + j.error, true); return; }
+  toast(`Saved ${j.file} ✓`); await refresh();
+}
+$("rec").onclick = () => { if (!stream) { toast("No microphone yet: allow mic access, then reload", true); return; } recorder ? stopRec() : startRec(); };
+$("prev").onclick = () => { if (recorder) return; beat = Math.max(0, beat - 1); render(); };
+$("next").onclick = () => { if (recorder) return; beat = Math.min(reel.beats.length - 1, beat + 1); render(); };
+$("beats").onclick = (e) => { const b = e.target.closest("[data-i]"); if (b && !recorder) { beat = Number(b.dataset.i); render(); } };
+$("takes").onclick = async (e) => {
+  const f = e.target.dataset.fav, d = e.target.dataset.del, id = reel.beats[beat].id;
+  if (f) { await fetch("/api/favorite", { method: "POST", body: JSON.stringify({ beat: id, file: favs[id] === f ? null : f }) }); refresh(); }
+  if (d && confirm(`Delete ${d}? (It's moved to a 'deleted' folder, not destroyed.)`)) { await fetch("/api/delete", { method: "POST", body: JSON.stringify({ file: d }) }); refresh(); }
+};
+$("device").onchange = (e) => openMic(e.target.value);
+$("done").onclick = async () => {
+  const missing = reel.beats.filter((b) => !takes.some((t) => t.beat === b.id)).map((b) => b.id);
+  if (missing.length && !confirm(`No takes yet for: ${missing.join(", ")}. Send anyway?`)) return;
+  await fetch("/api/done", { method: "POST" }); toast("Sent ✓ Tell Claude you're done.");
+};
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.code === "Space") { e.preventDefault(); $("rec").click(); }
+  if (e.code === "ArrowRight") $("next").click();
+  if (e.code === "ArrowLeft") $("prev").click();
+});
+(async () => {
+  reel = await (await fetch("/api/reel")).json();
+  $("title").textContent = `Voice Studio · ${reel.title}`; $("folder").textContent = `Saving to ${reel.folder}`;
+  [mime, ext] = pickMime();
+  await refresh();
+  try { await openMic(); } catch (err) { toast("Microphone blocked: allow mic access and reload", true); $("levelHint").textContent = "Mic not available: " + err.message; }
+})();
+</script>
+</body></html>

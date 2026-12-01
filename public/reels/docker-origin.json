@@ -1,0 +1,276 @@
+{
+  "slug": "docker-origin",
+  "title": "Why Docker Exists: From a 1937 Truck Driver to Containers",
+  "topic": "Docker and containers: the 1956 shipping container and the 2013 PyCon talk that became Docker",
+  "audience": "Hinglish-speaking developers and students following the Decoding System Design series",
+  "takeaway": "Pack the app with everything it needs into one image and it runs the same everywhere; containers share the host kernel, so they are light and fast.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Transport Geography: First Containership, Ideal-X, 1956",
+      "url": "https://transportgeography.org/contents/chapter1/the-setting-of-global-transportation-systems/idealx-first-containeriship-1956/",
+      "supports": "McLean, 1937 cotton bales and the wait at the docks; $5.83 a ton vs under $0.16 with containers."
+    },
+    {
+      "title": "HBS Working Knowledge: The truck driver who reinvented shipping",
+      "url": "https://hbswk.hbs.edu/archive/the-truck-driver-who-reinvented-shipping",
+      "supports": "1937, McLean waited hours to unload cotton bales by hand."
+    },
+    {
+      "title": "Australian National Maritime Museum: The container",
+      "url": "https://www.anmm.gov.au/2017/11/01/container",
+      "supports": "Ideal X left Newark on 26 April 1956 with 58 containers."
+    },
+    {
+      "title": "PyVideo: Lightning Talk - The future of Linux Containers (PyCon US 2013)",
+      "url": "https://pyvideo.org/pycon-us-2013/the-future-of-linux-containers.html",
+      "supports": "15 March 2013 lightning talk by Solomon Hykes on dotCloud's Linux containers: Docker."
+    },
+    {
+      "title": "InfoQ: Docker, open source Linux containers (March 2013)",
+      "url": "https://www.infoq.com/news/2013/03/Docker",
+      "supports": "Hykes, dotCloud CEO, released Docker as open source in March 2013."
+    },
+    {
+      "title": "Docker press release: dotCloud, Inc. is now Docker, Inc.",
+      "url": "https://www.docker.com/docker-news-and-press/dotcloud-inc-now-docker-inc",
+      "supports": "dotCloud renamed itself Docker, Inc. (29 Oct 2013)."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Why Docker Exists 🐳 A 1937 Truck Driver Solved 'Works on My Machine' | Day 6/100",
+    "instagramCaption": "YouTube only. Why Docker exists: from a 1937 truck driver to containers. Day 6/100, Decoding System Design.",
+    "hashtags": [
+      "#Docker",
+      "#SystemDesign",
+      "#Containers",
+      "#DevOps",
+      "#TechInHindi"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Works on my machine",
+      "caption": "Aapke laptop pe app perfect chal raha hai. Server pe deploy kiya, aur crash. Wahi famous line: mere machine pe toh chal raha tha. Iska solution, ek truck driver ne nikala tha. 1937 mein.",
+      "captionSegments": [
+        {
+          "caption": "Aapke laptop pe app perfect chal raha hai.",
+          "speech": "आपके laptop पे app perfect चल रहा है।"
+        },
+        {
+          "caption": "Server pe deploy kiya, aur crash.",
+          "speech": "Server पे deploy किया, और crash।"
+        },
+        {
+          "caption": "Wahi famous line: mere machine pe toh chal raha tha.",
+          "speech": "वही famous line: मेरे machine पे तो चल रहा था।"
+        },
+        {
+          "caption": "Iska solution, ek truck driver ne nikala tha. 1937 mein.",
+          "speech": "इसका solution, एक truck driver ने निकाला था। Nineteen thirty seven में।"
+        }
+      ],
+      "speech": "आपके laptop पे app perfect चल रहा है। Server पे deploy किया, और crash। वही famous line: मेरे machine पे तो चल रहा था। इसका solution, एक truck driver ने निकाला था। Nineteen thirty seven में।",
+      "seconds": 9.0,
+      "pauseAfter": 0.3,
+      "visual": "docker-story"
+    },
+    {
+      "id": "day",
+      "chapter": "DAY 6",
+      "title": "Day card",
+      "caption": "Welcome to Day 6 of 100, Decoding System Design. Aaj ka topic: Docker. Aur kahani shuru hoti hai, ek port se.",
+      "captionSegments": [
+        {
+          "caption": "Welcome to Day 6 of 100, Decoding System Design.",
+          "speech": "Welcome to Day six of hundred, Decoding System Design।"
+        },
+        {
+          "caption": "Aaj ka topic: Docker. Aur kahani shuru hoti hai, ek port se.",
+          "speech": "आज का topic: Docker। और कहानी शुरू होती है, एक port से।"
+        }
+      ],
+      "speech": "Welcome to Day six of hundred, Decoding System Design। आज का topic: Docker। और कहानी शुरू होती है, एक port से।",
+      "seconds": 5.2,
+      "pauseAfter": 0.3,
+      "visual": "docker-story"
+    },
+    {
+      "id": "dock",
+      "chapter": "1937",
+      "title": "The dock",
+      "caption": "1937. Malcom McLean, ek truck driver, cotton ke bales lekar port pahuncha. Ghanton wait. Workers ek ek bale utha ke ship mein rakh rahe the. Har saaman alag shape, alag size.",
+      "captionSegments": [
+        {
+          "caption": "1937. Malcom McLean, ek truck driver,",
+          "speech": "Nineteen thirty seven। मैल्कम मैक्लीन, एक truck driver,"
+        },
+        {
+          "caption": "cotton ke bales lekar port pahuncha. Ghanton wait.",
+          "speech": "cotton के bales लेकर port पहुँचा। घंटों wait।"
+        },
+        {
+          "caption": "Workers ek ek bale utha ke ship mein rakh rahe the.",
+          "speech": "Workers एक एक bale उठा के ship में रख रहे थे।"
+        },
+        {
+          "caption": "Har saaman alag shape, alag size.",
+          "speech": "हर सामान अलग shape, अलग size।"
+        }
+      ],
+      "speech": "Nineteen thirty seven। मैल्कम मैक्लीन, एक truck driver, cotton के bales लेकर port पहुँचा। घंटों wait। Workers एक एक bale उठा के ship में रख रहे थे। हर सामान अलग shape, अलग size।",
+      "seconds": 8.4,
+      "pauseAfter": 0.3,
+      "visual": "docker-story"
+    },
+    {
+      "id": "box",
+      "chapter": "1956",
+      "title": "The box",
+      "caption": "Use idea aaya: truck ka poora dabba hi ship pe kyun nahi? April 1956. Ideal X naam ka ship, 58 containers lekar Newark se nikla. Ek ton load karne ka kharcha, $5.83 se gir ke 16 cents se bhi kam.",
+      "captionSegments": [
+        {
+          "caption": "Use idea aaya: truck ka poora dabba hi ship pe kyun nahi?",
+          "speech": "उसे idea आया: truck का पूरा डब्बा ही ship पे क्यों नहीं?"
+        },
+        {
+          "caption": "April 1956. Ideal X naam ka ship,",
+          "speech": "April nineteen fifty six। Ideal X नाम का ship,"
+        },
+        {
+          "caption": "58 containers lekar Newark se nikla.",
+          "speech": "fifty eight containers लेकर न्यूअर्क से निकला।"
+        },
+        {
+          "caption": "Ek ton load karne ka kharcha, $5.83 se gir ke 16 cents se bhi kam.",
+          "speech": "एक ton load करने का खर्चा, five dollar eighty three cents से गिर के sixteen cents से भी कम।"
+        }
+      ],
+      "speech": "उसे idea आया: truck का पूरा डब्बा ही ship पे क्यों नहीं? April nineteen fifty six। Ideal X नाम का ship, fifty eight containers लेकर न्यूअर्क से निकला। एक ton load करने का खर्चा, five dollar eighty three cents से गिर के sixteen cents से भी कम।",
+      "seconds": 11.5,
+      "pauseAfter": 0.3,
+      "visual": "docker-story"
+    },
+    {
+      "id": "software",
+      "chapter": "SOFTWARE",
+      "title": "Same problem",
+      "caption": "Ab software dekho. Aapke laptop pe Python ka ek version, server pe doosra. Library alag, settings alag. Code wahi, par saaman har jagah alag shape ka. Software ko bhi ek standard dabba chahiye tha.",
+      "captionSegments": [
+        {
+          "caption": "Ab software dekho. Aapke laptop pe Python ka ek version, server pe doosra.",
+          "speech": "अब software देखो। आपके laptop पे Python का एक version, server पे दूसरा।"
+        },
+        {
+          "caption": "Library alag, settings alag.",
+          "speech": "Library अलग, settings अलग।"
+        },
+        {
+          "caption": "Code wahi, par saaman har jagah alag shape ka.",
+          "speech": "Code वही, पर सामान हर जगह अलग shape का।"
+        },
+        {
+          "caption": "Software ko bhi ek standard dabba chahiye tha.",
+          "speech": "Software को भी एक standard डब्बा चाहिए था।"
+        }
+      ],
+      "speech": "अब software देखो। आपके laptop पे Python का एक version, server पे दूसरा। Library अलग, settings अलग। Code वही, पर सामान हर जगह अलग shape का। Software को भी एक standard डब्बा चाहिए था।",
+      "seconds": 8.6,
+      "pauseAfter": 0.3,
+      "visual": "docker-story"
+    },
+    {
+      "id": "talk",
+      "chapter": "2013",
+      "title": "PyCon talk",
+      "caption": "March 2013. dotCloud naam ki ek chhoti company ke CEO, Solomon Hykes, PyCon mein paanch minute ka lightning talk dete hain: The future of Linux containers. Kuch hi dinon mein, unka internal tool open source hota hai. Naam: Docker.",
+      "captionSegments": [
+        {
+          "caption": "March 2013. dotCloud naam ki ek chhoti company ke CEO, Solomon Hykes,",
+          "speech": "March twenty thirteen। dotCloud नाम की एक छोटी company के C E O, सॉलोमन हाइक्स,"
+        },
+        {
+          "caption": "PyCon mein paanch minute ka lightning talk dete hain:",
+          "speech": "पायकॉन में पाँच minute का lightning talk देते हैं:"
+        },
+        {
+          "caption": "The future of Linux containers.",
+          "speech": "The future of Linux containers।"
+        },
+        {
+          "caption": "Kuch hi dinon mein, unka internal tool open source hota hai. Naam: Docker.",
+          "speech": "कुछ ही दिनों में, उनका internal tool open source होता है। नाम: Docker।"
+        }
+      ],
+      "speech": "March twenty thirteen। dotCloud नाम की एक छोटी company के C E O, सॉलोमन हाइक्स, पायकॉन में पाँच minute का lightning talk देते हैं: The future of Linux containers। कुछ ही दिनों में, उनका internal tool open source होता है। नाम: Docker।",
+      "seconds": 11.1,
+      "pauseAfter": 0.3,
+      "visual": "docker-story"
+    },
+    {
+      "id": "how",
+      "chapter": "HOW",
+      "title": "Image and container",
+      "caption": "Idea wahi dabba. Aapka code, libraries, settings, sab ek image mein pack. Us image se container chalta hai, laptop pe bhi, server pe bhi, bilkul same. Virtual machine poora OS uthati hai. Container host ka kernel share karta hai, isliye halka, aur seconds mein start.",
+      "captionSegments": [
+        {
+          "caption": "Idea wahi dabba. Aapka code, libraries, settings, sab ek image mein pack.",
+          "speech": "Idea वही डब्बा। आपका code, libraries, settings, सब एक image में pack।"
+        },
+        {
+          "caption": "Us image se container chalta hai, laptop pe bhi, server pe bhi, bilkul same.",
+          "speech": "उस image से container चलता है, laptop पे भी, server पे भी, बिल्कुल same।"
+        },
+        {
+          "caption": "Virtual machine poora OS uthati hai.",
+          "speech": "Virtual machine पूरा O S उठाती है।"
+        },
+        {
+          "caption": "Container host ka kernel share karta hai, isliye halka, aur seconds mein start.",
+          "speech": "Container host का kernel share करता है, इसलिए हल्का, और seconds में start।"
+        }
+      ],
+      "speech": "Idea वही डब्बा। आपका code, libraries, settings, सब एक image में pack। उस image से container चलता है, laptop पे भी, server पे भी, बिल्कुल same। Virtual machine पूरा O S उठाती है। Container host का kernel share करता है, इसलिए हल्का, और seconds में start।",
+      "seconds": 12,
+      "pauseAfter": 0.3,
+      "visual": "docker-story"
+    },
+    {
+      "id": "cta",
+      "chapter": "DAY 7 KAL",
+      "title": "Whale and CTA",
+      "caption": "Aur October 2013 mein, dotCloud ne apna naam hi badal ke Docker rakh liya. Isliye logo mein whale hai, containers uthaye hue. Kal Day 7 mein: docker run likhte hi andar kya hota hai. Subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "Aur October 2013 mein, dotCloud ne apna naam hi badal ke Docker rakh liya.",
+          "speech": "और October twenty thirteen में, dotCloud ने अपना नाम ही बदल के Docker रख लिया।"
+        },
+        {
+          "caption": "Isliye logo mein whale hai, containers uthaye hue.",
+          "speech": "इसलिए logo में whale है, containers उठाए हुए।"
+        },
+        {
+          "caption": "Kal Day 7 mein: docker run likhte hi andar kya hota hai. Subscribe karo.",
+          "speech": "कल Day seven में: docker run लिखते ही अंदर क्या होता है। Subscribe करो।"
+        }
+      ],
+      "speech": "और October twenty thirteen में, dotCloud ने अपना नाम ही बदल के Docker रख लिया। इसलिए logo में whale है, containers उठाए हुए। कल Day seven में: docker run लिखते ही अंदर क्या होता है। Subscribe करो।",
+      "seconds": 9.7,
+      "pauseAfter": 0.3,
+      "visual": "docker-story"
+    }
+  ]
+}

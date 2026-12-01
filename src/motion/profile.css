@@ -1,0 +1,13 @@
+/* Creator profile end card (src/motion/ProfileCard.tsx). */
+.motion-profile { position: absolute; inset: 0; box-sizing: border-box; padding: 210px 90px 0; display: flex; flex-direction: column; align-items: center; text-align: center; background: #f6efe1; color: #202d32; }
+.motion-profile > small { font: 600 32px/1 "Space Grotesk", sans-serif; letter-spacing: 8px; color: #cd5137; }
+.motion-profile > strong { margin-top: 18px; font: 700 84px/1.04 "Space Grotesk", sans-serif; letter-spacing: -3px; }
+.motion-profile > strong em { font: italic 400 1.05em/1 Georgia, serif; color: #cd5137; }
+.motion-profile-ask { margin-top: 30px; padding: 16px 36px; border-radius: 999px; background: #202d32; color: #f6efe1; font: 700 40px/1.1 "Space Grotesk", sans-serif; }
+.motion-profile-row { margin-top: 80px; width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 40px; padding: 40px 44px; border-radius: 40px; background: #fffdf8; box-shadow: 0 24px 50px #3b2a121a; text-align: left; }
+.motion-profile-row img { width: 220px; height: 220px; flex: none; border-radius: 50%; border: 8px solid #eaa23c; object-fit: cover; }
+.motion-profile-row b { display: block; font: 700 62px/1.05 "Space Grotesk", sans-serif; letter-spacing: -2px; }
+.motion-profile-row span { display: block; margin-top: 10px; font: 500 34px/1.2 Inter, sans-serif; color: #5d6863; }
+.motion-profile-row p { margin: 14px 0 0; font: 600 34px/1.2 Inter, sans-serif; color: #202d32; }
+.motion-profile-follow { margin-top: 34px; width: 100%; box-sizing: border-box; padding: 30px 0; border-radius: 28px; background: #247b69; color: #fff; font: 700 56px/1 "Space Grotesk", sans-serif; }
+.motion-profile-footer { margin-top: 30px; font: 600 26px/1 "Space Grotesk", sans-serif !important; letter-spacing: 6px !important; color: #8a7a5c !important; }

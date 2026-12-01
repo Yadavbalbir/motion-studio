@@ -5,7 +5,12 @@ export const WIDTH = 1080;
 export const HEIGHT = 1920;
 export const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(64);
 const shortText = (max: number) => z.string().trim().min(1).max(max);
-const durationBounds = { short: [15, 90], explainer: [90, 120] } as const;
+const durationBounds = { short: [15, 90], explainer: [90, 120], long: [240, 600] } as const;
+
+/** Frame size per format: Shorts and explainers are 9:16; long-form YouTube is 16:9. */
+export function frameSize(format: "short" | "explainer" | "long") {
+  return format === "long" ? { width: 1920, height: 1080 } : { width: WIDTH, height: HEIGHT };
+}
 
 export const beatSchema = z.object({
   id: slugSchema,
@@ -14,10 +19,10 @@ export const beatSchema = z.object({
   caption: shortText(400),
   captionSegments: z.array(z.object({ speech: shortText(150), caption: shortText(100) })).min(1).max(12),
   speech: shortText(300),
-  seconds: z.number().min(2).max(12),
+  seconds: z.number().min(2).max(20),
   pauseAfter: z.number().min(0).max(3.5).default(0),
   // Motion family that renders the whole reel; register new families in Reel.tsx and motion/sfx.ts.
-  visual: z.enum(["tap-motion", "sql-motion"]),
+  visual: z.enum(["tap-motion", "sql-motion", "distributed-motion", "cloud-motion", "websocket-motion", "openclaw-motion", "crowdstrike-motion", "outlook-motion", "agent-motion", "outlook-story", "docker-story", "cache-story", "notify-long", "netflix-2d", "uber-geo", "uber-2d", "blinkit-hld", "bms-hld", "ig-feed", "load-balancer", "hld-intro", "rate-limiter"]),
 }).superRefine((beat, ctx) => {
   for (const field of ["speech", "caption"] as const) {
     if (beat.captionSegments.map((part) => part[field]).join(" ") !== beat[field]) {
@@ -32,12 +37,13 @@ export const reelSchema = z.object({
   topic: shortText(100),
   audience: shortText(120),
   takeaway: shortText(180),
-  format: z.enum(["short", "explainer"]).default("short"),
+  format: z.enum(["short", "explainer", "long"]).default("short"),
   soundtrack: z.enum(["none", "ambient"]).default("ambient"),
   voice: z.object({
     model: z.literal("bulbul:v4-flash"),
     speaker: z.literal("shubh_enhi_companion"),
     speed: z.number().min(0.75).max(1.5).multipleOf(0.01),
+    language: z.enum(["hi-IN", "en-IN"]).default("hi-IN"),
   }),
   sources: z.array(z.object({
     title: shortText(160),
@@ -54,10 +60,13 @@ export const reelSchema = z.object({
     pronunciation: z.boolean(),
     visuals: z.boolean(),
   }),
-  beats: z.array(beatSchema).min(2).max(18),
+  beats: z.array(beatSchema).min(2).max(60),
 }).superRefine((reel, ctx) => {
   if (new Set(reel.beats.map((beat) => beat.visual)).size !== 1) {
     ctx.addIssue({ code: "custom", path: ["beats"], message: "All beats must use the same motion family." });
+  }
+  if (reel.format !== "long" && reel.beats.length > 18) {
+    ctx.addIssue({ code: "custom", path: ["beats"], message: "Short and explainer reels have at most 18 beats." });
   }
   if (new Set(reel.beats.map((beat) => beat.id)).size !== reel.beats.length) {
     ctx.addIssue({ code: "custom", path: ["beats"], message: "Beat IDs must be unique." });

@@ -30,14 +30,14 @@ export function decodeAudio(payload: unknown): Buffer {
   return audio;
 }
 
-export function narrationRequest(text: string) {
+export function narrationRequest(text: string, language: "hi-IN" | "en-IN" = "hi-IN") {
   if (!text.trim() || [...text].length > 300) throw new Error("Narration must contain 1-300 characters per request.");
-  return { ...SARVAM_VOICE, text };
+  return { ...SARVAM_VOICE, language_code: language, text };
 }
 
 
-export async function synthesizeNarration(key: string, text: string, fetcher: typeof fetch = fetch): Promise<Buffer> {
-  const request = narrationRequest(text);
+export async function synthesizeNarration(key: string, text: string, fetcher: typeof fetch = fetch, language: "hi-IN" | "en-IN" = "hi-IN"): Promise<Buffer> {
+  const request = narrationRequest(text, language);
   if (!key || key.trim() !== key || /[\s\\]/.test(key)) throw new Error("Set a valid SARVAM_API_KEY in the process environment.");
   let response: Response;
   try {

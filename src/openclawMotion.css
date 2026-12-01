@@ -1,0 +1,48 @@
+/* OpenClaw story reel: dark cinematic news grammar (red title bar, real proof cards, datelines, bold captions). */
+.reel.motion-reel.oc-motion { background: #0b1016; color: #f4f1ea; }
+.oc-motion .motion-vignette {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 46%, transparent 45%, #000000a6 100%),
+    linear-gradient(#05080bcc, #05080b00 26%, #05080b00 66%, #05080bd9 84%);
+}
+.oc-motion .motion-kinetic { color: #f7f3ea; text-shadow: 0 6px 28px #000000b3; }
+.oc-motion .motion-kinetic strong { font: 700 96px/1.04 "Space Grotesk", sans-serif; letter-spacing: -3px; white-space: nowrap; }
+.oc-motion .motion-kinetic em { font: italic 400 1.08em/1 Georgia, serif; color: #ffc46b; letter-spacing: -2px; }
+.oc-motion .motion-kinetic small { color: #ff7a6b; letter-spacing: 8px; }
+.oc-motion .motion-kinetic s { text-decoration-thickness: 8px; text-decoration-color: #e2483b; opacity: .75; }
+.oc-motion .motion-kinetic i { font-style: normal; color: #ff7a6b; }
+.oc-pill { background: #e2483b !important; color: #fff !important; box-shadow: 0 14px 30px #00000066 !important; }
+.oc-count strong { font-size: 130px !important; letter-spacing: -5px !important; }
+.oc-count em { font: 700 1em/1 "Space Grotesk", sans-serif !important; color: #ffc46b !important; }
+.oc-name strong { font-size: 104px !important; }
+.oc-flow strong { font-size: 62px !important; letter-spacing: -2px !important; }
+.oc-rename strong { font-size: 58px !important; letter-spacing: -2px !important; }
+.oc-vs strong + strong { margin-top: 18px; font-size: 80px !important; }
+.oc-big .motion-word { font: 700 170px/1 "Space Grotesk", sans-serif; letter-spacing: -6px; color: #ffc46b; text-shadow: 0 10px 40px #ff6b3c80; }
+.oc-small small { padding: 14px 28px; border-radius: 14px; background: #000000a0; color: #7fffc4 !important; font-size: 40px !important; letter-spacing: 6px !important; }
+.oc-project { flex-direction: row !important; gap: 34px; top: 120px !important; height: 230px !important; }
+.oc-project b { display: flex; align-items: center; justify-content: center; width: 170px; height: 170px; flex: none; border-radius: 50%; background: #e2483b; color: #fff; font: 700 120px/1 "Space Grotesk", sans-serif; box-shadow: 0 16px 40px #00000080; }
+.oc-project strong { font-size: 92px !important; text-align: left; }
+
+.oc-dim { position: absolute; inset: 0; background: #05080b; pointer-events: none; transition: none; }
+.oc-proof { position: absolute; left: 70px; width: 940px; margin: 0; padding: 0; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px #000000b3, 0 0 0 6px #ffffff22; transform-origin: 50% 50%; }
+.oc-proof img { display: block; width: 100%; }
+.oc-proof figcaption { padding: 12px 22px 14px; background: #11181d; color: #cfd8dc; font: 600 26px/1.1 Inter, sans-serif; letter-spacing: .5px; }
+.oc-mark { position: absolute; box-sizing: border-box; border: 7px solid #e2483b; border-radius: 16px; box-shadow: 0 0 0 4px #e2483b33; }
+.oc-dateline { position: absolute; left: 0; right: 0; top: 150px; margin: 0 auto; width: fit-content; padding-left: 34px !important; padding-right: 34px !important; white-space: nowrap; transform-origin: 50% 50%; padding: 12px 0 14px; border: 4px solid #fff; background: #d8322b; color: #fff; text-align: center; font: 700 44px/1 "Space Grotesk", sans-serif; letter-spacing: 6px; box-shadow: 0 12px 30px #00000066; }
+.oc-flash { position: absolute; inset: 0; background: #fff; pointer-events: none; }
+.oc-note { top: 1420px !important; color: #9fb2ad !important; }
+.oc-motion .motion-progress { background: #ffffff1f; }
+.cs-blue .motion-word { font-size: 132px !important; letter-spacing: -4px !important; color: #8fc3ff !important; text-shadow: 0 10px 40px #0a6fd6aa !important; }
+/* Outlook bonus: a bright daylight opening, the three-trigger list and a smaller cascade title. */
+.reel.motion-reel.oc-motion.ol-day .motion-vignette { background: radial-gradient(ellipse 90% 60% at 50% 46%, transparent 55%, #0000004d 100%), linear-gradient(#0b101699, #0b101600 24%, #0b101600 70%, #0b1016b3 86%); }
+.ol-three { gap: 14px; }
+.ol-three .ws-rule { font-size: 46px; }
+.ol-cascade .motion-word { font-size: 96px !important; letter-spacing: -3px !important; color: #ff7a6b !important; }
+.ws-rule { display: flex; align-items: center; gap: 22px; padding: 14px 30px; border-radius: 26px; background: #fffaf0e6; box-shadow: 0 12px 26px #3b2a1218; font: 700 50px/1.1 "Space Grotesk", sans-serif; color: #202d32; white-space: nowrap; }
+/* Day 5 (AI agent): countdown, code call and big words sized to fit. */
+.ag-count strong { font-size: 150px !important; letter-spacing: -5px !important; }
+.ag-count em { font: 700 1em/1 "Space Grotesk", sans-serif !important; color: #ff7a6b !important; }
+.ag-code strong { font: 700 84px/1.1 ui-monospace, Menlo, monospace !important; color: #ff7a6b !important; letter-spacing: -2px !important; }
+.ag-master .motion-word { font-size: 140px !important; letter-spacing: -4px !important; }
+.ag-prod .motion-word { font-size: 124px !important; letter-spacing: -4px !important; color: #ff7a6b !important; }

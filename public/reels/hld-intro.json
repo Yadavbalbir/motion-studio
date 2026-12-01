@@ -1,0 +1,1563 @@
+{
+  "slug": "hld-intro",
+  "title": "Introduction to High-Level System Design",
+  "topic": "Every core HLD building block, by growing one photo app from one server to millions of users",
+  "audience": "Beginners and developers preparing for system design interviews",
+  "takeaway": "Follow requirements, estimates, design, deep dives; add each component only when a real problem needs it, and say the trade-off.",
+  "format": "long",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5,
+    "language": "en-IN"
+  },
+  "sources": [
+    {
+      "title": "AWS: What is load balancing?",
+      "url": "https://aws.amazon.com/what-is/load-balancing/",
+      "supports": "Load balancers spread traffic across servers."
+    },
+    {
+      "title": "AWS ALB: target group health checks",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
+      "supports": "Unhealthy targets stop receiving traffic."
+    },
+    {
+      "title": "AWS: What is DNS?",
+      "url": "https://aws.amazon.com/route53/what-is-dns/",
+      "supports": "DNS translates domain names to IP addresses."
+    },
+    {
+      "title": "AWS: What is a CDN?",
+      "url": "https://aws.amazon.com/what-is/cdn/",
+      "supports": "CDNs cache content close to users."
+    },
+    {
+      "title": "Amazon S3 user guide",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "supports": "Object storage for files."
+    },
+    {
+      "title": "AWS: Caching best practices",
+      "url": "https://aws.amazon.com/caching/best-practices/",
+      "supports": "Cache-aside (lazy loading) and TTLs."
+    },
+    {
+      "title": "Redis: key eviction",
+      "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+      "supports": "LRU eviction policies."
+    },
+    {
+      "title": "PostgreSQL: Indexes",
+      "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+      "supports": "Indexes speed up reads and add write overhead."
+    },
+    {
+      "title": "PostgreSQL: High availability and replication",
+      "url": "https://www.postgresql.org/docs/current/high-availability.html",
+      "supports": "Primary/standby replication, read-only standbys, lag."
+    },
+    {
+      "title": "Karger et al.: Consistent Hashing and Random Trees",
+      "url": "https://dl.acm.org/doi/10.1145/258533.258660",
+      "supports": "Few keys move when nodes change."
+    },
+    {
+      "title": "Gilbert & Lynch: Brewer's Conjecture (CAP)",
+      "url": "https://dl.acm.org/doi/10.1145/564585.564601",
+      "supports": "The CAP theorem."
+    },
+    {
+      "title": "Apache Kafka: Introduction",
+      "url": "https://kafka.apache.org/intro",
+      "supports": "Publish/subscribe event streaming."
+    },
+    {
+      "title": "Martin Fowler: MonolithFirst",
+      "url": "https://martinfowler.com/bliki/MonolithFirst.html",
+      "supports": "Start with a monolith."
+    },
+    {
+      "title": "RFC 6585 section 4",
+      "url": "https://www.rfc-editor.org/rfc/rfc6585#section-4",
+      "supports": "HTTP 429 Too Many Requests."
+    },
+    {
+      "title": "RFC 6455: The WebSocket Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455",
+      "supports": "Full-duplex communication over one connection."
+    },
+    {
+      "title": "Elasticsearch: index basics",
+      "url": "https://www.elastic.co/docs/manage-data/data-store/index-basics",
+      "supports": "Inverted index for text search."
+    },
+    {
+      "title": "Google SRE book: Embracing Risk",
+      "url": "https://sre.google/sre-book/embracing-risk/",
+      "supports": "Availability targets."
+    },
+    {
+      "title": "AWS Builders' Library: Timeouts, retries and backoff with jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "supports": "Timeouts and retries with backoff."
+    },
+    {
+      "title": "Stripe: Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "supports": "Idempotency keys make retries safe."
+    },
+    {
+      "title": "Martin Fowler: CircuitBreaker",
+      "url": "https://martinfowler.com/bliki/CircuitBreaker.html",
+      "supports": "Fail fast when a dependency keeps failing."
+    },
+    {
+      "title": "OpenTelemetry: Observability primer",
+      "url": "https://opentelemetry.io/docs/concepts/observability-primer/",
+      "supports": "Logs, metrics and traces."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "System Design for Beginners 🚀 | Every High-Level Design Concept in One Video (HLD)",
+    "instagramCaption": "YouTube only. Introduction to high-level system design, from one server to millions of users.",
+    "hashtags": [
+      "#SystemDesign",
+      "#HLD",
+      "#SystemDesignInterview",
+      "#BackendEngineering"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "open1",
+      "chapter": "HIGH-LEVEL DESIGN",
+      "title": "High-Level Design",
+      "caption": "Introduction to high-level system design. If you're preparing for system design interviews, or you just want to know how big apps really work, this is the one video to start with.",
+      "captionSegments": [
+        {
+          "caption": "Introduction to high-level system design.",
+          "speech": "Introduction to high-level system design."
+        },
+        {
+          "caption": "If you're preparing for system design interviews,",
+          "speech": "If you're preparing for system design interviews,"
+        },
+        {
+          "caption": "or you just want to know how big apps really work, this is the one video to start with.",
+          "speech": "or you just want to know how big apps really work, this is the one video to start with."
+        }
+      ],
+      "speech": "Introduction to high-level system design. If you're preparing for system design interviews, or you just want to know how big apps really work, this is the one video to start with.",
+      "seconds": 9.4,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "open2",
+      "chapter": "PLAN",
+      "title": "Plan",
+      "caption": "We'll build one simple app, a photo-sharing app, from one server to millions of users. Every time something breaks, we'll add the component that fixes it. By the end, you'll know every core building block, and how to use them in an interview.",
+      "captionSegments": [
+        {
+          "caption": "We'll build one simple app, a photo-sharing app, from one server to millions of users.",
+          "speech": "We'll build one simple app, a photo-sharing app, from one server to millions of users."
+        },
+        {
+          "caption": "Every time something breaks, we'll add the component that fixes it.",
+          "speech": "Every time something breaks, we'll add the component that fixes it."
+        },
+        {
+          "caption": "By the end, you'll know every core building block, and how to use them in an interview.",
+          "speech": "By the end, you'll know every core building block, and how to use them in an interview."
+        }
+      ],
+      "speech": "We'll build one simple app, a photo-sharing app, from one server to millions of users. Every time something breaks, we'll add the component that fixes it. By the end, you'll know every core building block, and how to use them in an interview.",
+      "seconds": 12.9,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "what1",
+      "chapter": "WHAT IS HLD",
+      "title": "What Is Hld",
+      "caption": "First, what is high-level design? It's the big picture of a system: which services exist, where data lives, and how requests flow between them. Think boxes and arrows.",
+      "captionSegments": [
+        {
+          "caption": "First, what is high-level design?",
+          "speech": "First, what is high-level design?"
+        },
+        {
+          "caption": "It's the big picture of a system: which services exist,",
+          "speech": "It's the big picture of a system: which services exist,"
+        },
+        {
+          "caption": "where data lives, and how requests flow between them.",
+          "speech": "where data lives, and how requests flow between them."
+        },
+        {
+          "caption": "Think boxes and arrows.",
+          "speech": "Think boxes and arrows."
+        }
+      ],
+      "speech": "First, what is high-level design? It's the big picture of a system: which services exist, where data lives, and how requests flow between them. Think boxes and arrows.",
+      "seconds": 8.5,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "what2",
+      "chapter": "HLD VS LLD",
+      "title": "Hld Vs Lld",
+      "caption": "Low-level design is the inside of one box: classes, functions, and database tables. In an HLD interview, nobody wants your class diagram. They want to see you design a system that works at scale, and explain your trade-offs.",
+      "captionSegments": [
+        {
+          "caption": "Low-level design is the inside of one box: classes, functions, and database tables.",
+          "speech": "Low-level design is the inside of one box: classes, functions, and database tables."
+        },
+        {
+          "caption": "In an HLD interview, nobody wants your class diagram.",
+          "speech": "In an H L D interview, nobody wants your class diagram."
+        },
+        {
+          "caption": "They want to see you design a system that works at scale, and explain your trade-offs.",
+          "speech": "They want to see you design a system that works at scale, and explain your trade-offs."
+        }
+      ],
+      "speech": "Low-level design is the inside of one box: classes, functions, and database tables. In an H L D interview, nobody wants your class diagram. They want to see you design a system that works at scale, and explain your trade-offs.",
+      "seconds": 11.5,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "frame1",
+      "chapter": "THE FRAMEWORK",
+      "title": "The Framework",
+      "caption": "Every HLD answer follows four steps. One: requirements. Two: estimates. Three: the high-level design, with APIs and data. Four: deep dives into the hard parts. Let's do each one for our photo app.",
+      "captionSegments": [
+        {
+          "caption": "Every HLD answer follows four steps. One: requirements.",
+          "speech": "Every H L D answer follows four steps. One: requirements."
+        },
+        {
+          "caption": "Two: estimates. Three: the high-level design, with APIs and data.",
+          "speech": "Two: estimates. Three: the high-level design, with A P Is and data."
+        },
+        {
+          "caption": "Four: deep dives into the hard parts.",
+          "speech": "Four: deep dives into the hard parts."
+        },
+        {
+          "caption": "Let's do each one for our photo app.",
+          "speech": "Let's do each one for our photo app."
+        }
+      ],
+      "speech": "Every H L D answer follows four steps. One: requirements. Two: estimates. Three: the high-level design, with A P Is and data. Four: deep dives into the hard parts. Let's do each one for our photo app.",
+      "seconds": 10.0,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "req1",
+      "chapter": "REQUIREMENTS",
+      "title": "Requirements",
+      "caption": "Step one: requirements. Functional requirements are what the system does. Users upload photos, follow people, and see a feed of photos from people they follow.",
+      "captionSegments": [
+        {
+          "caption": "Step one: requirements.",
+          "speech": "Step one: requirements."
+        },
+        {
+          "caption": "Functional requirements are what the system does.",
+          "speech": "Functional requirements are what the system does."
+        },
+        {
+          "caption": "Users upload photos, follow people, and see a feed of photos from people they follow.",
+          "speech": "Users upload photos, follow people, and see a feed of photos from people they follow."
+        }
+      ],
+      "speech": "Step one: requirements. Functional requirements are what the system does. Users upload photos, follow people, and see a feed of photos from people they follow.",
+      "seconds": 7.7,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "req2",
+      "chapter": "REQUIREMENTS",
+      "title": "Requirements",
+      "caption": "Non-functional requirements are how well it does it. The feed should load fast. The app should almost never go down. It should scale to millions of users. And a few seconds of delay before a new photo appears is fine.",
+      "captionSegments": [
+        {
+          "caption": "Non-functional requirements are how well it does it.",
+          "speech": "Non-functional requirements are how well it does it."
+        },
+        {
+          "caption": "The feed should load fast. The app should almost never go down.",
+          "speech": "The feed should load fast. The app should almost never go down."
+        },
+        {
+          "caption": "It should scale to millions of users.",
+          "speech": "It should scale to millions of users."
+        },
+        {
+          "caption": "And a few seconds of delay before a new photo appears is fine.",
+          "speech": "And a few seconds of delay before a new photo appears is fine."
+        }
+      ],
+      "speech": "Non-functional requirements are how well it does it. The feed should load fast. The app should almost never go down. It should scale to millions of users. And a few seconds of delay before a new photo appears is fine.",
+      "seconds": 12.1,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "req3",
+      "chapter": "REQUIREMENTS",
+      "title": "Requirements",
+      "caption": "That last line matters. It tells us we don't need strong consistency everywhere. Always ask these questions first. They decide the whole design.",
+      "captionSegments": [
+        {
+          "caption": "That last line matters.",
+          "speech": "That last line matters."
+        },
+        {
+          "caption": "It tells us we don't need strong consistency everywhere.",
+          "speech": "It tells us we don't need strong consistency everywhere."
+        },
+        {
+          "caption": "Always ask these questions first. They decide the whole design.",
+          "speech": "Always ask these questions first. They decide the whole design."
+        }
+      ],
+      "speech": "That last line matters. It tells us we don't need strong consistency everywhere. Always ask these questions first. They decide the whole design.",
+      "seconds": 7.1,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "est1",
+      "chapter": "ESTIMATES",
+      "title": "Estimates",
+      "caption": "Step two: back-of-the-envelope estimates. Let's assume 10 million daily users, and each opens the feed 10 times a day. That's 100 million feed loads a day, or about 1,200 per second on average.",
+      "captionSegments": [
+        {
+          "caption": "Step two: back-of-the-envelope estimates.",
+          "speech": "Step two: back-of-the-envelope estimates."
+        },
+        {
+          "caption": "Let's assume 10 million daily users, and each opens the feed 10 times a day.",
+          "speech": "Let's assume ten million daily users, and each opens the feed ten times a day."
+        },
+        {
+          "caption": "That's 100 million feed loads a day, or about 1,200 per second on average.",
+          "speech": "That's one hundred million feed loads a day, or about twelve hundred per second on average."
+        }
+      ],
+      "speech": "Step two: back-of-the-envelope estimates. Let's assume ten million daily users, and each opens the feed ten times a day. That's one hundred million feed loads a day, or about twelve hundred per second on average.",
+      "seconds": 10.0,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "est2",
+      "chapter": "ESTIMATES",
+      "title": "Estimates",
+      "caption": "Peaks are higher, so let's plan for about three times that. And for storage: assume one million new photos a day, at 2 megabytes each. That's 2 terabytes of new photos every day.",
+      "captionSegments": [
+        {
+          "caption": "Peaks are higher, so let's plan for about three times that.",
+          "speech": "Peaks are higher, so let's plan for about three times that."
+        },
+        {
+          "caption": "And for storage: assume one million new photos a day, at 2 megabytes each.",
+          "speech": "And for storage: assume one million new photos a day, at two megabytes each."
+        },
+        {
+          "caption": "That's 2 terabytes of new photos every day.",
+          "speech": "That's two terabytes of new photos every day."
+        }
+      ],
+      "speech": "Peaks are higher, so let's plan for about three times that. And for storage: assume one million new photos a day, at two megabytes each. That's two terabytes of new photos every day.",
+      "seconds": 10.0,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "est3",
+      "chapter": "ESTIMATES",
+      "title": "Estimates",
+      "caption": "Now we know the shape. Reads are far more than writes, so it's read-heavy. And photos are big files, so they need special storage. You don't need exact math, just the right order of magnitude.",
+      "captionSegments": [
+        {
+          "caption": "Now we know the shape. Reads are far more than writes, so it's read-heavy.",
+          "speech": "Now we know the shape. Reads are far more than writes, so it's read-heavy."
+        },
+        {
+          "caption": "And photos are big files, so they need special storage.",
+          "speech": "And photos are big files, so they need special storage."
+        },
+        {
+          "caption": "You don't need exact math, just the right order of magnitude.",
+          "speech": "You don't need exact math, just the right order of magnitude."
+        }
+      ],
+      "speech": "Now we know the shape. Reads are far more than writes, so it's read-heavy. And photos are big files, so they need special storage. You don't need exact math, just the right order of magnitude.",
+      "seconds": 10.6,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "api1",
+      "chapter": "APIS",
+      "title": "Apis",
+      "caption": "Next, the APIs. POST photos, to upload a photo. POST follow, to follow a user. And GET feed, which returns the latest photos, a page at a time. Simple, clear endpoints are enough in an interview.",
+      "captionSegments": [
+        {
+          "caption": "Next, the APIs. POST photos, to upload a photo.",
+          "speech": "Next, the A P Is. post photos, to upload a photo."
+        },
+        {
+          "caption": "POST follow, to follow a user.",
+          "speech": "post follow, to follow a user."
+        },
+        {
+          "caption": "And GET feed, which returns the latest photos, a page at a time.",
+          "speech": "And get feed, which returns the latest photos, a page at a time."
+        },
+        {
+          "caption": "Simple, clear endpoints are enough in an interview.",
+          "speech": "Simple, clear endpoints are enough in an interview."
+        }
+      ],
+      "speech": "Next, the A P Is. post photos, to upload a photo. post follow, to follow a user. And get feed, which returns the latest photos, a page at a time. Simple, clear endpoints are enough in an interview.",
+      "seconds": 10.9,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "one1",
+      "chapter": "ONE SERVER",
+      "title": "One Server",
+      "caption": "Now let's build. Version one: everything on one server. The app, the database, and the photos, all on one machine. The user's phone talks to it over HTTP. This is the client-server model.",
+      "captionSegments": [
+        {
+          "caption": "Now let's build. Version one: everything on one server.",
+          "speech": "Now let's build. Version one: everything on one server."
+        },
+        {
+          "caption": "The app, the database, and the photos, all on one machine.",
+          "speech": "The app, the database, and the photos, all on one machine."
+        },
+        {
+          "caption": "The user's phone talks to it over HTTP.",
+          "speech": "The user's phone talks to it over H T T P."
+        },
+        {
+          "caption": "This is the client-server model.",
+          "speech": "This is the client-server model."
+        }
+      ],
+      "speech": "Now let's build. Version one: everything on one server. The app, the database, and the photos, all on one machine. The user's phone talks to it over H T T P. This is the client-server model.",
+      "seconds": 10.0,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "dns1",
+      "chapter": "DNS",
+      "title": "Dns",
+      "caption": "But how does the phone find our server? Through DNS. The phone asks DNS for the IP address of our domain, like a phone book for the internet. Then it sends the request to that IP.",
+      "captionSegments": [
+        {
+          "caption": "But how does the phone find our server? Through DNS.",
+          "speech": "But how does the phone find our server? Through D N S."
+        },
+        {
+          "caption": "The phone asks DNS for the IP address of our domain, like a phone book for the internet.",
+          "speech": "The phone asks D N S for the I P address of our domain, like a phone book for the internet."
+        },
+        {
+          "caption": "Then it sends the request to that IP.",
+          "speech": "Then it sends the request to that I P."
+        }
+      ],
+      "speech": "But how does the phone find our server? Through D N S. The phone asks D N S for the I P address of our domain, like a phone book for the internet. Then it sends the request to that I P.",
+      "seconds": 10.9,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "scale1",
+      "chapter": "SCALING",
+      "title": "Scaling",
+      "caption": "Users grow, and the server slows down. Option one: vertical scaling. Buy a bigger machine, with more CPU and memory. It's simple, but there's a limit, and it's still one machine. If it dies, the app dies.",
+      "captionSegments": [
+        {
+          "caption": "Users grow, and the server slows down. Option one: vertical scaling.",
+          "speech": "Users grow, and the server slows down. Option one: vertical scaling."
+        },
+        {
+          "caption": "Buy a bigger machine, with more CPU and memory.",
+          "speech": "Buy a bigger machine, with more C P U and memory."
+        },
+        {
+          "caption": "It's simple, but there's a limit, and it's still one machine.",
+          "speech": "It's simple, but there's a limit, and it's still one machine."
+        },
+        {
+          "caption": "If it dies, the app dies.",
+          "speech": "If it dies, the app dies."
+        }
+      ],
+      "speech": "Users grow, and the server slows down. Option one: vertical scaling. Buy a bigger machine, with more C P U and memory. It's simple, but there's a limit, and it's still one machine. If it dies, the app dies.",
+      "seconds": 11.2,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "scale2",
+      "chapter": "SCALING",
+      "title": "Scaling",
+      "caption": "Option two: horizontal scaling. Add more machines, and spread the work. This is how big systems scale. First, we move the database to its own server, so the app servers can grow on their own.",
+      "captionSegments": [
+        {
+          "caption": "Option two: horizontal scaling.",
+          "speech": "Option two: horizontal scaling."
+        },
+        {
+          "caption": "Add more machines, and spread the work. This is how big systems scale.",
+          "speech": "Add more machines, and spread the work. This is how big systems scale."
+        },
+        {
+          "caption": "First, we move the database to its own server, so the app servers can grow on their own.",
+          "speech": "First, we move the database to its own server, so the app servers can grow on their own."
+        }
+      ],
+      "speech": "Option two: horizontal scaling. Add more machines, and spread the work. This is how big systems scale. First, we move the database to its own server, so the app servers can grow on their own.",
+      "seconds": 10.6,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "lb1",
+      "chapter": "LOAD BALANCER",
+      "title": "Load Balancer",
+      "caption": "With many app servers, who decides where a request goes? A load balancer. Users hit one address, and the load balancer spreads requests across healthy servers. If a server fails its health check, it stops getting traffic.",
+      "captionSegments": [
+        {
+          "caption": "With many app servers, who decides where a request goes?",
+          "speech": "With many app servers, who decides where a request goes?"
+        },
+        {
+          "caption": "A load balancer.",
+          "speech": "A load balancer."
+        },
+        {
+          "caption": "Users hit one address, and the load balancer spreads requests across healthy servers.",
+          "speech": "Users hit one address, and the load balancer spreads requests across healthy servers."
+        },
+        {
+          "caption": "If a server fails its health check, it stops getting traffic.",
+          "speech": "If a server fails its health check, it stops getting traffic."
+        }
+      ],
+      "speech": "With many app servers, who decides where a request goes? A load balancer. Users hit one address, and the load balancer spreads requests across healthy servers. If a server fails its health check, it stops getting traffic.",
+      "seconds": 11.2,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "lb2",
+      "chapter": "STATELESS SERVICES",
+      "title": "Stateless Services",
+      "caption": "For this to work, app servers must be stateless. Don't keep a user's session in one server's memory. Keep it in a shared store, like Redis. Then any server can handle any request, and you can add or remove servers freely.",
+      "captionSegments": [
+        {
+          "caption": "For this to work, app servers must be stateless.",
+          "speech": "For this to work, app servers must be stateless."
+        },
+        {
+          "caption": "Don't keep a user's session in one server's memory.",
+          "speech": "Don't keep a user's session in one server's memory."
+        },
+        {
+          "caption": "Keep it in a shared store, like Redis.",
+          "speech": "Keep it in a shared store, like Redis."
+        },
+        {
+          "caption": "Then any server can handle any request, and you can add or remove servers freely.",
+          "speech": "Then any server can handle any request, and you can add or remove servers freely."
+        }
+      ],
+      "speech": "For this to work, app servers must be stateless. Don't keep a user's session in one server's memory. Keep it in a shared store, like Redis. Then any server can handle any request, and you can add or remove servers freely.",
+      "seconds": 12.4,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "db1",
+      "chapter": "SQL VS NOSQL",
+      "title": "Sql Vs Nosql",
+      "caption": "Now the database. SQL databases, like PostgreSQL or MySQL, store data in tables, with joins and transactions. They're great when data is related and must be correct.",
+      "captionSegments": [
+        {
+          "caption": "Now the database.",
+          "speech": "Now the database."
+        },
+        {
+          "caption": "SQL databases, like PostgreSQL or MySQL, store data in tables, with joins and transactions.",
+          "speech": "S Q L databases, like Postgres or My S Q L, store data in tables, with joins and transactions."
+        },
+        {
+          "caption": "They're great when data is related and must be correct.",
+          "speech": "They're great when data is related and must be correct."
+        }
+      ],
+      "speech": "Now the database. S Q L databases, like Postgres or My S Q L, store data in tables, with joins and transactions. They're great when data is related and must be correct.",
+      "seconds": 8.2,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "db2",
+      "chapter": "SQL VS NOSQL",
+      "title": "Sql Vs Nosql",
+      "caption": "NoSQL databases, like Cassandra or DynamoDB, are built to scale out, with flexible data models. They're great for huge volumes and simple access patterns. Pick based on your data and queries, not on hype.",
+      "captionSegments": [
+        {
+          "caption": "NoSQL databases, like Cassandra or DynamoDB, are built to scale out, with flexible data models.",
+          "speech": "No S Q L databases, like Cassandra or Dynamo D B, are built to scale out, with flexible data models."
+        },
+        {
+          "caption": "They're great for huge volumes and simple access patterns.",
+          "speech": "They're great for huge volumes and simple access patterns."
+        },
+        {
+          "caption": "Pick based on your data and queries, not on hype.",
+          "speech": "Pick based on your data and queries, not on hype."
+        }
+      ],
+      "speech": "No S Q L databases, like Cassandra or Dynamo D B, are built to scale out, with flexible data models. They're great for huge volumes and simple access patterns. Pick based on your data and queries, not on hype.",
+      "seconds": 10.3,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "idx1",
+      "chapter": "INDEXING",
+      "title": "Indexing",
+      "caption": "Our feed query gets slow. Searching every row to find one user's photos is too slow. An index fixes this. Like the index at the back of a book, it jumps straight to the right rows. The cost: writes get a little slower.",
+      "captionSegments": [
+        {
+          "caption": "Our feed query gets slow.",
+          "speech": "Our feed query gets slow."
+        },
+        {
+          "caption": "Searching every row to find one user's photos is too slow.",
+          "speech": "Searching every row to find one user's photos is too slow."
+        },
+        {
+          "caption": "An index fixes this.",
+          "speech": "An index fixes this."
+        },
+        {
+          "caption": "Like the index at the back of a book, it jumps straight to the right rows.",
+          "speech": "Like the index at the back of a book, it jumps straight to the right rows."
+        },
+        {
+          "caption": "The cost: writes get a little slower.",
+          "speech": "The cost: writes get a little slower."
+        }
+      ],
+      "speech": "Our feed query gets slow. Searching every row to find one user's photos is too slow. An index fixes this. Like the index at the back of a book, it jumps straight to the right rows. The cost: writes get a little slower.",
+      "seconds": 12.9,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "rep1",
+      "chapter": "REPLICATION",
+      "title": "Replication",
+      "caption": "The database is still one machine. If it dies, we lose everything. So we replicate. One leader takes all the writes, and copies them to followers. Followers serve reads. If the leader dies, a follower takes over.",
+      "captionSegments": [
+        {
+          "caption": "The database is still one machine. If it dies, we lose everything.",
+          "speech": "The database is still one machine. If it dies, we lose everything."
+        },
+        {
+          "caption": "So we replicate.",
+          "speech": "So we replicate."
+        },
+        {
+          "caption": "One leader takes all the writes, and copies them to followers.",
+          "speech": "One leader takes all the writes, and copies them to followers."
+        },
+        {
+          "caption": "Followers serve reads. If the leader dies, a follower takes over.",
+          "speech": "Followers serve reads. If the leader dies, a follower takes over."
+        }
+      ],
+      "speech": "The database is still one machine. If it dies, we lose everything. So we replicate. One leader takes all the writes, and copies them to followers. Followers serve reads. If the leader dies, a follower takes over.",
+      "seconds": 11.2,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "rep2",
+      "chapter": "REPLICATION",
+      "title": "Replication",
+      "caption": "Since we're read-heavy, read replicas help a lot. But copies can lag a little behind the leader. So a user might not see a new photo for a second. Our requirements said that's fine.",
+      "captionSegments": [
+        {
+          "caption": "Since we're read-heavy, read replicas help a lot.",
+          "speech": "Since we're read-heavy, read replicas help a lot."
+        },
+        {
+          "caption": "But copies can lag a little behind the leader.",
+          "speech": "But copies can lag a little behind the leader."
+        },
+        {
+          "caption": "So a user might not see a new photo for a second. Our requirements said that's fine.",
+          "speech": "So a user might not see a new photo for a second. Our requirements said that's fine."
+        }
+      ],
+      "speech": "Since we're read-heavy, read replicas help a lot. But copies can lag a little behind the leader. So a user might not see a new photo for a second. Our requirements said that's fine.",
+      "seconds": 10.3,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "cache1",
+      "chapter": "CACHING",
+      "title": "Caching",
+      "caption": "Even with replicas, the database does the same work again and again. So we add a cache, like Redis, in memory. Memory is much faster than disk.",
+      "captionSegments": [
+        {
+          "caption": "Even with replicas, the database does the same work again and again.",
+          "speech": "Even with replicas, the database does the same work again and again."
+        },
+        {
+          "caption": "So we add a cache, like Redis, in memory.",
+          "speech": "So we add a cache, like Redis, in memory."
+        },
+        {
+          "caption": "Memory is much faster than disk.",
+          "speech": "Memory is much faster than disk."
+        }
+      ],
+      "speech": "Even with replicas, the database does the same work again and again. So we add a cache, like Redis, in memory. Memory is much faster than disk.",
+      "seconds": 8.2,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "cache2",
+      "chapter": "CACHING",
+      "title": "Caching",
+      "caption": "The common pattern is cache-aside. Check the cache first. If the data is there, return it. If not, read the database, and store the result in the cache for next time.",
+      "captionSegments": [
+        {
+          "caption": "The common pattern is cache-aside. Check the cache first.",
+          "speech": "The common pattern is cache-aside. Check the cache first."
+        },
+        {
+          "caption": "If the data is there, return it.",
+          "speech": "If the data is there, return it."
+        },
+        {
+          "caption": "If not, read the database, and store the result in the cache for next time.",
+          "speech": "If not, read the database, and store the result in the cache for next time."
+        }
+      ],
+      "speech": "The common pattern is cache-aside. Check the cache first. If the data is there, return it. If not, read the database, and store the result in the cache for next time.",
+      "seconds": 9.4,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "cache3",
+      "chapter": "CACHING",
+      "title": "Caching",
+      "caption": "Two things to decide. When does cached data expire? Use a time to live. And when the cache is full, what gets removed? Usually the least recently used items. The hard part is keeping the cache fresh when data changes.",
+      "captionSegments": [
+        {
+          "caption": "Two things to decide. When does cached data expire?",
+          "speech": "Two things to decide. When does cached data expire?"
+        },
+        {
+          "caption": "Use a time to live. And when the cache is full, what gets removed?",
+          "speech": "Use a time to live. And when the cache is full, what gets removed?"
+        },
+        {
+          "caption": "Usually the least recently used items.",
+          "speech": "Usually the least recently used items."
+        },
+        {
+          "caption": "The hard part is keeping the cache fresh when data changes.",
+          "speech": "The hard part is keeping the cache fresh when data changes."
+        }
+      ],
+      "speech": "Two things to decide. When does cached data expire? Use a time to live. And when the cache is full, what gets removed? Usually the least recently used items. The hard part is keeping the cache fresh when data changes.",
+      "seconds": 12.1,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "cdn1",
+      "chapter": "OBJECT STORAGE",
+      "title": "Object Storage",
+      "caption": "Now photos. Big files don't belong in the database. Put them in object storage, like Amazon S3. The database only stores the photo's URL and details.",
+      "captionSegments": [
+        {
+          "caption": "Now photos. Big files don't belong in the database.",
+          "speech": "Now photos. Big files don't belong in the database."
+        },
+        {
+          "caption": "Put them in object storage, like Amazon S3.",
+          "speech": "Put them in object storage, like Amazon S three."
+        },
+        {
+          "caption": "The database only stores the photo's URL and details.",
+          "speech": "The database only stores the photo's URL and details."
+        }
+      ],
+      "speech": "Now photos. Big files don't belong in the database. Put them in object storage, like Amazon S three. The database only stores the photo's URL and details.",
+      "seconds": 7.9,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "cdn2",
+      "chapter": "CDN",
+      "title": "Cdn",
+      "caption": "Users are all over the world, and photos are heavy. A CDN keeps copies of photos on servers close to users. A user in Mumbai gets the photo from a nearby server, not from across the world. Faster for users, and less load for us.",
+      "captionSegments": [
+        {
+          "caption": "Users are all over the world, and photos are heavy.",
+          "speech": "Users are all over the world, and photos are heavy."
+        },
+        {
+          "caption": "A CDN keeps copies of photos on servers close to users.",
+          "speech": "A C D N keeps copies of photos on servers close to users."
+        },
+        {
+          "caption": "A user in Mumbai gets the photo from a nearby server, not from across the world.",
+          "speech": "A user in Mumbai gets the photo from a nearby server, not from across the world."
+        },
+        {
+          "caption": "Faster for users, and less load for us.",
+          "speech": "Faster for users, and less load for us."
+        }
+      ],
+      "speech": "Users are all over the world, and photos are heavy. A C D N keeps copies of photos on servers close to users. A user in Mumbai gets the photo from a nearby server, not from across the world. Faster for users, and less load for us.",
+      "seconds": 13.5,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "shard1",
+      "chapter": "SHARDING",
+      "title": "Sharding",
+      "caption": "Now the data is too big for one database, even with replicas. So we shard. We split the data across many databases, for example by user ID. Each shard holds only some of the users.",
+      "captionSegments": [
+        {
+          "caption": "Now the data is too big for one database, even with replicas.",
+          "speech": "Now the data is too big for one database, even with replicas."
+        },
+        {
+          "caption": "So we shard.",
+          "speech": "So we shard."
+        },
+        {
+          "caption": "We split the data across many databases, for example by user ID.",
+          "speech": "We split the data across many databases, for example by user I D."
+        },
+        {
+          "caption": "Each shard holds only some of the users.",
+          "speech": "Each shard holds only some of the users."
+        }
+      ],
+      "speech": "Now the data is too big for one database, even with replicas. So we shard. We split the data across many databases, for example by user I D. Each shard holds only some of the users.",
+      "seconds": 10.6,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "shard2",
+      "chapter": "SHARDING",
+      "title": "Sharding",
+      "caption": "Choosing the shard key is the big decision. A bad key creates hot spots, where one shard gets most of the traffic. And queries across many shards get slow and complex.",
+      "captionSegments": [
+        {
+          "caption": "Choosing the shard key is the big decision.",
+          "speech": "Choosing the shard key is the big decision."
+        },
+        {
+          "caption": "A bad key creates hot spots, where one shard gets most of the traffic.",
+          "speech": "A bad key creates hot spots, where one shard gets most of the traffic."
+        },
+        {
+          "caption": "And queries across many shards get slow and complex.",
+          "speech": "And queries across many shards get slow and complex."
+        }
+      ],
+      "speech": "Choosing the shard key is the big decision. A bad key creates hot spots, where one shard gets most of the traffic. And queries across many shards get slow and complex.",
+      "seconds": 9.4,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "ch1",
+      "chapter": "CONSISTENT HASHING",
+      "title": "Consistent Hashing",
+      "caption": "How do we map a key to a shard? Simple hashing, key mod number of servers, breaks when you add a server, because almost every key moves. Consistent hashing places keys and servers on a ring. Add a server, and only a small share of keys move.",
+      "captionSegments": [
+        {
+          "caption": "How do we map a key to a shard? Simple hashing, key mod number of servers,",
+          "speech": "How do we map a key to a shard? Simple hashing, key mod number of servers,"
+        },
+        {
+          "caption": "breaks when you add a server, because almost every key moves.",
+          "speech": "breaks when you add a server, because almost every key moves."
+        },
+        {
+          "caption": "Consistent hashing places keys and servers on a ring.",
+          "speech": "Consistent hashing places keys and servers on a ring."
+        },
+        {
+          "caption": "Add a server, and only a small share of keys move.",
+          "speech": "Add a server, and only a small share of keys move."
+        }
+      ],
+      "speech": "How do we map a key to a shard? Simple hashing, key mod number of servers, breaks when you add a server, because almost every key moves. Consistent hashing places keys and servers on a ring. Add a server, and only a small share of keys move.",
+      "seconds": 14.1,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "cap1",
+      "chapter": "CAP THEOREM",
+      "title": "Cap Theorem",
+      "caption": "Now, an important trade-off. The CAP theorem says: when the network splits, a distributed system must choose. Either stay consistent, and reject some requests. Or stay available, and maybe return old data.",
+      "captionSegments": [
+        {
+          "caption": "Now, an important trade-off.",
+          "speech": "Now, an important trade-off."
+        },
+        {
+          "caption": "The CAP theorem says: when the network splits, a distributed system must choose.",
+          "speech": "The cap theorem says: when the network splits, a distributed system must choose."
+        },
+        {
+          "caption": "Either stay consistent, and reject some requests.",
+          "speech": "Either stay consistent, and reject some requests."
+        },
+        {
+          "caption": "Or stay available, and maybe return old data.",
+          "speech": "Or stay available, and maybe return old data."
+        }
+      ],
+      "speech": "Now, an important trade-off. The cap theorem says: when the network splits, a distributed system must choose. Either stay consistent, and reject some requests. Or stay available, and maybe return old data.",
+      "seconds": 9.7,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "cap2",
+      "chapter": "CONSISTENCY",
+      "title": "Consistency",
+      "caption": "Strong consistency means every read sees the latest write. Eventual consistency means copies catch up after a short delay. Bank balances need strong consistency. Likes and feeds are fine with eventual.",
+      "captionSegments": [
+        {
+          "caption": "Strong consistency means every read sees the latest write.",
+          "speech": "Strong consistency means every read sees the latest write."
+        },
+        {
+          "caption": "Eventual consistency means copies catch up after a short delay.",
+          "speech": "Eventual consistency means copies catch up after a short delay."
+        },
+        {
+          "caption": "Bank balances need strong consistency.",
+          "speech": "Bank balances need strong consistency."
+        },
+        {
+          "caption": "Likes and feeds are fine with eventual.",
+          "speech": "Likes and feeds are fine with eventual."
+        }
+      ],
+      "speech": "Strong consistency means every read sees the latest write. Eventual consistency means copies catch up after a short delay. Bank balances need strong consistency. Likes and feeds are fine with eventual.",
+      "seconds": 9.4,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "mq1",
+      "chapter": "MESSAGE QUEUES",
+      "title": "Message Queues",
+      "caption": "Some work doesn't need to happen right away. After an upload, we resize the photo, update followers' feeds, and send notifications. If we do all that during the request, the user waits.",
+      "captionSegments": [
+        {
+          "caption": "Some work doesn't need to happen right away.",
+          "speech": "Some work doesn't need to happen right away."
+        },
+        {
+          "caption": "After an upload, we resize the photo, update followers' feeds, and send notifications.",
+          "speech": "After an upload, we resize the photo, update followers' feeds, and send notifications."
+        },
+        {
+          "caption": "If we do all that during the request, the user waits.",
+          "speech": "If we do all that during the request, the user waits."
+        }
+      ],
+      "speech": "Some work doesn't need to happen right away. After an upload, we resize the photo, update followers' feeds, and send notifications. If we do all that during the request, the user waits.",
+      "seconds": 9.7,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "mq2",
+      "chapter": "MESSAGE QUEUES",
+      "title": "Message Queues",
+      "caption": "So we use a message queue. The upload service drops a message and returns at once. Workers pick up messages and do the work in the background. If workers are slow or down, messages just wait in the queue.",
+      "captionSegments": [
+        {
+          "caption": "So we use a message queue.",
+          "speech": "So we use a message queue."
+        },
+        {
+          "caption": "The upload service drops a message and returns at once.",
+          "speech": "The upload service drops a message and returns at once."
+        },
+        {
+          "caption": "Workers pick up messages and do the work in the background.",
+          "speech": "Workers pick up messages and do the work in the background."
+        },
+        {
+          "caption": "If workers are slow or down, messages just wait in the queue.",
+          "speech": "If workers are slow or down, messages just wait in the queue."
+        }
+      ],
+      "speech": "So we use a message queue. The upload service drops a message and returns at once. Workers pick up messages and do the work in the background. If workers are slow or down, messages just wait in the queue.",
+      "seconds": 11.8,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "mq3",
+      "chapter": "PUB/SUB",
+      "title": "Pub/Sub",
+      "caption": "With publish-subscribe, one event can reach many services. The upload service publishes \"photo uploaded\". The feed, notification, and search services each subscribe. Kafka is a popular choice for this.",
+      "captionSegments": [
+        {
+          "caption": "With publish-subscribe, one event can reach many services.",
+          "speech": "With publish subscribe, one event can reach many services."
+        },
+        {
+          "caption": "The upload service publishes \"photo uploaded\".",
+          "speech": "The upload service publishes \"photo uploaded\"."
+        },
+        {
+          "caption": "The feed, notification, and search services each subscribe.",
+          "speech": "The feed, notification, and search services each subscribe."
+        },
+        {
+          "caption": "Kafka is a popular choice for this.",
+          "speech": "Kafka is a popular choice for this."
+        }
+      ],
+      "speech": "With publish subscribe, one event can reach many services. The upload service publishes \"photo uploaded\". The feed, notification, and search services each subscribe. Kafka is a popular choice for this.",
+      "seconds": 8.8,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "ms1",
+      "chapter": "MICROSERVICES",
+      "title": "Microservices",
+      "caption": "As the team grows, one big codebase gets hard to change. That's a monolith. Microservices split it into small services, like users, photos, and feed. Each can be deployed and scaled on its own.",
+      "captionSegments": [
+        {
+          "caption": "As the team grows, one big codebase gets hard to change.",
+          "speech": "As the team grows, one big codebase gets hard to change."
+        },
+        {
+          "caption": "That's a monolith.",
+          "speech": "That's a monolith."
+        },
+        {
+          "caption": "Microservices split it into small services, like users, photos, and feed.",
+          "speech": "Microservices split it into small services, like users, photos, and feed."
+        },
+        {
+          "caption": "Each can be deployed and scaled on its own.",
+          "speech": "Each can be deployed and scaled on its own."
+        }
+      ],
+      "speech": "As the team grows, one big codebase gets hard to change. That's a monolith. Microservices split it into small services, like users, photos, and feed. Each can be deployed and scaled on its own.",
+      "seconds": 10.3,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "ms2",
+      "chapter": "MICROSERVICES",
+      "title": "Microservices",
+      "caption": "But microservices add network calls, more failures, and more to operate. Start with a monolith, and split when you really need to. Interviewers like hearing that trade-off.",
+      "captionSegments": [
+        {
+          "caption": "But microservices add network calls, more failures, and more to operate.",
+          "speech": "But microservices add network calls, more failures, and more to operate."
+        },
+        {
+          "caption": "Start with a monolith, and split when you really need to.",
+          "speech": "Start with a monolith, and split when you really need to."
+        },
+        {
+          "caption": "Interviewers like hearing that trade-off.",
+          "speech": "Interviewers like hearing that trade-off."
+        }
+      ],
+      "speech": "But microservices add network calls, more failures, and more to operate. Start with a monolith, and split when you really need to. Interviewers like hearing that trade-off.",
+      "seconds": 8.2,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "gw1",
+      "chapter": "API GATEWAY",
+      "title": "Api Gateway",
+      "caption": "With many services, clients shouldn't call each one directly. An API gateway is the single front door. It handles login checks, routing to the right service, and rate limiting.",
+      "captionSegments": [
+        {
+          "caption": "With many services, clients shouldn't call each one directly.",
+          "speech": "With many services, clients shouldn't call each one directly."
+        },
+        {
+          "caption": "An API gateway is the single front door.",
+          "speech": "An A P I gateway is the single front door."
+        },
+        {
+          "caption": "It handles login checks, routing to the right service, and rate limiting.",
+          "speech": "It handles login checks, routing to the right service, and rate limiting."
+        }
+      ],
+      "speech": "With many services, clients shouldn't call each one directly. An A P I gateway is the single front door. It handles login checks, routing to the right service, and rate limiting.",
+      "seconds": 8.8,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "rl1",
+      "chapter": "RATE LIMITING",
+      "title": "Rate Limiting",
+      "caption": "Rate limiting protects us from abuse and traffic spikes. A common method is the token bucket. Each user gets tokens at a fixed rate, and each request uses one. No tokens left? The request is rejected, with a 429 error.",
+      "captionSegments": [
+        {
+          "caption": "Rate limiting protects us from abuse and traffic spikes.",
+          "speech": "Rate limiting protects us from abuse and traffic spikes."
+        },
+        {
+          "caption": "A common method is the token bucket.",
+          "speech": "A common method is the token bucket."
+        },
+        {
+          "caption": "Each user gets tokens at a fixed rate, and each request uses one.",
+          "speech": "Each user gets tokens at a fixed rate, and each request uses one."
+        },
+        {
+          "caption": "No tokens left? The request is rejected, with a 429 error.",
+          "speech": "No tokens left? The request is rejected, with a four twenty nine error."
+        }
+      ],
+      "speech": "Rate limiting protects us from abuse and traffic spikes. A common method is the token bucket. Each user gets tokens at a fixed rate, and each request uses one. No tokens left? The request is rejected, with a four twenty nine error.",
+      "seconds": 12.1,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "rt1",
+      "chapter": "REAL-TIME",
+      "title": "Real-Time",
+      "caption": "Now say we add chat. How does the server push new messages? Polling means the app asks every few seconds, which wastes requests. Long polling holds the request open until there's news.",
+      "captionSegments": [
+        {
+          "caption": "Now say we add chat. How does the server push new messages?",
+          "speech": "Now say we add chat. How does the server push new messages?"
+        },
+        {
+          "caption": "Polling means the app asks every few seconds, which wastes requests.",
+          "speech": "Polling means the app asks every few seconds, which wastes requests."
+        },
+        {
+          "caption": "Long polling holds the request open until there's news.",
+          "speech": "Long polling holds the request open until there's news."
+        }
+      ],
+      "speech": "Now say we add chat. How does the server push new messages? Polling means the app asks every few seconds, which wastes requests. Long polling holds the request open until there's news.",
+      "seconds": 9.7,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "rt2",
+      "chapter": "REAL-TIME",
+      "title": "Real-Time",
+      "caption": "WebSockets keep one connection open in both directions, so the server can push instantly. Use them for chat, live scores, and live tracking.",
+      "captionSegments": [
+        {
+          "caption": "WebSockets keep one connection open in both directions, so the server can push instantly.",
+          "speech": "Web Sockets keep one connection open in both directions, so the server can push instantly."
+        },
+        {
+          "caption": "Use them for chat, live scores, and live tracking.",
+          "speech": "Use them for chat, live scores, and live tracking."
+        }
+      ],
+      "speech": "Web Sockets keep one connection open in both directions, so the server can push instantly. Use them for chat, live scores, and live tracking.",
+      "seconds": 7.1,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "search1",
+      "chapter": "SEARCH",
+      "title": "Search",
+      "caption": "Users want to search photos by caption. A normal database is slow at text search. A search engine, like Elasticsearch, uses an inverted index: each word points to the photos that contain it.",
+      "captionSegments": [
+        {
+          "caption": "Users want to search photos by caption.",
+          "speech": "Users want to search photos by caption."
+        },
+        {
+          "caption": "A normal database is slow at text search.",
+          "speech": "A normal database is slow at text search."
+        },
+        {
+          "caption": "A search engine, like Elasticsearch,",
+          "speech": "A search engine, like Elastic search,"
+        },
+        {
+          "caption": "uses an inverted index: each word points to the photos that contain it.",
+          "speech": "uses an inverted index: each word points to the photos that contain it."
+        }
+      ],
+      "speech": "Users want to search photos by caption. A normal database is slow at text search. A search engine, like Elastic search, uses an inverted index: each word points to the photos that contain it.",
+      "seconds": 10.0,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "ha1",
+      "chapter": "AVAILABILITY",
+      "title": "Availability",
+      "caption": "Next, availability. It's measured in nines. 99.9 percent sounds great, but it's about 8 hours and 45 minutes of downtime a year. 99.99 percent is about 52 minutes a year.",
+      "captionSegments": [
+        {
+          "caption": "Next, availability. It's measured in nines.",
+          "speech": "Next, availability. It's measured in nines."
+        },
+        {
+          "caption": "99.9 percent sounds great, but it's about 8 hours and 45 minutes of downtime a year.",
+          "speech": "ninety nine point nine percent sounds great, but it's about eight hours and forty five minutes of downtime a year."
+        },
+        {
+          "caption": "99.99 percent is about 52 minutes a year.",
+          "speech": "ninety nine point nine nine percent is about fifty two minutes a year."
+        }
+      ],
+      "speech": "Next, availability. It's measured in nines. ninety nine point nine percent sounds great, but it's about eight hours and forty five minutes of downtime a year. ninety nine point nine nine percent is about fifty two minutes a year.",
+      "seconds": 9.1,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "ha2",
+      "chapter": "REDUNDANCY",
+      "title": "Redundancy",
+      "caption": "To get there, remove single points of failure. Every important part needs a backup: multiple app servers, database replicas, even multiple data centers or regions. If one fails, another takes over.",
+      "captionSegments": [
+        {
+          "caption": "To get there, remove single points of failure.",
+          "speech": "To get there, remove single points of failure."
+        },
+        {
+          "caption": "Every important part needs a backup: multiple app servers,",
+          "speech": "Every important part needs a backup: multiple app servers,"
+        },
+        {
+          "caption": "database replicas, even multiple data centers or regions.",
+          "speech": "database replicas, even multiple data centers or regions."
+        },
+        {
+          "caption": "If one fails, another takes over.",
+          "speech": "If one fails, another takes over."
+        }
+      ],
+      "speech": "To get there, remove single points of failure. Every important part needs a backup: multiple app servers, database replicas, even multiple data centers or regions. If one fails, another takes over.",
+      "seconds": 9.4,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "fail1",
+      "chapter": "HANDLING FAILURES",
+      "title": "Handling Failures",
+      "caption": "In a big system, something is always failing. So every call needs a timeout, so you never wait forever. Retry failed calls, but with exponential backoff, so you don't flood a struggling service.",
+      "captionSegments": [
+        {
+          "caption": "In a big system, something is always failing.",
+          "speech": "In a big system, something is always failing."
+        },
+        {
+          "caption": "So every call needs a timeout, so you never wait forever.",
+          "speech": "So every call needs a timeout, so you never wait forever."
+        },
+        {
+          "caption": "Retry failed calls, but with exponential backoff, so you don't flood a struggling service.",
+          "speech": "Retry failed calls, but with exponential backoff, so you don't flood a struggling service."
+        }
+      ],
+      "speech": "In a big system, something is always failing. So every call needs a timeout, so you never wait forever. Retry failed calls, but with exponential backoff, so you don't flood a struggling service.",
+      "seconds": 10.0,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "fail2",
+      "chapter": "IDEMPOTENCY",
+      "title": "Idempotency",
+      "caption": "Retries can repeat an action, like charging a card twice. So make operations idempotent. Send a unique request ID, and if the server has seen it before, return the old result instead of doing it again.",
+      "captionSegments": [
+        {
+          "caption": "Retries can repeat an action, like charging a card twice.",
+          "speech": "Retries can repeat an action, like charging a card twice."
+        },
+        {
+          "caption": "So make operations idempotent.",
+          "speech": "So make operations idempotent."
+        },
+        {
+          "caption": "Send a unique request ID, and if the server has seen it before,",
+          "speech": "Send a unique request I D, and if the server has seen it before,"
+        },
+        {
+          "caption": "return the old result instead of doing it again.",
+          "speech": "return the old result instead of doing it again."
+        }
+      ],
+      "speech": "Retries can repeat an action, like charging a card twice. So make operations idempotent. Send a unique request I D, and if the server has seen it before, return the old result instead of doing it again.",
+      "seconds": 10.9,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "fail3",
+      "chapter": "CIRCUIT BREAKER",
+      "title": "Circuit Breaker",
+      "caption": "And if a service keeps failing, stop calling it for a while. That's a circuit breaker. It fails fast, and gives the service time to recover, instead of letting one failure spread everywhere.",
+      "captionSegments": [
+        {
+          "caption": "And if a service keeps failing, stop calling it for a while.",
+          "speech": "And if a service keeps failing, stop calling it for a while."
+        },
+        {
+          "caption": "That's a circuit breaker.",
+          "speech": "That's a circuit breaker."
+        },
+        {
+          "caption": "It fails fast, and gives the service time to recover,",
+          "speech": "It fails fast, and gives the service time to recover,"
+        },
+        {
+          "caption": "instead of letting one failure spread everywhere.",
+          "speech": "instead of letting one failure spread everywhere."
+        }
+      ],
+      "speech": "And if a service keeps failing, stop calling it for a while. That's a circuit breaker. It fails fast, and gives the service time to recover, instead of letting one failure spread everywhere.",
+      "seconds": 10.0,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "obs1",
+      "chapter": "OBSERVABILITY",
+      "title": "Observability",
+      "caption": "You can't fix what you can't see. Observability has three parts. Logs: what happened. Metrics: numbers like latency and error rate. Traces: one request's path across all services. Add alerts on the metrics that matter.",
+      "captionSegments": [
+        {
+          "caption": "You can't fix what you can't see. Observability has three parts.",
+          "speech": "You can't fix what you can't see. Observability has three parts."
+        },
+        {
+          "caption": "Logs: what happened. Metrics: numbers like latency and error rate.",
+          "speech": "Logs: what happened. Metrics: numbers like latency and error rate."
+        },
+        {
+          "caption": "Traces: one request's path across all services.",
+          "speech": "Traces: one request's path across all services."
+        },
+        {
+          "caption": "Add alerts on the metrics that matter.",
+          "speech": "Add alerts on the metrics that matter."
+        }
+      ],
+      "speech": "You can't fix what you can't see. Observability has three parts. Logs: what happened. Metrics: numbers like latency and error rate. Traces: one request's path across all services. Add alerts on the metrics that matter.",
+      "seconds": 10.6,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "sec1",
+      "chapter": "SECURITY",
+      "title": "Security",
+      "caption": "And security. Authentication checks who you are, like login with a token. Authorization checks what you're allowed to do. Use HTTPS everywhere, and never trust input from the client.",
+      "captionSegments": [
+        {
+          "caption": "And security.",
+          "speech": "And security."
+        },
+        {
+          "caption": "Authentication checks who you are, like login with a token.",
+          "speech": "Authentication checks who you are, like login with a token."
+        },
+        {
+          "caption": "Authorization checks what you're allowed to do.",
+          "speech": "Authorization checks what you're allowed to do."
+        },
+        {
+          "caption": "Use HTTPS everywhere, and never trust input from the client.",
+          "speech": "Use H T T P S everywhere, and never trust input from the client."
+        }
+      ],
+      "speech": "And security. Authentication checks who you are, like login with a token. Authorization checks what you're allowed to do. Use H T T P S everywhere, and never trust input from the client.",
+      "seconds": 8.8,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "recap1",
+      "chapter": "RECAP",
+      "title": "Recap",
+      "caption": "Let's recap our journey. One server. Then DNS, horizontal scaling, and a load balancer with stateless servers. The right database, with indexes, replicas, and shards. A cache, object storage, and a CDN.",
+      "captionSegments": [
+        {
+          "caption": "Let's recap our journey. One server.",
+          "speech": "Let's recap our journey. One server."
+        },
+        {
+          "caption": "Then DNS, horizontal scaling, and a load balancer with stateless servers.",
+          "speech": "Then D N S, horizontal scaling, and a load balancer with stateless servers."
+        },
+        {
+          "caption": "The right database, with indexes, replicas, and shards.",
+          "speech": "The right database, with indexes, replicas, and shards."
+        },
+        {
+          "caption": "A cache, object storage, and a CDN.",
+          "speech": "A cache, object storage, and a C D N."
+        }
+      ],
+      "speech": "Let's recap our journey. One server. Then D N S, horizontal scaling, and a load balancer with stateless servers. The right database, with indexes, replicas, and shards. A cache, object storage, and a C D N.",
+      "seconds": 9.7,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "recap2",
+      "chapter": "RECAP",
+      "title": "Recap",
+      "caption": "Queues and pub-sub for background work. Microservices behind an API gateway, with rate limiting. WebSockets for real time, search for text. And timeouts, retries, idempotency, and monitoring for reliability.",
+      "captionSegments": [
+        {
+          "caption": "Queues and pub-sub for background work.",
+          "speech": "Queues and pub sub for background work."
+        },
+        {
+          "caption": "Microservices behind an API gateway, with rate limiting.",
+          "speech": "Microservices behind an A P I gateway, with rate limiting."
+        },
+        {
+          "caption": "WebSockets for real time, search for text.",
+          "speech": "Web Sockets for real time, search for text."
+        },
+        {
+          "caption": "And timeouts, retries, idempotency, and monitoring for reliability.",
+          "speech": "And timeouts, retries, idempotency, and monitoring for reliability."
+        }
+      ],
+      "speech": "Queues and pub sub for background work. Microservices behind an A P I gateway, with rate limiting. Web Sockets for real time, search for text. And timeouts, retries, idempotency, and monitoring for reliability.",
+      "seconds": 8.8,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "tips1",
+      "chapter": "INTERVIEW TIPS",
+      "title": "Interview Tips",
+      "caption": "In the interview, follow the four steps: requirements, estimates, design, deep dives. Start simple, then scale. And for every choice, say the trade-off out loud. That's what interviewers are really testing.",
+      "captionSegments": [
+        {
+          "caption": "In the interview, follow the four steps: requirements, estimates, design, deep dives.",
+          "speech": "In the interview, follow the four steps: requirements, estimates, design, deep dives."
+        },
+        {
+          "caption": "Start simple, then scale.",
+          "speech": "Start simple, then scale."
+        },
+        {
+          "caption": "And for every choice, say the trade-off out loud.",
+          "speech": "And for every choice, say the trade-off out loud."
+        },
+        {
+          "caption": "That's what interviewers are really testing.",
+          "speech": "That's what interviewers are really testing."
+        }
+      ],
+      "speech": "In the interview, follow the four steps: requirements, estimates, design, deep dives. Start simple, then scale. And for every choice, say the trade-off out loud. That's what interviewers are really testing.",
+      "seconds": 9.4,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "next1",
+      "chapter": "WHAT'S NEXT",
+      "title": "What'S Next",
+      "caption": "Every topic here gets its own deep dive on this channel, and we use them to design real systems like Uber, Netflix, and UPI.",
+      "captionSegments": [
+        {
+          "caption": "Every topic here gets its own deep dive on this channel,",
+          "speech": "Every topic here gets its own deep dive on this channel,"
+        },
+        {
+          "caption": "and we use them to design real systems like Uber, Netflix, and UPI.",
+          "speech": "and we use them to design real systems like Uber, Netflix, and U P I."
+        }
+      ],
+      "speech": "Every topic here gets its own deep dive on this channel, and we use them to design real systems like Uber, Netflix, and U P I.",
+      "seconds": 7.4,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    },
+    {
+      "id": "cta",
+      "chapter": "SUBSCRIBE",
+      "title": "Subscribe",
+      "caption": "If this helped, subscribe to sudoengineer for more system design, step by step.",
+      "captionSegments": [
+        {
+          "caption": "If this helped, subscribe to sudoengineer for more system design, step by step.",
+          "speech": "If this helped, subscribe to sudo engineer for more system design, step by step."
+        }
+      ],
+      "speech": "If this helped, subscribe to sudo engineer for more system design, step by step.",
+      "seconds": 4.1,
+      "pauseAfter": 0.3,
+      "visual": "hld-intro"
+    }
+  ]
+}

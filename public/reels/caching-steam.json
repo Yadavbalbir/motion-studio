@@ -1,0 +1,245 @@
+{
+  "slug": "caching-steam",
+  "title": "Caching Explained: The Steam Christmas Leak",
+  "topic": "Caching: hits, misses, and the Steam Christmas 2015 leak of cached personal pages",
+  "audience": "Hinglish-speaking developers and students following the Decoding System Design series",
+  "takeaway": "A cache keeps frequently requested data in memory for instant answers; never share cached personal pages, and put the user in the cache key.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Valve: Update on Christmas Issues (30 Dec 2015)",
+      "url": "https://store.steampowered.com/oldnews/19852",
+      "supports": "11:50-13:20 PST on 25 Dec; about 34k users' pages may have been seen by others; 2000% traffic during a DoS attack; a caching config incorrectly cached traffic for authenticated users."
+    },
+    {
+      "title": "Scaling Memcache at Facebook (USENIX NSDI 2013)",
+      "url": "https://www.usenix.org/node/172909",
+      "supports": "Memcache handles billions of requests per second; look-aside cache read path."
+    },
+    {
+      "title": "Facebook Engineering: Scaling memcache at Facebook",
+      "url": "https://engineering.fb.com/2013/04/15/core-infra/scaling-memcache-at-facebook/",
+      "supports": "Cache infrastructure serving billions of requests per second."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Caching Explained 🧠 | Day 7/100",
+    "instagramCaption": "YouTube only. Caching explained with the Steam Christmas 2015 leak. Day 7/100, Decoding System Design.",
+    "hashtags": [
+      "#Caching",
+      "#SystemDesign",
+      "#Steam",
+      "#BackendDevelopment",
+      "#TechInHindi"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "25 DEC 2015",
+      "title": "Someone else's account",
+      "caption": "25 December 2015. Christmas ki subah, gamers Steam kholte hain. Aur kisi ko dikhta hai, kisi aur ka account. Kisi aur ka email, address, purchase history.",
+      "captionSegments": [
+        {
+          "caption": "25 December 2015. Christmas ki subah, gamers Steam kholte hain.",
+          "speech": "Twenty five December, twenty fifteen। Christmas की सुबह, gamers Steam खोलते हैं।"
+        },
+        {
+          "caption": "Aur kisi ko dikhta hai, kisi aur ka account.",
+          "speech": "और किसी को दिखता है, किसी और का account।"
+        },
+        {
+          "caption": "Kisi aur ka email, address, purchase history.",
+          "speech": "किसी और का email, address, purchase history।"
+        }
+      ],
+      "speech": "Twenty five December, twenty fifteen। Christmas की सुबह, gamers Steam खोलते हैं। और किसी को दिखता है, किसी और का account। किसी और का email, address, purchase history।",
+      "seconds": 8.3,
+      "pauseAfter": 0.3,
+      "visual": "cache-story"
+    },
+    {
+      "id": "twist",
+      "chapter": "DAY 7",
+      "title": "Not a hack",
+      "caption": "Hacker ne data nahi churaya. Galti thi caching ki. Welcome to Day 7 of 100, Decoding System Design. Aaj ka topic: Caching.",
+      "captionSegments": [
+        {
+          "caption": "Hacker ne data nahi churaya. Galti thi caching ki.",
+          "speech": "Hacker ने data नहीं चुराया। गलती थी caching की।"
+        },
+        {
+          "caption": "Welcome to Day 7 of 100, Decoding System Design. Aaj ka topic: Caching.",
+          "speech": "Welcome to Day seven of hundred, Decoding System Design। आज का topic: Caching।"
+        }
+      ],
+      "speech": "Hacker ने data नहीं चुराया। गलती थी caching की। Welcome to Day seven of hundred, Decoding System Design। आज का topic: Caching।",
+      "seconds": 6.3,
+      "pauseAfter": 0.3,
+      "visual": "cache-story"
+    },
+    {
+      "id": "what",
+      "chapter": "CACHE",
+      "title": "What a cache is",
+      "caption": "Pehle samjho cache kya hai. Har request pe database tak jaana slow hai. Toh jo data baar baar maanga jaata hai, uski ek copy paas mein rakh lo, memory mein. Yahi hai cache.",
+      "captionSegments": [
+        {
+          "caption": "Pehle samjho cache kya hai. Har request pe database tak jaana slow hai.",
+          "speech": "पहले समझो cache क्या है। हर request पे database तक जाना slow है।"
+        },
+        {
+          "caption": "Toh jo data baar baar maanga jaata hai,",
+          "speech": "तो जो data बार बार माँगा जाता है,"
+        },
+        {
+          "caption": "uski ek copy paas mein rakh lo, memory mein. Yahi hai cache.",
+          "speech": "उसकी एक copy पास में रख लो, memory में। यही है cache।"
+        }
+      ],
+      "speech": "पहले समझो cache क्या है। हर request पे database तक जाना slow है। तो जो data बार बार माँगा जाता है, उसकी एक copy पास में रख लो, memory में। यही है cache।",
+      "seconds": 7.6,
+      "pauseAfter": 0.3,
+      "visual": "cache-story"
+    },
+    {
+      "id": "hitmiss",
+      "chapter": "HIT / MISS",
+      "title": "Hit and miss",
+      "caption": "Request aayi. Data cache mein mila? Cache hit, turant jawab. Nahi mila? Cache miss. Database se lao, cache mein rakho, phir bhejo. Agli baar wahi data, seedha cache se.",
+      "captionSegments": [
+        {
+          "caption": "Request aayi. Data cache mein mila? Cache hit, turant jawab.",
+          "speech": "Request आई। Data cache में मिला? Cache hit, तुरंत जवाब।"
+        },
+        {
+          "caption": "Nahi mila? Cache miss. Database se lao, cache mein rakho, phir bhejo.",
+          "speech": "नहीं मिला? Cache miss। Database से लाओ, cache में रखो, फिर भेजो।"
+        },
+        {
+          "caption": "Agli baar wahi data, seedha cache se.",
+          "speech": "अगली बार वही data, सीधा cache से।"
+        }
+      ],
+      "speech": "Request आई। Data cache में मिला? Cache hit, तुरंत जवाब। नहीं मिला? Cache miss। Database से लाओ, cache में रखो, फिर भेजो। अगली बार वही data, सीधा cache से।",
+      "seconds": 7.7,
+      "pauseAfter": 0.3,
+      "visual": "cache-story"
+    },
+    {
+      "id": "scale",
+      "chapter": "SCALE",
+      "title": "Facebook memcache",
+      "caption": "Facebook ka cache system, memcache, ek second mein billions requests handle karta hai. Bina cache ke, database itna load utha hi nahi paata.",
+      "captionSegments": [
+        {
+          "caption": "Facebook ka cache system, memcache,",
+          "speech": "Facebook का cache system, mem cache,"
+        },
+        {
+          "caption": "ek second mein billions requests handle karta hai.",
+          "speech": "एक second में billions requests handle करता है।"
+        },
+        {
+          "caption": "Bina cache ke, database itna load utha hi nahi paata.",
+          "speech": "बिना cache के, database इतना load उठा ही नहीं पाता।"
+        }
+      ],
+      "speech": "Facebook का cache system, mem cache, एक second में billions requests handle करता है। बिना cache के, database इतना load उठा ही नहीं पाता।",
+      "seconds": 6.8,
+      "pauseAfter": 0.3,
+      "visual": "cache-story"
+    },
+    {
+      "id": "steam",
+      "chapter": "STEAM",
+      "title": "The config",
+      "caption": "Ab wapas Steam pe. Christmas pe attack hua, store ka traffic 2000% badh gaya. Load kam karne ke liye naye caching rules lage. Par ek galat config ne, logged-in users ke pages bhi cache kar diye.",
+      "captionSegments": [
+        {
+          "caption": "Ab wapas Steam pe. Christmas pe attack hua, store ka traffic 2000% badh gaya.",
+          "speech": "अब वापस Steam पे। Christmas पे attack हुआ, store का traffic two thousand percent बढ़ गया।"
+        },
+        {
+          "caption": "Load kam karne ke liye naye caching rules lage.",
+          "speech": "Load कम करने के लिए नए caching rules लगे।"
+        },
+        {
+          "caption": "Par ek galat config ne, logged-in users ke pages bhi cache kar diye.",
+          "speech": "पर एक गलत config ने, logged-in users के pages भी cache कर दिए।"
+        }
+      ],
+      "speech": "अब वापस Steam पे। Christmas पे attack हुआ, store का traffic two thousand percent बढ़ गया। Load कम करने के लिए नए caching rules लगे। पर एक गलत config ने, logged-in users के pages भी cache कर दिए।",
+      "seconds": 9.7,
+      "pauseAfter": 0.3,
+      "visual": "cache-story"
+    },
+    {
+      "id": "leak",
+      "chapter": "LEAK",
+      "title": "The leak",
+      "caption": "Ab aapka personal page cache mein tha. Agla user aaya, cache hit, aur use mil gaya aapka page. Lagbhag dedh ghante mein, karib 34 hazaar users ke pages doosron ko dikh sakte the.",
+      "captionSegments": [
+        {
+          "caption": "Ab aapka personal page cache mein tha.",
+          "speech": "अब आपका personal page cache में था।"
+        },
+        {
+          "caption": "Agla user aaya, cache hit, aur use mil gaya aapka page.",
+          "speech": "अगला user आया, cache hit, और उसे मिल गया आपका page।"
+        },
+        {
+          "caption": "Lagbhag dedh ghante mein,",
+          "speech": "लगभग डेढ़ घंटे में,"
+        },
+        {
+          "caption": "karib 34 hazaar users ke pages doosron ko dikh sakte the.",
+          "speech": "करीब चौंतीस हज़ार users के pages दूसरों को दिख सकते थे।"
+        }
+      ],
+      "speech": "अब आपका personal page cache में था। अगला user आया, cache hit, और उसे मिल गया आपका page। लगभग डेढ़ घंटे में, करीब चौंतीस हज़ार users के pages दूसरों को दिख सकते थे।",
+      "seconds": 8.2,
+      "pauseAfter": 0.3,
+      "visual": "cache-story"
+    },
+    {
+      "id": "rule",
+      "chapter": "RULE",
+      "title": "Rule and CTA",
+      "caption": "Rule: public data cache karo, personal nahi. Personal cache karna hai, toh cache key mein user ID daalo. Aapne kabhi kisi app pe kisi aur ka data dekha hai? Comment karo, aur subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "Rule: public data cache karo, personal nahi.",
+          "speech": "Rule: public data cache करो, personal नहीं।"
+        },
+        {
+          "caption": "Personal cache karna hai, toh cache key mein user ID daalo.",
+          "speech": "Personal cache करना है, तो cache key में user I D डालो।"
+        },
+        {
+          "caption": "Aapne kabhi kisi app pe kisi aur ka data dekha hai?",
+          "speech": "आपने कभी किसी app पे किसी और का data देखा है?"
+        },
+        {
+          "caption": "Comment karo, aur subscribe karo.",
+          "speech": "Comment करो, और subscribe करो।"
+        }
+      ],
+      "speech": "Rule: public data cache करो, personal नहीं। Personal cache करना है, तो cache key में user I D डालो। आपने कभी किसी app पे किसी और का data देखा है? Comment करो, और subscribe करो।",
+      "seconds": 8.8,
+      "pauseAfter": 0.3,
+      "visual": "cache-story"
+    }
+  ]
+}

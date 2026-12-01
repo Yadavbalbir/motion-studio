@@ -1,0 +1,987 @@
+{
+  "slug": "notification-system",
+  "title": "Designing a Notification System, Step by Step",
+  "topic": "High level design of a notification system: push, SMS and email at scale",
+  "audience": "Developers and students learning system design, preparing for interviews",
+  "takeaway": "Decouple with per-channel queues, retry with backoff and jitter, deduplicate with IDs, respect user preferences, and track every message.",
+  "format": "long",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.1,
+    "language": "en-IN"
+  },
+  "sources": [
+    {
+      "title": "CBS News: HBO Max intern test email (June 2021)",
+      "url": "https://www.cbsnews.com/news/hbo-max-intern-test-email-mistake-subscribers-respond",
+      "supports": "Integration Test Email #1 sent to part of the list; 'yes, it was the intern'."
+    },
+    {
+      "title": "Apple: Creating the remote notification payload",
+      "url": "https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/RemoteNotificationsPG/CreatingtheNotificationPayload.html",
+      "supports": "APNs payload limit 4 KB."
+    },
+    {
+      "title": "Firebase: message types",
+      "url": "https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type",
+      "supports": "FCM payload limit 4096 bytes; priorities."
+    },
+    {
+      "title": "Firebase: manage registration tokens",
+      "url": "https://firebase.google.com/docs/cloud-messaging/manage-tokens",
+      "supports": "Stale after a month, 270-day Android expiry, delete on UNREGISTERED."
+    },
+    {
+      "title": "LinkedIn Engineering: Air Traffic Controller (2018)",
+      "url": "https://engineering.linkedin.com/blog/2018/03/air-traffic-controller--member-first-notifications-at-linkedin",
+      "supports": "Rate limits upstream apps; 5 rights; partition by member; local state; complaints halved."
+    },
+    {
+      "title": "InfoQ: Netflix RENO (2022)",
+      "url": "https://www.infoq.com/news/2022/03/netflix-reno",
+      "supports": "Priority SQS queues, staleness filter, per-platform fanout."
+    },
+    {
+      "title": "AWS Architecture Blog: Exponential Backoff and Jitter",
+      "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+      "supports": "Jitter cut calls by more than half in simulation."
+    },
+    {
+      "title": "AWS: SQS at-least-once delivery",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html",
+      "supports": "Duplicates possible; be idempotent."
+    },
+    {
+      "title": "AWS: SQS dead-letter queues",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+      "supports": "maxReceiveCount moves messages to a DLQ."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Notification System Design, Step by Step",
+    "instagramCaption": "YouTube long-form only.",
+    "hashtags": [
+      "#SystemDesign",
+      "#NotificationSystem",
+      "#BackendEngineering",
+      "#SoftwareArchitecture"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "hbo1",
+      "chapter": "COLD OPEN",
+      "title": "0 · Cold open",
+      "caption": "On the night of June 17th, 2021, people on HBO Max's mailing list got a strange email. The subject line said: \"Integration Test Email #1\". Inside, there was a single line saying the template was for integration tests only.",
+      "captionSegments": [
+        {
+          "caption": "On the night of June 17th, 2021, people on HBO Max's mailing list got a strange email.",
+          "speech": "On the night of June seventeenth, twenty twenty-one, people on HBO Max's mailing list got a strange email."
+        },
+        {
+          "caption": "The subject line said: \"Integration Test Email #1\".",
+          "speech": "The subject line said: Integration Test Email number one."
+        },
+        {
+          "caption": "Inside, there was a single line saying the template was for integration tests only.",
+          "speech": "Inside, there was a single line saying the template was for integration tests only."
+        }
+      ],
+      "speech": "On the night of June seventeenth, twenty twenty-one, people on HBO Max's mailing list got a strange email. The subject line said: Integration Test Email number one. Inside, there was a single line saying the template was for integration tests only.",
+      "seconds": 16.0,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "hbo2",
+      "chapter": "COLD OPEN",
+      "title": "0 · Cold open",
+      "caption": "HBO Max later tweeted an apology, and admitted: yes, it was the intern. It's funny, but it's real. A notification system can reach millions of people in seconds. If it's careless, it sends the wrong message. If it's weak, the right one never arrives.",
+      "captionSegments": [
+        {
+          "caption": "HBO Max later tweeted an apology, and admitted: yes, it was the intern.",
+          "speech": "HBO Max later tweeted an apology, and admitted: yes, it was the intern."
+        },
+        {
+          "caption": "It's funny, but it's real.",
+          "speech": "It's funny, but it's real."
+        },
+        {
+          "caption": "A notification system can reach millions of people in seconds.",
+          "speech": "A notification system can reach millions of people in seconds."
+        },
+        {
+          "caption": "If it's careless, it sends the wrong message.",
+          "speech": "If it's careless, it sends the wrong message."
+        },
+        {
+          "caption": "If it's weak, the right one never arrives.",
+          "speech": "If it's weak, the right one never arrives."
+        }
+      ],
+      "speech": "HBO Max later tweeted an apology, and admitted: yes, it was the intern. It's funny, but it's real. A notification system can reach millions of people in seconds. If it's careless, it sends the wrong message. If it's weak, the right one never arrives.",
+      "seconds": 16.1,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "intro",
+      "chapter": "COLD OPEN",
+      "title": "0 · Cold open",
+      "caption": "So today, we will design a notification system, step by step: push notifications, SMS, and email. Welcome to Decoding System Design.",
+      "captionSegments": [
+        {
+          "caption": "So today, we will design a notification system, step by step:",
+          "speech": "So today, we will design a notification system, step by step:"
+        },
+        {
+          "caption": "push notifications, SMS, and email. Welcome to Decoding System Design.",
+          "speech": "push notifications, S M S, and email. Welcome to Decoding System Design."
+        }
+      ],
+      "speech": "So today, we will design a notification system, step by step: push notifications, S M S, and email. Welcome to Decoding System Design.",
+      "seconds": 8.6,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "req1",
+      "chapter": "REQUIREMENTS",
+      "title": "1 · Requirements",
+      "caption": "Every good design starts with questions. What exactly are we building? Our system must send three kinds of notifications: mobile push notifications on iPhone and Android, SMS text messages, and email.",
+      "captionSegments": [
+        {
+          "caption": "Every good design starts with questions. What exactly are we building?",
+          "speech": "Every good design starts with questions. What exactly are we building?"
+        },
+        {
+          "caption": "Our system must send three kinds of notifications:",
+          "speech": "Our system must send three kinds of notifications:"
+        },
+        {
+          "caption": "mobile push notifications on iPhone and Android, SMS text messages, and email.",
+          "speech": "mobile push notifications on iPhone and Android, S M S text messages, and email."
+        }
+      ],
+      "speech": "Every good design starts with questions. What exactly are we building? Our system must send three kinds of notifications: mobile push notifications on iPhone and Android, S M S text messages, and email.",
+      "seconds": 13.0,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "req2",
+      "chapter": "REQUIREMENTS",
+      "title": "1 · Requirements",
+      "caption": "Many teams will use it. The payments team sends a receipt. The security team sends a one-time password. The marketing team sends an offer. Some messages are triggered instantly by an event. Others are scheduled for later.",
+      "captionSegments": [
+        {
+          "caption": "Many teams will use it. The payments team sends a receipt.",
+          "speech": "Many teams will use it. The payments team sends a receipt."
+        },
+        {
+          "caption": "The security team sends a one-time password. The marketing team sends an offer.",
+          "speech": "The security team sends a one-time password. The marketing team sends an offer."
+        },
+        {
+          "caption": "Some messages are triggered instantly by an event. Others are scheduled for later.",
+          "speech": "Some messages are triggered instantly by an event. Others are scheduled for later."
+        }
+      ],
+      "speech": "Many teams will use it. The payments team sends a receipt. The security team sends a one-time password. The marketing team sends an offer. Some messages are triggered instantly by an event. Others are scheduled for later.",
+      "seconds": 14.3,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "req3",
+      "chapter": "REQUIREMENTS",
+      "title": "1 · Requirements",
+      "caption": "Users must stay in control. They can opt out of a channel, or a category of messages, and we must respect that choice every single time.",
+      "captionSegments": [
+        {
+          "caption": "Users must stay in control.",
+          "speech": "Users must stay in control."
+        },
+        {
+          "caption": "They can opt out of a channel, or a category of messages,",
+          "speech": "They can opt out of a channel, or a category of messages,"
+        },
+        {
+          "caption": "and we must respect that choice every single time.",
+          "speech": "and we must respect that choice every single time."
+        }
+      ],
+      "speech": "Users must stay in control. They can opt out of a channel, or a category of messages, and we must respect that choice every single time.",
+      "seconds": 8.8,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "req4",
+      "chapter": "REQUIREMENTS",
+      "title": "1 · Requirements",
+      "caption": "Now the non-functional requirements. Let's assume tens of millions of notifications a day, with spikes during big events. Delivery should feel near real time. We should never silently lose a message, and the user should never see the same message twice.",
+      "captionSegments": [
+        {
+          "caption": "Now the non-functional requirements.",
+          "speech": "Now the non-functional requirements."
+        },
+        {
+          "caption": "Let's assume tens of millions of notifications a day, with spikes during big events.",
+          "speech": "Let's assume tens of millions of notifications a day, with spikes during big events."
+        },
+        {
+          "caption": "Delivery should feel near real time.",
+          "speech": "Delivery should feel near real time."
+        },
+        {
+          "caption": "We should never silently lose a message, and the user should never see the same message twice.",
+          "speech": "We should never silently lose a message, and the user should never see the same message twice."
+        }
+      ],
+      "speech": "Now the non-functional requirements. Let's assume tens of millions of notifications a day, with spikes during big events. Delivery should feel near real time. We should never silently lose a message, and the user should never see the same message twice.",
+      "seconds": 16.3,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "prov1",
+      "chapter": "HOW DELIVERY WORKS",
+      "title": "2 · How delivery works",
+      "caption": "Here is the first surprise. Our servers never talk to a phone directly. For iPhones, Apple runs the Apple Push Notification service, called APNs. For Android, Google runs Firebase Cloud Messaging, called FCM.",
+      "captionSegments": [
+        {
+          "caption": "Here is the first surprise. Our servers never talk to a phone directly.",
+          "speech": "Here is the first surprise. Our servers never talk to a phone directly."
+        },
+        {
+          "caption": "For iPhones, Apple runs the Apple Push Notification service, called APNs.",
+          "speech": "For iPhones, Apple runs the Apple Push Notification service, called A P N s."
+        },
+        {
+          "caption": "For Android, Google runs Firebase Cloud Messaging, called FCM.",
+          "speech": "For Android, Google runs Firebase Cloud Messaging, called F C M."
+        }
+      ],
+      "speech": "Here is the first surprise. Our servers never talk to a phone directly. For iPhones, Apple runs the Apple Push Notification service, called A P N s. For Android, Google runs Firebase Cloud Messaging, called F C M.",
+      "seconds": 13.7,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "prov2",
+      "chapter": "HOW DELIVERY WORKS",
+      "title": "2 · How delivery works",
+      "caption": "When a user installs our app, the phone registers with APNs or FCM, and receives a device token. The app sends that token to our backend. To notify the user, we send the message plus the token to Apple or Google, and they deliver it.",
+      "captionSegments": [
+        {
+          "caption": "When a user installs our app, the phone registers with APNs or FCM, and receives a device token.",
+          "speech": "When a user installs our app, the phone registers with A P N s or F C M, and receives a device token."
+        },
+        {
+          "caption": "The app sends that token to our backend.",
+          "speech": "The app sends that token to our backend."
+        },
+        {
+          "caption": "To notify the user, we send the message plus the token to Apple or Google, and they deliver it.",
+          "speech": "To notify the user, we send the message plus the token to Apple or Google, and they deliver it."
+        }
+      ],
+      "speech": "When a user installs our app, the phone registers with A P N s or F C M, and receives a device token. The app sends that token to our backend. To notify the user, we send the message plus the token to Apple or Google, and they deliver it.",
+      "seconds": 15.4,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "prov3",
+      "chapter": "HOW DELIVERY WORKS",
+      "title": "2 · How delivery works",
+      "caption": "These providers have rules. Both APNs and FCM limit a notification payload to four kilobytes. FCM also lets us mark a message as normal or high priority. High priority is delivered immediately. Normal priority may wait, to save battery.",
+      "captionSegments": [
+        {
+          "caption": "These providers have rules.",
+          "speech": "These providers have rules."
+        },
+        {
+          "caption": "Both APNs and FCM limit a notification payload to four kilobytes.",
+          "speech": "Both A P N s and F C M limit a notification payload to four kilobytes."
+        },
+        {
+          "caption": "FCM also lets us mark a message as normal or high priority.",
+          "speech": "F C M also lets us mark a message as normal or high priority."
+        },
+        {
+          "caption": "High priority is delivered immediately. Normal priority may wait, to save battery.",
+          "speech": "High priority is delivered immediately. Normal priority may wait, to save battery."
+        }
+      ],
+      "speech": "These providers have rules. Both A P N s and F C M limit a notification payload to four kilobytes. F C M also lets us mark a message as normal or high priority. High priority is delivered immediately. Normal priority may wait, to save battery.",
+      "seconds": 15.7,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "prov4",
+      "chapter": "HOW DELIVERY WORKS",
+      "title": "2 · How delivery works",
+      "caption": "Device tokens also go stale. FCM considers a token stale if the app has not connected for a month, and on Android it expires after 270 days of inactivity. When FCM replies that a token is unregistered, we must delete it.",
+      "captionSegments": [
+        {
+          "caption": "Device tokens also go stale.",
+          "speech": "Device tokens also go stale."
+        },
+        {
+          "caption": "FCM considers a token stale if the app has not connected for a month,",
+          "speech": "F C M considers a token stale if the app has not connected for a month,"
+        },
+        {
+          "caption": "and on Android it expires after 270 days of inactivity.",
+          "speech": "and on Android it expires after two hundred and seventy days of inactivity."
+        },
+        {
+          "caption": "When FCM replies that a token is unregistered, we must delete it.",
+          "speech": "When F C M replies that a token is unregistered, we must delete it."
+        }
+      ],
+      "speech": "Device tokens also go stale. F C M considers a token stale if the app has not connected for a month, and on Android it expires after two hundred and seventy days of inactivity. When F C M replies that a token is unregistered, we must delete it.",
+      "seconds": 15.3,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "prov5",
+      "chapter": "HOW DELIVERY WORKS",
+      "title": "2 · How delivery works",
+      "caption": "SMS and email work the same way, through third party providers: an SMS gateway for phone numbers, an email service for inboxes. So our real job is deciding what to send, to whom, and through which channel, and handing it over reliably.",
+      "captionSegments": [
+        {
+          "caption": "SMS and email work the same way, through third party providers:",
+          "speech": "S M S and email work the same way, through third party providers:"
+        },
+        {
+          "caption": "an SMS gateway for phone numbers, an email service for inboxes.",
+          "speech": "an S M S gateway for phone numbers, an email service for inboxes."
+        },
+        {
+          "caption": "So our real job is deciding what to send, to whom, and through which channel,",
+          "speech": "So our real job is deciding what to send, to whom, and through which channel,"
+        },
+        {
+          "caption": "and handing it over reliably.",
+          "speech": "and handing it over reliably."
+        }
+      ],
+      "speech": "S M S and email work the same way, through third party providers: an S M S gateway for phone numbers, an email service for inboxes. So our real job is deciding what to send, to whom, and through which channel, and handing it over reliably.",
+      "seconds": 15.4,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "naive1",
+      "chapter": "A NAIVE DESIGN",
+      "title": "3 · A naive design",
+      "caption": "Let's start simple. Every team calls one notification server. That server looks up the user, builds the message, and calls Apple, Google, the SMS gateway, or the email service directly, one request at a time.",
+      "captionSegments": [
+        {
+          "caption": "Let's start simple. Every team calls one notification server.",
+          "speech": "Let's start simple. Every team calls one notification server."
+        },
+        {
+          "caption": "That server looks up the user, builds the message, and calls Apple, Google, the SMS gateway,",
+          "speech": "That server looks up the user, builds the message, and calls Apple, Google, the S M S gateway,"
+        },
+        {
+          "caption": "or the email service directly, one request at a time.",
+          "speech": "or the email service directly, one request at a time."
+        }
+      ],
+      "speech": "Let's start simple. Every team calls one notification server. That server looks up the user, builds the message, and calls Apple, Google, the S M S gateway, or the email service directly, one request at a time.",
+      "seconds": 13.5,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "naive2",
+      "chapter": "A NAIVE DESIGN",
+      "title": "3 · A naive design",
+      "caption": "This breaks quickly. If that one server goes down, nothing is sent. If the email provider slows down, every request waits behind it, even urgent one-time passwords. And one server can't handle a big marketing campaign.",
+      "captionSegments": [
+        {
+          "caption": "This breaks quickly. If that one server goes down, nothing is sent.",
+          "speech": "This breaks quickly. If that one server goes down, nothing is sent."
+        },
+        {
+          "caption": "If the email provider slows down, every request waits behind it, even urgent one-time passwords.",
+          "speech": "If the email provider slows down, every request waits behind it, even urgent one-time passwords."
+        },
+        {
+          "caption": "And one server can't handle a big marketing campaign.",
+          "speech": "And one server can't handle a big marketing campaign."
+        }
+      ],
+      "speech": "This breaks quickly. If that one server goes down, nothing is sent. If the email provider slows down, every request waits behind it, even urgent one-time passwords. And one server can't handle a big marketing campaign.",
+      "seconds": 14.1,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "api",
+      "chapter": "A BETTER DESIGN",
+      "title": "4 · A better design",
+      "caption": "Let's fix it, step by step. First, a notification service with a clean API. A team sends a request with the user ID, a template name, the data to fill in, and a unique request ID.",
+      "captionSegments": [
+        {
+          "caption": "Let's fix it, step by step. First, a notification service with a clean API.",
+          "speech": "Let's fix it, step by step. First, a notification service with a clean A P I."
+        },
+        {
+          "caption": "A team sends a request with the user ID, a template name, the data to fill in,",
+          "speech": "A team sends a request with the user I D, a template name, the data to fill in,"
+        },
+        {
+          "caption": "and a unique request ID.",
+          "speech": "and a unique request I D."
+        }
+      ],
+      "speech": "Let's fix it, step by step. First, a notification service with a clean A P I. A team sends a request with the user I D, a template name, the data to fill in, and a unique request I D.",
+      "seconds": 11.8,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "auth",
+      "chapter": "A BETTER DESIGN",
+      "title": "4 · A better design",
+      "caption": "The service checks who is calling, and rate limits each calling team, so one buggy service cannot spam millions of users. LinkedIn's notification platform does exactly this for its upstream applications.",
+      "captionSegments": [
+        {
+          "caption": "The service checks who is calling, and rate limits each calling team,",
+          "speech": "The service checks who is calling, and rate limits each calling team,"
+        },
+        {
+          "caption": "so one buggy service cannot spam millions of users.",
+          "speech": "so one buggy service cannot spam millions of users."
+        },
+        {
+          "caption": "LinkedIn's notification platform does exactly this for its upstream applications.",
+          "speech": "LinkedIn's notification platform does exactly this for its upstream applications."
+        }
+      ],
+      "speech": "The service checks who is calling, and rate limits each calling team, so one buggy service cannot spam millions of users. LinkedIn's notification platform does exactly this for its upstream applications.",
+      "seconds": 13.1,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "enrich",
+      "chapter": "A BETTER DESIGN",
+      "title": "4 · A better design",
+      "caption": "Next, it enriches the request. It reads the user's preferences and contact details: device tokens, phone number, and email. Hot data like this lives in a cache in front of the database, so the lookup is fast.",
+      "captionSegments": [
+        {
+          "caption": "Next, it enriches the request. It reads the user's preferences and contact details:",
+          "speech": "Next, it enriches the request. It reads the user's preferences and contact details:"
+        },
+        {
+          "caption": "device tokens, phone number, and email.",
+          "speech": "device tokens, phone number, and email."
+        },
+        {
+          "caption": "Hot data like this lives in a cache in front of the database, so the lookup is fast.",
+          "speech": "Hot data like this lives in a cache in front of the database, so the lookup is fast."
+        }
+      ],
+      "speech": "Next, it enriches the request. It reads the user's preferences and contact details: device tokens, phone number, and email. Hot data like this lives in a cache in front of the database, so the lookup is fast.",
+      "seconds": 13.4,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "rules",
+      "chapter": "A BETTER DESIGN",
+      "title": "4 · A better design",
+      "caption": "Then it checks the rules. Has the user opted out of this category? Is it the middle of the night for them? Finally, it renders the template into the final text for each channel.",
+      "captionSegments": [
+        {
+          "caption": "Then it checks the rules.",
+          "speech": "Then it checks the rules."
+        },
+        {
+          "caption": "Has the user opted out of this category? Is it the middle of the night for them?",
+          "speech": "Has the user opted out of this category? Is it the middle of the night for them?"
+        },
+        {
+          "caption": "Finally, it renders the template into the final text for each channel.",
+          "speech": "Finally, it renders the template into the final text for each channel."
+        }
+      ],
+      "speech": "Then it checks the rules. Has the user opted out of this category? Is it the middle of the night for them? Finally, it renders the template into the final text for each channel.",
+      "seconds": 11.4,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "queue",
+      "chapter": "A BETTER DESIGN",
+      "title": "4 · A better design",
+      "caption": "Now the key idea. Instead of calling providers directly, the service puts each message on a message queue, with one queue per channel. Push, SMS, and email are separated.",
+      "captionSegments": [
+        {
+          "caption": "Now the key idea.",
+          "speech": "Now the key idea."
+        },
+        {
+          "caption": "Instead of calling providers directly, the service puts each message on a message queue,",
+          "speech": "Instead of calling providers directly, the service puts each message on a message queue,"
+        },
+        {
+          "caption": "with one queue per channel. Push, SMS, and email are separated.",
+          "speech": "with one queue per channel. Push, S M S, and email are separated."
+        }
+      ],
+      "speech": "Now the key idea. Instead of calling providers directly, the service puts each message on a message queue, with one queue per channel. Push, S M S, and email are separated.",
+      "seconds": 11.1,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "decouple",
+      "chapter": "A BETTER DESIGN",
+      "title": "4 · A better design",
+      "caption": "Queues decouple the system. If the email provider slows down, only the email queue grows. Push and SMS keep flowing. Netflix's notification system goes further, and splits queues by priority, so urgent events never wait behind bulk ones.",
+      "captionSegments": [
+        {
+          "caption": "Queues decouple the system.",
+          "speech": "Queues decouple the system."
+        },
+        {
+          "caption": "If the email provider slows down, only the email queue grows.",
+          "speech": "If the email provider slows down, only the email queue grows."
+        },
+        {
+          "caption": "Push and SMS keep flowing.",
+          "speech": "Push and S M S keep flowing."
+        },
+        {
+          "caption": "Netflix's notification system goes further, and splits queues by priority,",
+          "speech": "Netflix's notification system goes further, and splits queues by priority,"
+        },
+        {
+          "caption": "so urgent events never wait behind bulk ones.",
+          "speech": "so urgent events never wait behind bulk ones."
+        }
+      ],
+      "speech": "Queues decouple the system. If the email provider slows down, only the email queue grows. Push and S M S keep flowing. Netflix's notification system goes further, and splits queues by priority, so urgent events never wait behind bulk ones.",
+      "seconds": 15.4,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "workers",
+      "chapter": "A BETTER DESIGN",
+      "title": "4 · A better design",
+      "caption": "Behind each queue, a pool of workers picks up messages and calls the provider. Workers are stateless, so during a spike, we simply add more of them.",
+      "captionSegments": [
+        {
+          "caption": "Behind each queue, a pool of workers picks up messages and calls the provider.",
+          "speech": "Behind each queue, a pool of workers picks up messages and calls the provider."
+        },
+        {
+          "caption": "Workers are stateless, so during a spike, we simply add more of them.",
+          "speech": "Workers are stateless, so during a spike, we simply add more of them."
+        }
+      ],
+      "speech": "Behind each queue, a pool of workers picks up messages and calls the provider. Workers are stateless, so during a spike, we simply add more of them.",
+      "seconds": 9.5,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "log",
+      "chapter": "A BETTER DESIGN",
+      "title": "4 · A better design",
+      "caption": "Every message and its status is written to a notification log: in queue, sent, delivered, or failed. This lets us debug problems, show a history, and measure what works.",
+      "captionSegments": [
+        {
+          "caption": "Every message and its status is written to a notification log:",
+          "speech": "Every message and its status is written to a notification log:"
+        },
+        {
+          "caption": "in queue, sent, delivered, or failed.",
+          "speech": "in queue, sent, delivered, or failed."
+        },
+        {
+          "caption": "This lets us debug problems, show a history, and measure what works.",
+          "speech": "This lets us debug problems, show a history, and measure what works."
+        }
+      ],
+      "speech": "Every message and its status is written to a notification log: in queue, sent, delivered, or failed. This lets us debug problems, show a history, and measure what works.",
+      "seconds": 10.8,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "retry",
+      "chapter": "RELIABILITY",
+      "title": "5 · Reliability",
+      "caption": "Providers fail. Networks time out. So workers retry. But retrying instantly, in a tight loop, can overload a provider that is already struggling.",
+      "captionSegments": [
+        {
+          "caption": "Providers fail. Networks time out. So workers retry.",
+          "speech": "Providers fail. Networks time out. So workers retry."
+        },
+        {
+          "caption": "But retrying instantly, in a tight loop, can overload a provider that is already struggling.",
+          "speech": "But retrying instantly, in a tight loop, can overload a provider that is already struggling."
+        }
+      ],
+      "speech": "Providers fail. Networks time out. So workers retry. But retrying instantly, in a tight loop, can overload a provider that is already struggling.",
+      "seconds": 9.4,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "backoff",
+      "chapter": "RELIABILITY",
+      "title": "5 · Reliability",
+      "caption": "The standard fix is exponential backoff: wait one second, then two, then four, then eight. And add jitter, a little randomness, so thousands of workers don't retry at the same moment. In an AWS simulation, jitter cut the number of calls by more than half.",
+      "captionSegments": [
+        {
+          "caption": "The standard fix is exponential backoff:",
+          "speech": "The standard fix is exponential backoff:"
+        },
+        {
+          "caption": "wait one second, then two, then four, then eight.",
+          "speech": "wait one second, then two, then four, then eight."
+        },
+        {
+          "caption": "And add jitter, a little randomness, so thousands of workers don't retry at the same moment.",
+          "speech": "And add jitter, a little randomness, so thousands of workers don't retry at the same moment."
+        },
+        {
+          "caption": "In an AWS simulation, jitter cut the number of calls by more than half.",
+          "speech": "In an A W S simulation, jitter cut the number of calls by more than half."
+        }
+      ],
+      "speech": "The standard fix is exponential backoff: wait one second, then two, then four, then eight. And add jitter, a little randomness, so thousands of workers don't retry at the same moment. In an A W S simulation, jitter cut the number of calls by more than half.",
+      "seconds": 16.6,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "dlq",
+      "chapter": "RELIABILITY",
+      "title": "5 · Reliability",
+      "caption": "After a maximum number of attempts, we stop. The message moves to a dead letter queue, where engineers can inspect it and replay it later, instead of retrying forever.",
+      "captionSegments": [
+        {
+          "caption": "After a maximum number of attempts, we stop.",
+          "speech": "After a maximum number of attempts, we stop."
+        },
+        {
+          "caption": "The message moves to a dead letter queue, where engineers can inspect it and replay it later,",
+          "speech": "The message moves to a dead letter queue, where engineers can inspect it and replay it later,"
+        },
+        {
+          "caption": "instead of retrying forever.",
+          "speech": "instead of retrying forever."
+        }
+      ],
+      "speech": "After a maximum number of attempts, we stop. The message moves to a dead letter queue, where engineers can inspect it and replay it later, instead of retrying forever.",
+      "seconds": 10.8,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "dupes",
+      "chapter": "RELIABILITY",
+      "title": "5 · Reliability",
+      "caption": "Retries create a new problem: duplicates. Queues like Amazon SQS standard queues deliver every message at least once, which means that sometimes, a message arrives more than once.",
+      "captionSegments": [
+        {
+          "caption": "Retries create a new problem: duplicates.",
+          "speech": "Retries create a new problem: duplicates."
+        },
+        {
+          "caption": "Queues like Amazon SQS standard queues deliver every message at least once,",
+          "speech": "Queues like Amazon S Q S standard queues deliver every message at least once,"
+        },
+        {
+          "caption": "which means that sometimes, a message arrives more than once.",
+          "speech": "which means that sometimes, a message arrives more than once."
+        }
+      ],
+      "speech": "Retries create a new problem: duplicates. Queues like Amazon S Q S standard queues deliver every message at least once, which means that sometimes, a message arrives more than once.",
+      "seconds": 11.7,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "idem",
+      "chapter": "RELIABILITY",
+      "title": "5 · Reliability",
+      "caption": "So every message carries its unique ID. Before sending, the worker checks a deduplication store. If that ID was already sent, it skips it. This property is called idempotency.",
+      "captionSegments": [
+        {
+          "caption": "So every message carries its unique ID.",
+          "speech": "So every message carries its unique I D."
+        },
+        {
+          "caption": "Before sending, the worker checks a deduplication store.",
+          "speech": "Before sending, the worker checks a deduplication store."
+        },
+        {
+          "caption": "If that ID was already sent, it skips it. This property is called idempotency.",
+          "speech": "If that I D was already sent, it skips it. This property is called idempotency."
+        }
+      ],
+      "speech": "So every message carries its unique I D. Before sending, the worker checks a deduplication store. If that I D was already sent, it skips it. This property is called idempotency.",
+      "seconds": 11.4,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "stale",
+      "chapter": "RELIABILITY",
+      "title": "5 · Reliability",
+      "caption": "Some messages also expire. A one-time password is useless after a few minutes. Netflix's system drops events that are older than a configured threshold, instead of delivering them late.",
+      "captionSegments": [
+        {
+          "caption": "Some messages also expire. A one-time password is useless after a few minutes.",
+          "speech": "Some messages also expire. A one-time password is useless after a few minutes."
+        },
+        {
+          "caption": "Netflix's system drops events that are older than a configured threshold,",
+          "speech": "Netflix's system drops events that are older than a configured threshold,"
+        },
+        {
+          "caption": "instead of delivering them late.",
+          "speech": "instead of delivering them late."
+        }
+      ],
+      "speech": "Some messages also expire. A one-time password is useless after a few minutes. Netflix's system drops events that are older than a configured threshold, instead of delivering them late.",
+      "seconds": 11.9,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "rights",
+      "chapter": "RESPECT THE USER",
+      "title": "6 · Respect the user",
+      "caption": "A system that can send millions of messages must also know when not to send. LinkedIn's platform, Air Traffic Controller, aims for five rights: the right message, to the right member, through the right channel, at the right time, with the right frequency.",
+      "captionSegments": [
+        {
+          "caption": "A system that can send millions of messages must also know when not to send.",
+          "speech": "A system that can send millions of messages must also know when not to send."
+        },
+        {
+          "caption": "LinkedIn's platform, Air Traffic Controller, aims for five rights:",
+          "speech": "LinkedIn's platform, Air Traffic Controller, aims for five rights:"
+        },
+        {
+          "caption": "the right message, to the right member, through the right channel, at the right time,",
+          "speech": "the right message, to the right member, through the right channel, at the right time,"
+        },
+        {
+          "caption": "with the right frequency.",
+          "speech": "with the right frequency."
+        }
+      ],
+      "speech": "A system that can send millions of messages must also know when not to send. LinkedIn's platform, Air Traffic Controller, aims for five rights: the right message, to the right member, through the right channel, at the right time, with the right frequency.",
+      "seconds": 16.5,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "caps",
+      "chapter": "RESPECT THE USER",
+      "title": "6 · Respect the user",
+      "caption": "So we add frequency caps per user, merge many small updates into a single digest, and choose a sensible delivery time. LinkedIn reported that this approach cut member complaints in half.",
+      "captionSegments": [
+        {
+          "caption": "So we add frequency caps per user, merge many small updates into a single digest,",
+          "speech": "So we add frequency caps per user, merge many small updates into a single digest,"
+        },
+        {
+          "caption": "and choose a sensible delivery time.",
+          "speech": "and choose a sensible delivery time."
+        },
+        {
+          "caption": "LinkedIn reported that this approach cut member complaints in half.",
+          "speech": "LinkedIn reported that this approach cut member complaints in half."
+        }
+      ],
+      "speech": "So we add frequency caps per user, merge many small updates into a single digest, and choose a sensible delivery time. LinkedIn reported that this approach cut member complaints in half.",
+      "seconds": 12.0,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "safety",
+      "chapter": "RESPECT THE USER",
+      "title": "6 · Respect the user",
+      "caption": "And remember HBO Max. Keep test and production audiences strictly separate. A test template should never be able to reach real users, and very large sends should need a second approval.",
+      "captionSegments": [
+        {
+          "caption": "And remember HBO Max. Keep test and production audiences strictly separate.",
+          "speech": "And remember HBO Max. Keep test and production audiences strictly separate."
+        },
+        {
+          "caption": "A test template should never be able to reach real users,",
+          "speech": "A test template should never be able to reach real users,"
+        },
+        {
+          "caption": "and very large sends should need a second approval.",
+          "speech": "and very large sends should need a second approval."
+        }
+      ],
+      "speech": "And remember HBO Max. Keep test and production audiences strictly separate. A test template should never be able to reach real users, and very large sends should need a second approval.",
+      "seconds": 11.9,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "track",
+      "chapter": "TRACKING AND SCALE",
+      "title": "7 · Tracking and scale",
+      "caption": "Now we close the loop. Providers report delivery results, and the app reports opens and clicks. Invalid tokens are removed, and teams can see which notifications people actually value.",
+      "captionSegments": [
+        {
+          "caption": "Now we close the loop.",
+          "speech": "Now we close the loop."
+        },
+        {
+          "caption": "Providers report delivery results, and the app reports opens and clicks.",
+          "speech": "Providers report delivery results, and the app reports opens and clicks."
+        },
+        {
+          "caption": "Invalid tokens are removed, and teams can see which notifications people actually value.",
+          "speech": "Invalid tokens are removed, and teams can see which notifications people actually value."
+        }
+      ],
+      "speech": "Now we close the loop. Providers report delivery results, and the app reports opens and clicks. Invalid tokens are removed, and teams can see which notifications people actually value.",
+      "seconds": 11.9,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "partition",
+      "chapter": "TRACKING AND SCALE",
+      "title": "7 · Tracking and scale",
+      "caption": "To scale further, we partition the work by user ID. LinkedIn routes all of one member's notifications to the same processing task, and keeps that state locally. A local read takes a couple of milliseconds. A remote call takes ten to a hundred.",
+      "captionSegments": [
+        {
+          "caption": "To scale further, we partition the work by user ID.",
+          "speech": "To scale further, we partition the work by user I D."
+        },
+        {
+          "caption": "LinkedIn routes all of one member's notifications to the same processing task,",
+          "speech": "LinkedIn routes all of one member's notifications to the same processing task,"
+        },
+        {
+          "caption": "and keeps that state locally. A local read takes a couple of milliseconds.",
+          "speech": "and keeps that state locally. A local read takes a couple of milliseconds."
+        },
+        {
+          "caption": "A remote call takes ten to a hundred.",
+          "speech": "A remote call takes ten to a hundred."
+        }
+      ],
+      "speech": "To scale further, we partition the work by user I D. LinkedIn routes all of one member's notifications to the same processing task, and keeps that state locally. A local read takes a couple of milliseconds. A remote call takes ten to a hundred.",
+      "seconds": 15.7,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "dc",
+      "chapter": "TRACKING AND SCALE",
+      "title": "7 · Tracking and scale",
+      "caption": "And we run the whole pipeline in more than one data center, so if one goes down, traffic moves to another.",
+      "captionSegments": [
+        {
+          "caption": "And we run the whole pipeline in more than one data center, so if one goes down,",
+          "speech": "And we run the whole pipeline in more than one data center, so if one goes down,"
+        },
+        {
+          "caption": "traffic moves to another.",
+          "speech": "traffic moves to another."
+        }
+      ],
+      "speech": "And we run the whole pipeline in more than one data center, so if one goes down, traffic moves to another.",
+      "seconds": 6.8,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "recap1",
+      "chapter": "RECAP",
+      "title": "8 · Recap",
+      "caption": "Let's walk the full path once more. An event reaches the notification service. It is authenticated and rate limited, enriched with preferences and contacts, checked against the rules, rendered, and placed on a channel queue.",
+      "captionSegments": [
+        {
+          "caption": "Let's walk the full path once more. An event reaches the notification service.",
+          "speech": "Let's walk the full path once more. An event reaches the notification service."
+        },
+        {
+          "caption": "It is authenticated and rate limited, enriched with preferences and contacts,",
+          "speech": "It is authenticated and rate limited, enriched with preferences and contacts,"
+        },
+        {
+          "caption": "checked against the rules, rendered, and placed on a channel queue.",
+          "speech": "checked against the rules, rendered, and placed on a channel queue."
+        }
+      ],
+      "speech": "Let's walk the full path once more. An event reaches the notification service. It is authenticated and rate limited, enriched with preferences and contacts, checked against the rules, rendered, and placed on a channel queue.",
+      "seconds": 14.5,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "recap2",
+      "chapter": "RECAP",
+      "title": "8 · Recap",
+      "caption": "Workers deliver it through APNs, FCM, SMS, or email, with retries, deduplication, and a dead letter queue. And every step is logged.",
+      "captionSegments": [
+        {
+          "caption": "Workers deliver it through APNs, FCM, SMS, or email, with retries, deduplication,",
+          "speech": "Workers deliver it through A P N s, F C M, S M S, or email, with retries, deduplication,"
+        },
+        {
+          "caption": "and a dead letter queue. And every step is logged.",
+          "speech": "and a dead letter queue. And every step is logged."
+        }
+      ],
+      "speech": "Workers deliver it through A P N s, F C M, S M S, or email, with retries, deduplication, and a dead letter queue. And every step is logged.",
+      "seconds": 9.0,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    },
+    {
+      "id": "cta",
+      "chapter": "RECAP",
+      "title": "8 · Recap",
+      "caption": "That's a notification system that sends the right message, and never the wrong one. If this helped, subscribe to sudoengineer, for more system design, explained step by step.",
+      "captionSegments": [
+        {
+          "caption": "That's a notification system that sends the right message, and never the wrong one.",
+          "speech": "That's a notification system that sends the right message, and never the wrong one."
+        },
+        {
+          "caption": "If this helped, subscribe to sudoengineer, for more system design, explained step by step.",
+          "speech": "If this helped, subscribe to sudoengineer, for more system design, explained step by step."
+        }
+      ],
+      "speech": "That's a notification system that sends the right message, and never the wrong one. If this helped, subscribe to sudoengineer, for more system design, explained step by step.",
+      "seconds": 11.2,
+      "pauseAfter": 0.45,
+      "visual": "notify-long"
+    }
+  ]
+}

@@ -15,11 +15,12 @@ async function exists(filename: string) {
 }
 
 export function assertTrialBudget(reel: Reel) {
-  const requests = reel.format === "short" ? 8 : 18;
+  // Long-form (16:9) videos have up to 60 beats, one request each; still bounded, still no retries.
+  const requests = reel.format === "short" ? 8 : reel.format === "long" ? 60 : 18;
   if (reel.beats.length > requests || reel.beats.reduce((sum, beat) => sum + [...beat.speech].length, 0) > requests * 300) {
     throw new Error(`Trial ${reel.format} narration is capped at ${requests} requests and ${requests * 300} characters.`);
   }
-  for (const beat of reel.beats) narrationRequest(beat.speech);
+  for (const beat of reel.beats) narrationRequest(beat.speech, reel.voice.language);
 }
 
 const receiptSchema = z.object({
@@ -39,7 +40,7 @@ export async function generateSarvam(reel: Reel, key: string | undefined) {
   if (manifest.engine !== "sarvam-shubh-v1") throw new Error("Existing narration uses a different engine; use a separate reel slug.");
   const work = [];
   for (const beat of reel.beats) {
-    const requestHash = createHash("sha256").update(JSON.stringify(narrationRequest(beat.speech))).digest("hex");
+    const requestHash = createHash("sha256").update(JSON.stringify(narrationRequest(beat.speech, reel.voice.language))).digest("hex");
     const receiptPath = path.join(directory, `${beat.id}.sarvam.json`);
     const sourcePath = path.join(directory, `${beat.id}.source.wav`);
     const output = path.join(directory, `${beat.id}.wav`);
@@ -62,7 +63,7 @@ export async function generateSarvam(reel: Reel, key: string | undefined) {
   for (const item of work) {
     if (!item.cached) {
       await writeFile(item.receiptPath, JSON.stringify({ status: "started", requestHash: item.requestHash }), { flag: "wx" });
-      const audio = await synthesizeNarration(key!, item.beat.speech);
+      const audio = await synthesizeNarration(key!, item.beat.speech, fetch, reel.voice.language);
       await writeFile(item.sourcePath, audio, { flag: "wx" });
       const info = await probe(item.sourcePath);
       const stream = info.streams.find((entry) => entry.codec_type === "audio");

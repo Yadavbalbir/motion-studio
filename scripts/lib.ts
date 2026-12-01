@@ -5,7 +5,7 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { z } from "zod";
-import { FPS, HEIGHT, VOICE_ENGINE, WIDTH, groupCaptionCues, holdCaptions, makeTimeline, reelSchema, slugSchema, subtitles, type Beat, type Reel, type Timeline } from "../src/model";
+import { FPS, HEIGHT, VOICE_ENGINE, WIDTH, frameSize, groupCaptionCues, holdCaptions, makeTimeline, reelSchema, slugSchema, subtitles, type Beat, type Reel, type Timeline } from "../src/model";
 
 export const ROOT = fileURLToPath(new URL("../", import.meta.url));
 export const run = promisify(execFile);
@@ -21,7 +21,7 @@ export async function readReel(slug: string): Promise<Reel> {
 export function voiceKey(reel: Reel, speech: string): string {
   const voice = reel.voice;
   return createHash("sha256").update(JSON.stringify([
-    VOICE_ENGINE, voice.model, voice.speaker, "hi-IN", 1, 48000,
+    VOICE_ENGINE, voice.model, voice.speaker, voice.language ?? "hi-IN", 1, 48000,
     "atempo", voice.speed.toFixed(2), speech,
   ])).digest("hex");
 }
@@ -74,8 +74,9 @@ export interface MediaProbe {
 export function assertExport(info: MediaProbe, timeline: Timeline, draft: boolean): void {
   const video = info.streams.find((stream) => stream.codec_type === "video");
   const audio = info.streams.find((stream) => stream.codec_type === "audio");
-  if (!video || video.codec_name !== "h264" || video.width !== WIDTH / (draft ? 2 : 1) ||
-      video.height !== HEIGHT / (draft ? 2 : 1) || video.pix_fmt !== "yuv420p" ||
+  const size = frameSize(timeline.reel.format);
+  if (!video || video.codec_name !== "h264" || video.width !== size.width / (draft ? 2 : 1) ||
+      video.height !== size.height / (draft ? 2 : 1) || video.pix_fmt !== "yuv420p" ||
       video.avg_frame_rate !== `${FPS}/1`) {
     throw new Error(`Export failed H.264, dimensions, pixel-format, or frame-rate checks: ${JSON.stringify(video)}.`);
   }

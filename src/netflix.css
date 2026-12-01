@@ -1,0 +1,85 @@
+/* "Design Netflix" long-form: clean 2D whiteboard look (format: long). */
+.lf.nx { background: #f6f7fb; color: #1d2433; }
+.nx-grid { position: absolute; inset: 0; background-image: radial-gradient(#d9deea 2px, transparent 2px); background-size: 40px 40px; opacity: .7; }
+.nx-stage { position: absolute; inset: 0; }
+.nx-svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+
+.nx-top { position: absolute; left: 60px; right: 60px; top: 34px; display: flex; align-items: center; gap: 26px; }
+.nx-brand { font: 700 22px/1 "Space Grotesk", sans-serif; letter-spacing: 4px; color: #e50914; white-space: nowrap; }
+.nx-steps { display: flex; gap: 10px; margin-left: auto; }
+.nx-steps b { padding: 10px 18px; border-radius: 22px; font: 700 19px/1 Inter, sans-serif; color: #8a93a8; background: #eceff6; white-space: nowrap; }
+.nx-steps b.done { color: #1d2433; background: #e1e5f0; }
+.nx-steps b.on { color: #fff; background: #1d2433; }
+
+.nx-chapter { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: #f6f7fbf2; z-index: 5; }
+.nx-chapter small { font: 700 32px/1 "Space Grotesk", sans-serif; letter-spacing: 12px; color: #e50914; }
+.nx-chapter strong { display: block; margin-top: 24px; font: 700 104px/1.05 "Space Grotesk", sans-serif; letter-spacing: -3px; color: #1d2433; }
+.nx-chapter i { display: block; margin: 30px auto 0; width: 130px; height: 6px; border-radius: 3px; background: #e50914; }
+
+.nx-title { position: absolute; left: 0; right: 0; top: 450px; text-align: center; }
+.nx-title strong { display: block; font: 700 150px/1 "Space Grotesk", sans-serif; letter-spacing: -5px; }
+.nx-title span { display: block; margin-top: 26px; font: 600 40px/1.2 Inter, sans-serif; color: #6b7489; }
+
+.nx-road { position: absolute; left: 80px; right: 80px; top: 230px; text-align: center; }
+.nx-road h2 { margin: 0 0 60px; font: 700 64px/1 "Space Grotesk", sans-serif; letter-spacing: -1px; }
+.nx-road-row { display: flex; justify-content: center; gap: 22px; }
+.nx-road-step { position: relative; width: 300px; padding: 34px 20px; border-radius: 26px; background: #fff; box-shadow: 0 16px 40px #1d243318, inset 0 0 0 2.5px #dde2ec; }
+.nx-road-step b { display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #1d2433; color: #fff; font: 700 30px/1 "Space Grotesk", sans-serif; }
+.nx-road-step span { display: block; margin-top: 20px; font: 700 32px/1.15 Inter, sans-serif; }
+.nx-road-step i { position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font: 700 30px/1 Inter, sans-serif; color: #9aa3b5; font-style: normal; z-index: 1; }
+.nx-road p { margin-top: 50px; font: 600 36px/1 Inter, sans-serif; color: #6b7489; }
+
+.nx-req { position: absolute; left: 110px; right: 110px; top: 140px; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+.nx-req h3 { margin: 0 0 22px; font: 700 28px/1 "Space Grotesk", sans-serif; letter-spacing: 5px; color: #6c73e0; }
+.nx-req h3 span { margin-left: 12px; letter-spacing: 0; color: #9aa3b5; font: 600 24px/1 Inter, sans-serif; }
+.nx-card { display: flex; align-items: center; gap: 22px; margin-bottom: 16px; padding: 18px 26px; border-radius: 20px; background: #fff; box-shadow: 0 10px 26px #1d243314, inset 0 0 0 2.5px #dde2ec; }
+.nx-card em { font-style: normal; font-size: 40px; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 16px; background: #eef0ff; }
+.nx-card.nf em { background: #e8f7ee; }
+.nx-card b { display: block; font: 700 32px/1.15 Inter, sans-serif; }
+.nx-card small { display: block; margin-top: 4px; font: 600 22px/1.2 Inter, sans-serif; color: #6b7489; }
+.nx-scope { margin-top: 10px; font: 600 26px/1 Inter, sans-serif; color: #8a93a8; }
+.nx-scope s { margin-left: 12px; padding: 8px 16px; border-radius: 18px; background: #eceff6; }
+
+.nx-num { position: absolute; left: 110px; right: 110px; top: 170px; }
+.nx-num-row, .nx-eq { display: flex; justify-content: center; align-items: center; gap: 40px; }
+.nx-eq { margin-top: 60px; gap: 30px; }
+.nx-eq > i { font: 700 80px/1 "Space Grotesk", sans-serif; color: #9aa3b5; font-style: normal; }
+.nx-stat { width: 560px; padding: 34px 40px; border-radius: 28px; background: #fff; box-shadow: 0 16px 40px #1d243318, inset 0 0 0 2.5px #dde2ec; text-align: center; }
+.nx-stat.sm { width: 420px; padding: 28px 24px; }
+.nx-stat b { display: block; font: 700 100px/1 "Space Grotesk", sans-serif; letter-spacing: -3px; }
+.nx-stat.sm b { font-size: 84px; }
+.nx-stat.hot b { color: #e50914; }
+.nx-stat span { display: block; margin-top: 12px; font: 600 30px/1.2 Inter, sans-serif; color: #4d5670; }
+.nx-stat cite { display: inline-block; margin-top: 16px; padding: 7px 16px; border-radius: 16px; font: 700 20px/1 Inter, sans-serif; font-style: normal; color: #1f9d55; background: #e6f6ec; }
+.nx-stat cite.assume { color: #9a6a00; background: #fff3d6; }
+
+.nx-api { position: absolute; left: 90px; right: 90px; top: 130px; display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 40px; }
+.nx-api h3 { margin: 0 0 20px; font: 700 26px/1 "Space Grotesk", sans-serif; letter-spacing: 4px; color: #6c73e0; }
+.nx-code { margin-bottom: 16px; border-radius: 18px; background: #1d2433; color: #e8eef7; overflow: hidden; box-shadow: 0 12px 30px #1d243326; }
+.nx-code.hot { box-shadow: 0 0 0 4px #e50914, 0 12px 30px #1d243326; }
+.nx-code-h { display: flex; align-items: center; gap: 16px; padding: 18px 22px; font: 700 28px/1 "Space Grotesk", monospace; }
+.nx-code-h b { padding: 7px 12px; border-radius: 9px; font-size: 20px; }
+.nx-code-h b.post { background: #22a85a; } .nx-code-h b.get { background: #3d9bff; }
+.nx-code pre, .nx-manifest pre { margin: 0; padding: 0 22px 20px; font: 600 23px/1.45 "Space Grotesk", monospace; color: #b8c4da; white-space: pre; }
+.nx-parts small, .nx-manifest small { display: block; margin: 8px 0 12px; font: 600 22px/1 Inter, sans-serif; color: #6b7489; }
+.nx-parts div { display: flex; gap: 10px; }
+.nx-parts i { width: 64px; height: 56px; border-radius: 10px; background: #e1e5f0; display: grid; place-items: center; font: 700 26px/1 Inter, sans-serif; font-style: normal; color: #fff; }
+.nx-parts i.ok { background: #22a85a; } .nx-parts i.bad { background: #e5484d; }
+.nx-manifest { padding: 4px 0 0; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 3px #f3b23a; }
+.nx-manifest small { margin: 14px 22px 10px; color: #b07a00; }
+.nx-manifest pre { color: #1d2433; }
+.nx-resume { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+.nx-resume div { flex: 1; padding: 18px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 2.5px #dde2ec; text-align: center; }
+.nx-resume span { display: block; font-size: 52px; }
+.nx-resume b { display: block; margin-top: 8px; font: 700 26px/1 Inter, sans-serif; }
+.nx-resume > i { font: 700 40px/1 Inter, sans-serif; color: #9aa3b5; font-style: normal; }
+
+.nx-end { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; background: #f6f7fb; z-index: 4; }
+.nx-end img { width: 200px; height: 200px; border-radius: 50%; margin: 0 auto; box-shadow: 0 0 0 8px #e5091433; }
+.nx-end strong { display: block; margin-top: 30px; font: 700 76px/1.1 "Space Grotesk", sans-serif; }
+.nx-end span { display: block; margin-top: 14px; font: 600 34px/1.2 Inter, sans-serif; color: #6b7489; }
+.nx-end button { margin: 40px auto 0; padding: 26px 90px; border: 0; border-radius: 50px; background: #e2483b; color: #fff; font: 700 48px/1 "Space Grotesk", sans-serif; }
+.lf.nx .lf-progress { background: #1d243314; }
+.lf.nx .lf-progress i { background: #e50914; }
+.lf.nx .lf-caption { z-index: 6; background: #1d2433e6; }
+.lf-watermark.nx-wm { top: auto; bottom: 40px; left: 60px; transform: none; color: #1d243355; z-index: 7; }

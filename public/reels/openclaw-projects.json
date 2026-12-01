@@ -1,0 +1,300 @@
+{
+  "slug": "openclaw-projects",
+  "title": "1 Ghante Ka Project, Aur OpenAI Ne Hire Kar Liya 🦞",
+  "topic": "The real OpenClaw story and five AI-agent projects worth building in 2026",
+  "audience": "Hinglish-speaking students and developers choosing resume projects in 2026",
+  "takeaway": "OpenClaw started as a one-hour WhatsApp-to-Claude-Code hack and won because it did work, not chat; build agents that act, with careful permissions.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "The Register: OpenAI grabs OpenClaw creator Peter Steinberger (16 Feb 2026)",
+      "url": "https://www.theregister.com/2026/02/16/open_ai_grabs_openclaw",
+      "supports": "Altman announced the hire on X on Sunday 15 Feb 2026; OpenClaw was previously Clawdbot then MoltBot after Anthropic objected; Steinberger 'poured 13 years' into his company; Gartner called it an unacceptable cybersecurity risk."
+    },
+    {
+      "title": "TechRadar: Sam Altman says OpenClaw founder Peter Steinberger is joining OpenAI (16 Feb 2026)",
+      "url": "https://www.techradar.com/pro/he-is-a-genius-with-a-lot-of-amazing-ideas-about-the-future-sam-altman-says-openclaw-founder-peter-steinberger-is-joining-openai",
+      "supports": "Altman's words: 'He is a genius with a lot of amazing ideas about the future' (beat 1)."
+    },
+    {
+      "title": "GitHub: openclaw/openclaw and torvalds/linux (checked 19 Nov 2026)",
+      "url": "https://github.com/openclaw/openclaw",
+      "supports": "394,813 stars for openclaw/openclaw (repo created 24 Nov 2025) vs 256,071 for torvalds/linux, via the GitHub API (beat 2)."
+    },
+    {
+      "title": "Lex Fridman Podcast #491 transcript: Peter Steinberger",
+      "url": "https://lexfridman.com/peter-steinberger-transcript",
+      "supports": "'I built this in one hour' (WhatsApp to Claude Code); the Marrakesh birthday trip; the voice note with no file ending that the agent converted with ffmpeg and transcribed via the OpenAI API; 13 years on PSPDFKit, vanished for three years (beats 1, 3-6)."
+    },
+    {
+      "title": "Business Today: Clawdbot becomes OpenClaw (30 Jan 2026)",
+      "url": "https://www.businesstoday.in/technology/news/story/the-lobster-sheds-its-shell-for-the-third-time-as-clawdbot-becomes-openclaw-513650-2026-01-30",
+      "supports": "The Clawdbot to Moltbot to OpenClaw rename sequence in January 2026 (beat 7)."
+    },
+    {
+      "title": "AlternativeTo: Clawdbot rebrands to Moltbot after pressure from Anthropic (Jan 2026)",
+      "url": "https://alternativeto.net/news/2026/1/trending-open-source-ai-agent-clawdbot-rebrands-to-moltbot-after-pressure-from-anthropic",
+      "supports": "The first rename followed Anthropic's trademark concern (beat 7)."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "1 Ghante Ka Project, Aur OpenAI Ne Hire Kar Liya 🦞🤯",
+    "instagramCaption": "Ek ghante ka project. Linux se zyada GitHub stars. Aur Sam Altman ne khud hire kiya. 🦞\n\nOpenClaw ki real kahani, aur 2026 ke 5 projects isi formula pe: chatbot nahi, kaam karne wala AI.\n\nKaunsa banaoge? Comment karo 👇\n\nFollow @balbiryadav.ai.\n\nSources: Lex Fridman Podcast #491, The Register, TechRadar, Business Today, GitHub (stars checked 19 Nov 2026).",
+    "hashtags": [
+      "#OpenClaw",
+      "#AIAgents",
+      "#CodingProjects",
+      "#TechInHindi",
+      "#Programming"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "cold-open",
+      "chapter": "THE HIRE",
+      "title": "Altman, 1 hour, 4 lakh stars",
+      "caption": "Sam Altman ne ek developer ko genius bola, aur seedha OpenAI mein hire kar liya. Aur uska project? Pehla version, sirf ek ghante mein bana tha. Aaj us project ke GitHub pe lagbhag 4 lakh stars hain. Linux se bhi zyada. Sawaal yeh hai, us ek ghante mein aisa kya bana?",
+      "captionSegments": [
+        {
+          "caption": "Sam Altman ne ek developer ko genius bola,",
+          "speech": "Sam Altman ने एक developer को genius बोला,"
+        },
+        {
+          "caption": "aur seedha OpenAI mein hire kar liya.",
+          "speech": "और सीधा OpenAI में hire कर लिया।"
+        },
+        {
+          "caption": "Aur uska project? Pehla version, sirf ek ghante mein bana tha.",
+          "speech": "और उसका project? पहला version, सिर्फ़ एक घंटे में बना था।"
+        },
+        {
+          "caption": "Aaj us project ke GitHub pe lagbhag 4 lakh stars hain.",
+          "speech": "आज उस project के GitHub पे लगभग चार लाख stars हैं।"
+        },
+        {
+          "caption": "Linux se bhi zyada.",
+          "speech": "Linux से भी ज़्यादा।"
+        },
+        {
+          "caption": "Sawaal yeh hai, us ek ghante mein aisa kya bana?",
+          "speech": "सवाल यह है, उस एक घंटे में ऐसा क्या बना?"
+        }
+      ],
+      "speech": "Sam Altman ने एक developer को genius बोला, और सीधा OpenAI में hire कर लिया। और उसका project? पहला version, सिर्फ़ एक घंटे में बना था। आज उस project के GitHub पे लगभग चार लाख stars हैं। Linux से भी ज़्यादा। सवाल यह है, उस एक घंटे में ऐसा क्या बना?",
+      "seconds": 12,
+      "pauseAfter": 0.25,
+      "visual": "openclaw-motion"
+    },
+    {
+      "id": "peter",
+      "chapter": "THE MAN",
+      "title": "Peter Steinberger",
+      "caption": "Dekho, yeh hai Peter Steinberger. Apni company mein 13 saal lagaye, use bech diya, aur 3 saal ke liye coding se gayab ho gaya.",
+      "captionSegments": [
+        {
+          "caption": "Dekho, yeh hai Peter Steinberger.",
+          "speech": "देखो, यह है Peter Steinberger।"
+        },
+        {
+          "caption": "Apni company mein 13 saal lagaye, use bech diya,",
+          "speech": "अपनी company में thirteen साल लगाए, उसे बेच दिया,"
+        },
+        {
+          "caption": "aur 3 saal ke liye coding se gayab ho gaya.",
+          "speech": "और three साल के लिए coding से ग़ायब हो गया।"
+        }
+      ],
+      "speech": "देखो, यह है Peter Steinberger। अपनी company में thirteen साल लगाए, उसे बेच दिया, और three साल के लिए coding से ग़ायब हो गया।",
+      "seconds": 7,
+      "pauseAfter": 0.25,
+      "visual": "openclaw-motion"
+    },
+    {
+      "id": "hack",
+      "chapter": "NOV 2025",
+      "title": "WhatsApp to Claude Code",
+      "caption": "November 2025. Peter ek chhota sa hack banata hai. WhatsApp pe message aaye, toh seedha Claude Code ke paas jaaye, yaani ek AI jo computer pe khud kaam kar sake. Aur jawab, wapas WhatsApp pe.",
+      "captionSegments": [
+        {
+          "caption": "November 2025. Peter ek chhota sa hack banata hai.",
+          "speech": "November twenty twenty five। Peter एक छोटा सा hack बनाता है।"
+        },
+        {
+          "caption": "WhatsApp pe message aaye, toh seedha Claude Code ke paas jaaye,",
+          "speech": "WhatsApp पे message आए, तो सीधा Claude Code के पास जाए,"
+        },
+        {
+          "caption": "yaani ek AI jo computer pe khud kaam kar sake.",
+          "speech": "यानी एक AI जो computer पे खुद काम कर सके।"
+        },
+        {
+          "caption": "Aur jawab, wapas WhatsApp pe.",
+          "speech": "और जवाब, वापस WhatsApp पे।"
+        }
+      ],
+      "speech": "November twenty twenty five। Peter एक छोटा सा hack बनाता है। WhatsApp पे message आए, तो सीधा Claude Code के पास जाए, यानी एक AI जो computer पे खुद काम कर सके। और जवाब, वापस WhatsApp पे।",
+      "seconds": 9,
+      "pauseAfter": 0.25,
+      "visual": "openclaw-motion"
+    },
+    {
+      "id": "voice-note",
+      "chapter": "MARRAKESH",
+      "title": "The voice note it figured out",
+      "caption": "Phir Marrakesh mein, Peter bot ko ek voice note bhejta hai. Problem? Bot ko audio samajhna aata hi nahi tha. Lekin reply aata hai… Bot ne khud file pehchaani, convert ki, transcribe ki, aur jawab de diya. Yeh code kisi ne likha hi nahi tha.",
+      "captionSegments": [
+        {
+          "caption": "Phir Marrakesh mein, Peter bot ko ek voice note bhejta hai.",
+          "speech": "फिर Marrakesh में, Peter bot को एक voice note भेजता है।"
+        },
+        {
+          "caption": "Problem? Bot ko audio samajhna aata hi nahi tha.",
+          "speech": "Problem? Bot को audio समझना आता ही नहीं था।"
+        },
+        {
+          "caption": "Lekin reply aata hai…",
+          "speech": "लेकिन reply आता है…"
+        },
+        {
+          "caption": "Bot ne khud file pehchaani, convert ki, transcribe ki,",
+          "speech": "Bot ने खुद file पहचानी, convert की, transcribe की,"
+        },
+        {
+          "caption": "aur jawab de diya.",
+          "speech": "और जवाब दे दिया।"
+        },
+        {
+          "caption": "Yeh code kisi ne likha hi nahi tha.",
+          "speech": "यह code किसी ने लिखा ही नहीं था।"
+        }
+      ],
+      "speech": "फिर Marrakesh में, Peter bot को एक voice note भेजता है। Problem? Bot को audio समझना आता ही नहीं था। लेकिन reply आता है… Bot ने खुद file पहचानी, convert की, transcribe की, और जवाब दे दिया। यह code किसी ने लिखा ही नहीं था।",
+      "seconds": 12,
+      "pauseAfter": 0.25,
+      "visual": "openclaw-motion"
+    },
+    {
+      "id": "viral",
+      "chapter": "JAN TO FEB 2026",
+      "title": "Rename, then OpenAI",
+      "caption": "Bas, project viral. January mein Anthropic ka email, naam badlo. Clawdbot se Moltbot, phir OpenClaw. Aur 15 February ko, Sam Altman ka post.",
+      "captionSegments": [
+        {
+          "caption": "Bas, project viral.",
+          "speech": "बस, project viral।"
+        },
+        {
+          "caption": "January mein Anthropic ka email, naam badlo.",
+          "speech": "January में Anthropic का email, नाम बदलो।"
+        },
+        {
+          "caption": "Clawdbot se Moltbot, phir OpenClaw.",
+          "speech": "Clawdbot से Moltbot, फिर OpenClaw।"
+        },
+        {
+          "caption": "Aur 15 February ko, Sam Altman ka post.",
+          "speech": "और fifteen February को, Sam Altman का post।"
+        }
+      ],
+      "speech": "बस, project viral। January में Anthropic का email, नाम बदलो। Clawdbot से Moltbot, फिर OpenClaw। और fifteen February को, Sam Altman का post।",
+      "seconds": 9,
+      "pauseAfter": 0.25,
+      "visual": "openclaw-motion"
+    },
+    {
+      "id": "lesson",
+      "chapter": "THE LESSON",
+      "title": "AI that does the work",
+      "caption": "Farak kya tha? Yeh chatbot nahi tha, yeh kaam karta tha. Toh 2026 ke 5 projects, isi formula pe.",
+      "captionSegments": [
+        {
+          "caption": "Farak kya tha? Yeh chatbot nahi tha, yeh kaam karta tha.",
+          "speech": "फ़र्क क्या था? यह chatbot नहीं था, यह काम करता था।"
+        },
+        {
+          "caption": "Toh 2026 ke 5 projects, isi formula pe.",
+          "speech": "तो twenty twenty six के five projects, इसी formula पे।"
+        }
+      ],
+      "speech": "फ़र्क क्या था? यह chatbot नहीं था, यह काम करता था। तो twenty twenty six के five projects, इसी formula पे।",
+      "seconds": 5.5,
+      "pauseAfter": 0.25,
+      "visual": "openclaw-motion"
+    },
+    {
+      "id": "projects",
+      "chapter": "5 PROJECTS",
+      "title": "Five agents to build",
+      "caption": "1. WhatsApp agent jo college ke mails padh ke deadline yaad dilaaye. 2. Voice note bolo, kharcha khud sheet mein. 3. Job agent jo har JD ke liye resume tailor kare. 4. Scam call pe live red alert. 5. Airplane mode mein bhi chalne wala Hindi AI.",
+      "captionSegments": [
+        {
+          "caption": "1. WhatsApp agent jo college ke mails padh ke deadline yaad dilaaye.",
+          "speech": "One, WhatsApp agent जो college के mails पढ़ के deadline याद दिलाए।"
+        },
+        {
+          "caption": "2. Voice note bolo, kharcha khud sheet mein.",
+          "speech": "Two, voice note बोलो, खर्चा खुद sheet में।"
+        },
+        {
+          "caption": "3. Job agent jo har JD ke liye resume tailor kare.",
+          "speech": "Three, job agent जो हर J D के लिए resume tailor करे।"
+        },
+        {
+          "caption": "4. Scam call pe live red alert.",
+          "speech": "Four, scam call पे live red alert।"
+        },
+        {
+          "caption": "5. Airplane mode mein bhi chalne wala Hindi AI.",
+          "speech": "Five, airplane mode में भी चलने वाला Hindi AI।"
+        }
+      ],
+      "speech": "One, WhatsApp agent जो college के mails पढ़ के deadline याद दिलाए। Two, voice note बोलो, खर्चा खुद sheet में। Three, job agent जो हर J D के लिए resume tailor करे। Four, scam call पे live red alert। Five, airplane mode में भी चलने वाला Hindi AI।",
+      "seconds": 11.5,
+      "pauseAfter": 0.25,
+      "visual": "openclaw-motion"
+    },
+    {
+      "id": "your-pick",
+      "chapter": "YOUR PICK",
+      "title": "Warning and CTA",
+      "caption": "Bas ek warning: aise agent tumhare accounts tak pahunchte hain, toh permissions soch ke do. Pehla version ek ghante mein, baaki roz use karke. Kaunsa banaoge? Comment karo, aur follow karo Balbir Yadav, Instagram pe.",
+      "captionSegments": [
+        {
+          "caption": "Bas ek warning: aise agent tumhare accounts tak pahunchte hain,",
+          "speech": "बस एक warning: ऐसे agent तुम्हारे accounts तक पहुँचते हैं,"
+        },
+        {
+          "caption": "toh permissions soch ke do.",
+          "speech": "तो permissions सोच के दो।"
+        },
+        {
+          "caption": "Pehla version ek ghante mein, baaki roz use karke.",
+          "speech": "पहला version एक घंटे में, बाकी रोज़ use करके।"
+        },
+        {
+          "caption": "Kaunsa banaoge? Comment karo,",
+          "speech": "कौनसा बनाओगे? Comment करो,"
+        },
+        {
+          "caption": "aur follow karo Balbir Yadav, Instagram pe.",
+          "speech": "और follow करो बलबीर यादव, Instagram पे।"
+        }
+      ],
+      "speech": "बस एक warning: ऐसे agent तुम्हारे accounts तक पहुँचते हैं, तो permissions सोच के दो। पहला version एक घंटे में, बाकी रोज़ use करके। कौनसा बनाओगे? Comment करो, और follow करो बलबीर यादव, Instagram पे।",
+      "seconds": 11,
+      "pauseAfter": 0.25,
+      "visual": "openclaw-motion"
+    }
+  ]
+}

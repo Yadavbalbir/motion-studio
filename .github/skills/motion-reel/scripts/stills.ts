@@ -18,7 +18,9 @@ const address = server.httpServer?.address();
 if (!address || typeof address === "string") throw new Error("Preview server did not start.");
 const browser = await chromium.launch({ headless: true, args: GPU_ARGS });
 try {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const reelJson = JSON.parse(await (await import("node:fs/promises")).readFile(path.join(ROOT, "public/reels", `${slug}.json`), "utf8"));
+  const wide = reelJson.format === "long";
+  const page = await browser.newPage({ viewport: wide ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 } });
   page.on("pageerror", (error) => console.error("pageerror", error.message));
   await page.goto(`http://127.0.0.1:${address.port}/?reel=${slug}&render=1`, { waitUntil: "networkidle" });
   await page.waitForFunction(() => !!window.reelStudio, undefined, { timeout: 90000 });

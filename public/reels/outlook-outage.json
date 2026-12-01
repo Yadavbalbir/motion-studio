@@ -1,0 +1,257 @@
+{
+  "slug": "outlook-outage",
+  "title": "Outlook Went Down Worldwide: How One Bug Took Out 80% of Servers",
+  "topic": "The 12 Nov 2026 Outlook outage and cascading failure, load shedding and test-prod parity",
+  "audience": "Hinglish-speaking developers and students following the Decoding System Design series",
+  "takeaway": "A months-old bug, a traffic surge and lost capacity toppled gateway servers one after another; shed load, restore in groups, and test on production-like hardware.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "The Register: Microsoft blames monster email outage on software defect introduced in July fix (16 Nov 2026)",
+      "url": "https://www.theregister.com/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026",
+      "supports": "July fix defect; load testing on weaker hardware with fewer cores; contention worse with more cores; Teams failover; ~14% capacity out; cascade; >80% servers unresponsive; restarts overwhelmed; patch for the patch."
+    },
+    {
+      "title": "BleepingComputer: Microsoft says months-old bug caused global Microsoft 365 outage",
+      "url": "https://bleepingcomputer.com/news/microsoft/microsoft-says-months-old-bug-caused-global-microsoft-365-outage",
+      "supports": "Outage began about 11:20 AM ET on 12 Nov; defect hit the fleet in under two hours; impact ended 13 Nov 16:10 UTC; Exchange Online could not fail away."
+    },
+    {
+      "title": "TechRepublic: Microsoft Outlook down, over 130,000 outage reports",
+      "url": "https://techrepublic.com/article/news-microsoft-outlook-outage-130000-reports-2026",
+      "supports": "Over 130,000 Downdetector reports (shown as 1.3 lakh+)."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Outlook Went Down Worldwide 💀 How One Bug Took Out 80% of Servers",
+    "instagramCaption": "12 November. Lakhon log Outlook kholte hain, aur inbox khulta hi nahi. 💀\n\nEk bug July se chupa tha. Teams ka traffic aaya, 14% servers pehle se band, aur servers domino ki tarah gire: cascading failure.\n\nRule: failover kaafi nahi. Load shedding karo, servers dheere wapas lao.\n\nFollow @balbiryadav.ai.\n\nSources: Microsoft preliminary PIR via The Register and BleepingComputer; TechRepublic (Downdetector).",
+    "hashtags": [
+      "#SystemDesign",
+      "#Outlook",
+      "#Microsoft365",
+      "#TechInHindi",
+      "#CascadingFailure"
+    ]
+  },
+  "review": {
+    "technical": false,
+    "pronunciation": false,
+    "visuals": false
+  },
+  "beats": [
+    {
+      "id": "setting",
+      "chapter": "12 NOV 2026",
+      "title": "Inbox won't open",
+      "caption": "12 November. America mein subah ke 11 baje. Lakhon log office mein Outlook kholte hain… aur inbox khulta hi nahi.",
+      "captionSegments": [
+        {
+          "caption": "12 November. America mein subah ke 11 baje.",
+          "speech": "Twelve November। America में सुबह के eleven बजे।"
+        },
+        {
+          "caption": "Lakhon log office mein Outlook kholte hain…",
+          "speech": "लाखों लोग office में Outlook खोलते हैं…"
+        },
+        {
+          "caption": "aur inbox khulta hi nahi.",
+          "speech": "और inbox खुलता ही नहीं।"
+        }
+      ],
+      "speech": "Twelve November। America में सुबह के eleven बजे। लाखों लोग office में Outlook खोलते हैं… और inbox खुलता ही नहीं।",
+      "seconds": 7,
+      "pauseAfter": 0.25,
+      "visual": "outlook-motion"
+    },
+    {
+      "id": "twist",
+      "chapter": "THE TWIST",
+      "title": "A bug hiding since July",
+      "caption": "Hack nahi tha. Ek bug tha, jo July se chupa baitha tha. Sawaal yeh hai, chaar mahine tak pata kyun nahi chala?",
+      "captionSegments": [
+        {
+          "caption": "Hack nahi tha.",
+          "speech": "Hack नहीं था।"
+        },
+        {
+          "caption": "Ek bug tha, jo July se chupa baitha tha.",
+          "speech": "एक bug था, जो July से छुपा बैठा था।"
+        },
+        {
+          "caption": "Sawaal yeh hai, chaar mahine tak pata kyun nahi chala?",
+          "speech": "सवाल यह है, चार महीने तक पता क्यों नहीं चला?"
+        }
+      ],
+      "speech": "Hack नहीं था। एक bug था, जो July से छुपा बैठा था। सवाल यह है, चार महीने तक पता क्यों नहीं चला?",
+      "seconds": 7,
+      "pauseAfter": 0.25,
+      "visual": "outlook-motion"
+    },
+    {
+      "id": "tests",
+      "chapter": "WHY TESTS MISSED IT",
+      "title": "Weak test machines",
+      "caption": "Microsoft ne July mein gateway servers pe ek fix daala. Load test pass. Lekin test machines kamzor thi. Production ki nayi, zyada cores wali machines pe, yahi code atak jaata tha.",
+      "captionSegments": [
+        {
+          "caption": "Microsoft ne July mein gateway servers pe ek fix daala.",
+          "speech": "Microsoft ने July में gateway servers पे एक fix डाला।"
+        },
+        {
+          "caption": "Load test pass.",
+          "speech": "Load test pass।"
+        },
+        {
+          "caption": "Lekin test machines kamzor thi.",
+          "speech": "लेकिन test machines कमज़ोर थीं।"
+        },
+        {
+          "caption": "Production ki nayi, zyada cores wali machines pe, yahi code atak jaata tha.",
+          "speech": "Production की नई, ज़्यादा cores वाली machines पे, यही code अटक जाता था।"
+        }
+      ],
+      "speech": "Microsoft ने July में gateway servers पे एक fix डाला। Load test pass। लेकिन test machines कमज़ोर थीं। Production की नई, ज़्यादा cores वाली machines पे, यही code अटक जाता था।",
+      "seconds": 9,
+      "pauseAfter": 0.25,
+      "visual": "outlook-motion"
+    },
+    {
+      "id": "trigger",
+      "chapter": "THE TRIGGER",
+      "title": "Three things at once",
+      "caption": "12 November ko teen cheezein ek saath hui. Teams ka traffic isi gateway pe aa gaya. Pehle se 14% servers band the. Load badha, aur bug jaag gaya.",
+      "captionSegments": [
+        {
+          "caption": "12 November ko teen cheezein ek saath hui.",
+          "speech": "Twelve November को तीन चीज़ें एक साथ हुईं।"
+        },
+        {
+          "caption": "Teams ka traffic isi gateway pe aa gaya.",
+          "speech": "Teams का traffic इसी gateway पे आ गया।"
+        },
+        {
+          "caption": "Pehle se 14% servers band the.",
+          "speech": "पहले से fourteen percent servers बंद थे।"
+        },
+        {
+          "caption": "Load badha, aur bug jaag gaya.",
+          "speech": "Load बढ़ा, और bug जाग गया।"
+        }
+      ],
+      "speech": "Twelve November को तीन चीज़ें एक साथ हुईं। Teams का traffic इसी gateway पे आ गया। पहले से fourteen percent servers बंद थे। Load बढ़ा, और bug जाग गया।",
+      "seconds": 8,
+      "pauseAfter": 0.25,
+      "visual": "outlook-motion"
+    },
+    {
+      "id": "cascade",
+      "chapter": "CASCADE",
+      "title": "Dominoes",
+      "caption": "Ek server gira, uska traffic agle pe gaya. Woh bhi gira. Phir agla. Do ghante se kam mein, 80% se zyada servers chup. Isse kehte hain cascading failure.",
+      "captionSegments": [
+        {
+          "caption": "Ek server gira, uska traffic agle pe gaya.",
+          "speech": "एक server गिरा, उसका traffic अगले पे गया।"
+        },
+        {
+          "caption": "Woh bhi gira. Phir agla.",
+          "speech": "वो भी गिरा। फिर अगला।"
+        },
+        {
+          "caption": "Do ghante se kam mein, 80% se zyada servers chup.",
+          "speech": "दो घंटे से कम में, eighty percent से ज़्यादा servers चुप।"
+        },
+        {
+          "caption": "Isse kehte hain cascading failure.",
+          "speech": "इसे कहते हैं cascading failure।"
+        }
+      ],
+      "speech": "एक server गिरा, उसका traffic अगले पे गया। वो भी गिरा। फिर अगला। दो घंटे से कम में, eighty percent से ज़्यादा servers चुप। इसे कहते हैं cascading failure।",
+      "seconds": 8.5,
+      "pauseAfter": 0.25,
+      "visual": "outlook-motion"
+    },
+    {
+      "id": "restart",
+      "chapter": "A FULL DAY",
+      "title": "Restart, crash, repeat",
+      "caption": "Servers wapas on kiye, toh ruka hua saara traffic ek saath toot pada, aur woh phir gir gaye. Rollback bhi nahi, bug chaar mahine purana tha. Fix ka fix banana pada.",
+      "captionSegments": [
+        {
+          "caption": "Servers wapas on kiye, toh ruka hua saara traffic ek saath toot pada,",
+          "speech": "Servers वापस on किए, तो रुका हुआ सारा traffic एक साथ टूट पड़ा,"
+        },
+        {
+          "caption": "aur woh phir gir gaye.",
+          "speech": "और वो फिर गिर गए।"
+        },
+        {
+          "caption": "Rollback bhi nahi, bug chaar mahine purana tha.",
+          "speech": "Rollback भी नहीं, bug चार महीने पुराना था।"
+        },
+        {
+          "caption": "Fix ka fix banana pada.",
+          "speech": "Fix का fix बनाना पड़ा।"
+        }
+      ],
+      "speech": "Servers वापस on किए, तो रुका हुआ सारा traffic एक साथ टूट पड़ा, और वो फिर गिर गए। Rollback भी नहीं, bug चार महीने पुराना था। Fix का fix बनाना पड़ा।",
+      "seconds": 9,
+      "pauseAfter": 0.25,
+      "visual": "outlook-motion"
+    },
+    {
+      "id": "rule",
+      "chapter": "THE RULE",
+      "title": "Load shedding",
+      "caption": "Rule: failover kaafi nahi. Load shedding karo, kuch requests chhodo taaki baaki system bache, aur servers dheere dheere wapas lao. Aur test wahi hardware pe karo, jo production mein hai.",
+      "captionSegments": [
+        {
+          "caption": "Rule: failover kaafi nahi.",
+          "speech": "Rule: failover काफ़ी नहीं।"
+        },
+        {
+          "caption": "Load shedding karo, kuch requests chhodo taaki baaki system bache,",
+          "speech": "Load shedding करो, कुछ requests छोड़ो ताकि बाकी system बचे,"
+        },
+        {
+          "caption": "aur servers dheere dheere wapas lao.",
+          "speech": "और servers धीरे धीरे वापस लाओ।"
+        },
+        {
+          "caption": "Aur test wahi hardware pe karo, jo production mein hai.",
+          "speech": "और test वही hardware पे करो, जो production में है।"
+        }
+      ],
+      "speech": "Rule: failover काफ़ी नहीं। Load shedding करो, कुछ requests छोड़ो ताकि बाकी system बचे, और servers धीरे धीरे वापस लाओ। और test वही hardware पे करो, जो production में है।",
+      "seconds": 10,
+      "pauseAfter": 0.25,
+      "visual": "outlook-motion"
+    },
+    {
+      "id": "cta",
+      "chapter": "YOUR TURN",
+      "title": "Comment and follow",
+      "caption": "Us din aapka Outlook chala tha? Comment karo, aur follow karo Balbir Yadav, Instagram pe.",
+      "captionSegments": [
+        {
+          "caption": "Us din aapka Outlook chala tha? Comment karo,",
+          "speech": "उस दिन आपका Outlook चला था? Comment करो,"
+        },
+        {
+          "caption": "aur follow karo Balbir Yadav, Instagram pe.",
+          "speech": "और follow करो बलबीर यादव, Instagram पे।"
+        }
+      ],
+      "speech": "उस दिन आपका Outlook चला था? Comment करो, और follow करो बलबीर यादव, Instagram पे।",
+      "seconds": 5,
+      "pauseAfter": 0.25,
+      "visual": "outlook-motion"
+    }
+  ]
+}

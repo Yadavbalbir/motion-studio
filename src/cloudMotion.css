@@ -1,0 +1,9 @@
+/* GPU rent loophole (cloud-motion) shots; shared styles live in src/motion/. */
+.cloud-motion .motion-kinetic strong { font: 700 112px/1.02 "Space Grotesk", sans-serif; letter-spacing: -4px; }
+.cloud-motion .motion-kinetic em { font: italic 400 1.05em/1 Georgia, serif; color: #cd5137; letter-spacing: -2px; }
+.cloud-motion .motion-kinetic small { margin-bottom: 10px; }
+.cm-x { font-style: normal; color: #d8322b; }
+.cm-steps { flex-direction: row; gap: 18px; }
+.cm-steps .motion-pill { margin-top: 0; font-size: 48px; padding: 18px 30px; }
+.cm-red { background: #c64a32 !important; }
+.cm-countries { font-size: 84px !important; letter-spacing: -1px !important; }
