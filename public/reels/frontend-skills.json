@@ -1,0 +1,262 @@
+{
+  "slug": "frontend-skills",
+  "title": "3 Claude skills for professional frontend",
+  "topic": "Why AI-built websites look the same, and three Claude skills that fix it",
+  "audience": "Hinglish-speaking developers who build UI with Claude",
+  "takeaway": "frontend-design plans and self-checks the look, UI UX Pro Max builds a design system, Vercel's web-design-guidelines reviews UI code by file and line.",
+  "format": "short",
+  "soundtrack": "pulse",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Anthropic frontend-design SKILL.md",
+      "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+      "supports": "The list of traits AI-generated design clusters around (cream + terracotta accent near #D97757, the SaaS-card kit, ALL-CAPS eyebrow labels); plan, review against the brief, revise generic parts."
+    },
+    {
+      "title": "claude-plugins-official",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "supports": "frontend-design plugin; install with /plugin install {plugin-name}@claude-plugins-official."
+    },
+    {
+      "title": "ui-ux-pro-max-skill README",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "supports": "159,821 stars (GitHub API 2026-12-06); 194 color palettes, 74 font pairings, 80 searchable UI styles; Serenity Spa design system example; /plugin marketplace add + /plugin install."
+    },
+    {
+      "title": "Vercel web-design-guidelines skill",
+      "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+      "supports": "Reviews UI code against Web Interface Guidelines, output in file:line format; rules on visible focus, img alt, specific button labels."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "3 Claude Skills That Make AI Websites Look Designed #shorts",
+    "instagramCaption": "Why every AI-built website looks the same, and 3 Claude skills that fix it. Comment FRONTEND for the links + install guide.",
+    "hashtags": [
+      "#claudeai",
+      "#claudecode",
+      "#frontend",
+      "#webdesign",
+      "#aitools"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "AI websites look the same",
+      "caption": "Tumhari AI website log ek second mein pakad lete hain. Aur Anthropic ne khud likha hai, kyun.",
+      "captionSegments": [
+        {
+          "caption": "Tumhari AI website log ek second mein pakad lete hain.",
+          "speech": "तुम्हारी AI website लोग एक second में पकड़ लेते हैं।"
+        },
+        {
+          "caption": "Aur Anthropic ne khud likha hai, kyun.",
+          "speech": "और Anthropic ने खुद लिखा है, क्यों।"
+        }
+      ],
+      "speech": "तुम्हारी AI website लोग एक second में पकड़ लेते हैं। और Anthropic ने खुद लिखा है, क्यों।",
+      "seconds": 5.2,
+      "pauseAfter": 0.2,
+      "visual": "frontend-demo"
+    },
+    {
+      "id": "list",
+      "chapter": "PROOF",
+      "title": "Anthropic's own list",
+      "caption": "Claude ki official design skill mein ek list hai, AI design kaisa dikhta hai. Cream background, orange accent, jo Claude ka apna color hai. Same rounded cards, same shadow. Har heading ke upar all caps label.",
+      "captionSegments": [
+        {
+          "caption": "Claude ki official design skill mein ek list hai, AI design kaisa dikhta hai.",
+          "speech": "Claude की official design skill में एक list है, AI design कैसा दिखता है।"
+        },
+        {
+          "caption": "Cream background, orange accent, jo Claude ka apna color hai.",
+          "speech": "Cream background, orange accent, जो Claude का अपना color है।"
+        },
+        {
+          "caption": "Same rounded cards, same shadow. Har heading ke upar all caps label.",
+          "speech": "Same rounded cards, same shadow। हर heading के ऊपर all caps label।"
+        }
+      ],
+      "speech": "Claude की official design skill में एक list है, AI design कैसा दिखता है। Cream background, orange accent, जो Claude का अपना color है। Same rounded cards, same shadow। हर heading के ऊपर all caps label।",
+      "seconds": 10.9,
+      "pauseAfter": 0.2,
+      "visual": "frontend-demo"
+    },
+    {
+      "id": "fd",
+      "chapter": "SKILL 1",
+      "title": "Three skills; frontend-design",
+      "caption": "Fix? Teen skills. Ek design ka taste deti hai, ek poora design system banati hai, aur ek tumhara UI check karti hai. Pehli, Anthropic ki frontend-design. Code se pehle Claude design plan banata hai. Colors, fonts, layout. Phir khud check karta hai, kya ye generic hai? Haan, to badlo.",
+      "captionSegments": [
+        {
+          "caption": "Fix? Teen skills.",
+          "speech": "Fix? तीन skills।"
+        },
+        {
+          "caption": "Ek design ka taste deti hai, ek poora design system banati hai,",
+          "speech": "एक design का taste देती है, एक पूरा design system बनाती है,"
+        },
+        {
+          "caption": "aur ek tumhara UI check karti hai.",
+          "speech": "और एक तुम्हारा U I check करती है।"
+        },
+        {
+          "caption": "Pehli, Anthropic ki frontend-design.",
+          "speech": "पहली, Anthropic की frontend design।"
+        },
+        {
+          "caption": "Code se pehle Claude design plan banata hai. Colors, fonts, layout.",
+          "speech": "Code से पहले Claude design plan बनाता है। Colors, fonts, layout।"
+        },
+        {
+          "caption": "Phir khud check karta hai, kya ye generic hai? Haan, to badlo.",
+          "speech": "फिर खुद check करता है, क्या ये generic है? हाँ, तो बदलो।"
+        }
+      ],
+      "speech": "Fix? तीन skills। एक design का taste देती है, एक पूरा design system बनाती है, और एक तुम्हारा U I check करती है। पहली, Anthropic की frontend design। Code से पहले Claude design plan बनाता है। Colors, fonts, layout। फिर खुद check करता है, क्या ये generic है? हाँ, तो बदलो।",
+      "seconds": 14.8,
+      "pauseAfter": 0.2,
+      "visual": "frontend-demo"
+    },
+    {
+      "id": "promax",
+      "chapter": "SKILL 2",
+      "title": "UI UX Pro Max",
+      "caption": "Doosri, UI UX Pro Max. GitHub pe 159K stars. Isme 194 color palettes, 74 font pairings, aur 80 UI styles. Bolo spa ki website, ye poora design system bana deti hai.",
+      "captionSegments": [
+        {
+          "caption": "Doosri, UI UX Pro Max. GitHub pe 159K stars.",
+          "speech": "दूसरी, U I U X Pro Max। GitHub पे one fifty nine thousand stars।"
+        },
+        {
+          "caption": "Isme 194 color palettes, 74 font pairings, aur 80 UI styles.",
+          "speech": "इसमें one ninety four color palettes, seventy four font pairings, और eighty U I styles।"
+        },
+        {
+          "caption": "Bolo spa ki website, ye poora design system bana deti hai.",
+          "speech": "बोलो spa की website, ये पूरा design system बना देती है।"
+        }
+      ],
+      "speech": "दूसरी, U I U X Pro Max। GitHub पे one fifty nine thousand stars। इसमें one ninety four color palettes, seventy four font pairings, और eighty U I styles। बोलो spa की website, ये पूरा design system बना देती है।",
+      "seconds": 9.4,
+      "pauseAfter": 0.2,
+      "visual": "frontend-demo"
+    },
+    {
+      "id": "vercel",
+      "chapter": "SKILL 3",
+      "title": "web-design-guidelines",
+      "caption": "Teesri, Vercel ki web design guidelines. Ye tumhara UI code padhti hai, aur har galti line number ke saath batati hai. Focus state missing. Image pe alt nahi. Button ka label vague.",
+      "captionSegments": [
+        {
+          "caption": "Teesri, Vercel ki web design guidelines.",
+          "speech": "तीसरी, Vercel की web design guidelines।"
+        },
+        {
+          "caption": "Ye tumhara UI code padhti hai, aur har galti line number ke saath batati hai.",
+          "speech": "ये तुम्हारा U I code पढ़ती है, और हर गलती line number के साथ बताती है।"
+        },
+        {
+          "caption": "Focus state missing. Image pe alt nahi. Button ka label vague.",
+          "speech": "Focus state missing। Image पे alt नहीं। Button का label vague।"
+        }
+      ],
+      "speech": "तीसरी, Vercel की web design guidelines। ये तुम्हारा U I code पढ़ती है, और हर गलती line number के साथ बताती है। Focus state missing। Image पे alt नहीं। Button का label vague।",
+      "seconds": 9.7,
+      "pauseAfter": 0.2,
+      "visual": "frontend-demo"
+    },
+    {
+      "id": "install",
+      "chapter": "INSTALL",
+      "title": "Install all three",
+      "caption": "Install? Sab Claude Code mein. Anthropic wali, ek plugin install. Pro Max, marketplace add, phir install. Vercel wali, npx skills add.",
+      "captionSegments": [
+        {
+          "caption": "Install? Sab Claude Code mein.",
+          "speech": "Install? सब Claude Code में।"
+        },
+        {
+          "caption": "Anthropic wali, ek plugin install.",
+          "speech": "Anthropic वाली, एक plugin install।"
+        },
+        {
+          "caption": "Pro Max, marketplace add, phir install. Vercel wali, npx skills add.",
+          "speech": "Pro Max, marketplace add, फिर install। Vercel वाली, N P X skills add।"
+        }
+      ],
+      "speech": "Install? सब Claude Code में। Anthropic वाली, एक plugin install। Pro Max, marketplace add, फिर install। Vercel वाली, N P X skills add।",
+      "seconds": 6.4,
+      "pauseAfter": 0.2,
+      "visual": "frontend-demo"
+    },
+    {
+      "id": "demo",
+      "chapter": "DEMO",
+      "title": "Same prompt",
+      "caption": "Ab dekho fark. Same prompt, ek chai cafe ki landing page. Bina skills ke, wahi purple gradient. Skills ke saath? Ye dekho. Chai stall jaisa feel, desktop pe bhi, phone pe bhi.",
+      "captionSegments": [
+        {
+          "caption": "Ab dekho fark. Same prompt, ek chai cafe ki landing page.",
+          "speech": "अब देखो फ़र्क। Same prompt, एक chai cafe की landing page।"
+        },
+        {
+          "caption": "Bina skills ke, wahi purple gradient.",
+          "speech": "बिना skills के, वही purple gradient।"
+        },
+        {
+          "caption": "Skills ke saath? Ye dekho. Chai stall jaisa feel, desktop pe bhi, phone pe bhi.",
+          "speech": "Skills के साथ? ये देखो। Chai stall जैसा feel, desktop पे भी, phone पे भी।"
+        }
+      ],
+      "speech": "अब देखो फ़र्क। Same prompt, एक chai cafe की landing page। बिना skills के, वही purple gradient। Skills के साथ? ये देखो। Chai stall जैसा feel, desktop पे भी, phone पे भी।",
+      "seconds": 9.7,
+      "pauseAfter": 0.8,
+      "visual": "frontend-demo"
+    },
+    {
+      "id": "cta",
+      "chapter": "CTA",
+      "title": "Review, then Comment FRONTEND",
+      "caption": "Review chala, teen issues mile, teeno fix. Ab ye AI jaisi nahi, designer jaisi dikhti hai. Rule simple hai. Claude ke paas code hai, taste skill se aata hai. Comment karo FRONTEND, teeno skills ke links aur install guide, seedha tumhare DM mein.",
+      "captionSegments": [
+        {
+          "caption": "Review chala, teen issues mile, teeno fix.",
+          "speech": "Review चला, तीन issues मिले, तीनों fix।"
+        },
+        {
+          "caption": "Ab ye AI jaisi nahi, designer jaisi dikhti hai.",
+          "speech": "अब ये AI जैसी नहीं, designer जैसी दिखती है।"
+        },
+        {
+          "caption": "Rule simple hai. Claude ke paas code hai, taste skill se aata hai.",
+          "speech": "Rule simple है। Claude के पास code है, taste skill से आता है।"
+        },
+        {
+          "caption": "Comment karo FRONTEND, teeno skills ke links aur install guide,",
+          "speech": "Comment करो FRONTEND, तीनों skills के links और install guide,"
+        },
+        {
+          "caption": "seedha tumhare DM mein.",
+          "speech": "सीधा तुम्हारे D M में।"
+        }
+      ],
+      "speech": "Review चला, तीन issues मिले, तीनों fix। अब ये AI जैसी नहीं, designer जैसी दिखती है। Rule simple है। Claude के पास code है, taste skill से आता है। Comment करो FRONTEND, तीनों skills के links और install guide, सीधा तुम्हारे D M में।",
+      "seconds": 13.0,
+      "pauseAfter": 0.2,
+      "visual": "frontend-demo"
+    }
+  ]
+}

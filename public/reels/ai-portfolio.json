@@ -1,0 +1,250 @@
+{
+  "slug": "ai-portfolio",
+  "title": "AI se 3D portfolio banao aur live karo",
+  "topic": "The full AI coding workflow: AI IDE, plan, build, fix, deploy a 3D portfolio on Vercel",
+  "audience": "Hinglish-speaking students and developers starting to build with AI",
+  "takeaway": "Install any AI code IDE, ask for a plan first, let it build, fix in rounds with screenshots, then let AI push to GitHub and deploy on Vercel.",
+  "format": "short",
+  "soundtrack": "pulse",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Google Antigravity",
+      "url": "https://antigravity.google/download",
+      "supports": "Google's agent-first IDE for macOS, Windows and Linux."
+    },
+    {
+      "title": "Vercel Hobby plan",
+      "url": "https://vercel.com/docs/plans/hobby",
+      "supports": "Hobby is free, for personal, non-commercial projects."
+    },
+    {
+      "title": "Vercel CLI deploy",
+      "url": "https://vercel.com/docs/cli/deploy",
+      "supports": "Running vercel in a project deploys it; Git-connected projects redeploy on push."
+    },
+    {
+      "title": "vercel-labs/agent-skills deploy-to-vercel",
+      "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/deploy-to-vercel",
+      "supports": "Official deploy skill: asks before pushing, deploys a preview by default, production when asked, returns the link."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "AI Se 3D Portfolio Banao Aur Live Karo, 5 Steps #shorts",
+    "instagramCaption": "Everyone is building apps, websites and automations with AI. Here's the full workflow, from IDE to a live 3D portfolio. Comment PORTFOLIO for the prompt + guide.",
+    "hashtags": [
+      "#aicoding",
+      "#claudecode",
+      "#webdevelopment",
+      "#portfolio",
+      "#vercel"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Full AI workflow",
+      "caption": "Koi AI se app bana raha hai, koi website, koi automation. Aur tumhe abhi tak pura workflow nahi pata? Chalo, ek 3D portfolio banake live karte hain. Five steps, aur fifth step sabse important hai.",
+      "captionSegments": [
+        {
+          "caption": "Koi AI se app bana raha hai, koi website, koi automation.",
+          "speech": "कोई A I से app बना रहा है, कोई website, कोई automation।"
+        },
+        {
+          "caption": "Aur tumhe abhi tak pura workflow nahi pata?",
+          "speech": "और तुम्हें अभी तक पूरा workflow नहीं पता?"
+        },
+        {
+          "caption": "Chalo, ek 3D portfolio banake live karte hain.",
+          "speech": "चलो, एक three D portfolio बनाके live करते हैं।"
+        },
+        {
+          "caption": "Five steps, aur fifth step sabse important hai.",
+          "speech": "Five steps, और fifth step सबसे important है।"
+        }
+      ],
+      "speech": "कोई A I से app बना रहा है, कोई website, कोई automation। और तुम्हें अभी तक पूरा workflow नहीं पता? चलो, एक three D portfolio बनाके live करते हैं। Five steps, और fifth step सबसे important है।",
+      "seconds": 10.6,
+      "pauseAfter": 0.2,
+      "visual": "portfolio-demo"
+    },
+    {
+      "id": "ide",
+      "chapter": "STEP 1",
+      "title": "Install an AI IDE",
+      "caption": "Step one. Laptop pe ek AI code IDE install karo. Claude Code, GitHub Copilot, Cursor, ya Google ka Antigravity. Koi bhi ek. Ye tumhara code padhta hai, files likhta hai, aur terminal commands bhi chalata hai.",
+      "captionSegments": [
+        {
+          "caption": "Step one. Laptop pe ek AI code IDE install karo.",
+          "speech": "Step one। Laptop पे एक A I code I D E install करो।"
+        },
+        {
+          "caption": "Claude Code, GitHub Copilot, Cursor, ya Google ka Antigravity. Koi bhi ek.",
+          "speech": "Claude Code, GitHub Copilot, Cursor, या Google का Antigravity। कोई भी एक।"
+        },
+        {
+          "caption": "Ye tumhara code padhta hai, files likhta hai, aur terminal commands bhi chalata hai.",
+          "speech": "ये तुम्हारा code पढ़ता है, files लिखता है, और terminal commands भी चलाता है।"
+        }
+      ],
+      "speech": "Step one। Laptop पे एक A I code I D E install करो। Claude Code, GitHub Copilot, Cursor, या Google का Antigravity। कोई भी एक। ये तुम्हारा code पढ़ता है, files लिखता है, और terminal commands भी चलाता है।",
+      "seconds": 10.9,
+      "pauseAfter": 0.2,
+      "visual": "portfolio-demo"
+    },
+    {
+      "id": "plan",
+      "chapter": "STEP 2",
+      "title": "Plan first",
+      "caption": "Step two. Seedha code mat maango, pehle plan maango. \"Mera 3D developer portfolio banao. Three.js, dark theme, smooth scroll.\" AI sections aur files ka plan dikhata hai. Tum approve karo.",
+      "captionSegments": [
+        {
+          "caption": "Step two. Seedha code mat maango, pehle plan maango.",
+          "speech": "Step two। सीधा code मत माँगो, पहले plan माँगो।"
+        },
+        {
+          "caption": "\"Mera 3D developer portfolio banao. Three.js, dark theme, smooth scroll.\"",
+          "speech": "मेरा three D developer portfolio बनाओ। Three J S, dark theme, smooth scroll।"
+        },
+        {
+          "caption": "AI sections aur files ka plan dikhata hai. Tum approve karo.",
+          "speech": "A I sections और files का plan दिखाता है। तुम approve करो।"
+        }
+      ],
+      "speech": "Step two। सीधा code मत माँगो, पहले plan माँगो। मेरा three D developer portfolio बनाओ। Three J S, dark theme, smooth scroll। A I sections और files का plan दिखाता है। तुम approve करो।",
+      "seconds": 9.1,
+      "pauseAfter": 0.2,
+      "visual": "portfolio-demo"
+    },
+    {
+      "id": "build",
+      "chapter": "STEP 3",
+      "title": "AI builds it",
+      "caption": "Step three. AI files banata hai, packages install karta hai, server start. Aur ye dekho. Hero mein 3D laptop, mouse ke saath ghoomta hai. Skills orbit karti hain, projects scroll pe 3D mein flip.",
+      "captionSegments": [
+        {
+          "caption": "Step three. AI files banata hai, packages install karta hai, server start.",
+          "speech": "Step three। A I files बनाता है, packages install करता है, server start।"
+        },
+        {
+          "caption": "Aur ye dekho. Hero mein 3D laptop, mouse ke saath ghoomta hai.",
+          "speech": "और ये देखो। Hero में three D laptop, mouse के साथ घूमता है।"
+        },
+        {
+          "caption": "Skills orbit karti hain, projects scroll pe 3D mein flip.",
+          "speech": "Skills orbit करती हैं, projects scroll पे three D में flip।"
+        }
+      ],
+      "speech": "Step three। A I files बनाता है, packages install करता है, server start। और ये देखो। Hero में three D laptop, mouse के साथ घूमता है। Skills orbit करती हैं, projects scroll पे three D में flip।",
+      "seconds": 10.3,
+      "pauseAfter": 0.7,
+      "visual": "portfolio-demo"
+    },
+    {
+      "id": "fix",
+      "chapter": "STEP 4",
+      "title": "Fix in rounds",
+      "caption": "Step four. Pehli baar mein site perfect nahi banegi. Screenshot do aur bolo, phone pe 3D slow hai, fix karo. Har round, site aur better. Aur ab, woh step jo sabse important hai.",
+      "captionSegments": [
+        {
+          "caption": "Step four. Pehli baar mein site perfect nahi banegi.",
+          "speech": "Step four। पहली बार में site perfect नहीं बनेगी।"
+        },
+        {
+          "caption": "Screenshot do aur bolo, phone pe 3D slow hai, fix karo.",
+          "speech": "Screenshot दो और बोलो, phone पे three D slow है, fix करो।"
+        },
+        {
+          "caption": "Har round, site aur better. Aur ab, woh step jo sabse important hai.",
+          "speech": "हर round, site और better। और अब, वो step जो सबसे important है।"
+        }
+      ],
+      "speech": "Step four। पहली बार में site perfect नहीं बनेगी। Screenshot दो और बोलो, phone पे three D slow है, fix करो। हर round, site और better। और अब, वो step जो सबसे important है।",
+      "seconds": 10.0,
+      "pauseAfter": 0.2,
+      "visual": "portfolio-demo"
+    },
+    {
+      "id": "deploy",
+      "chapter": "STEP 5",
+      "title": "Deploy with AI",
+      "caption": "Step five, deploy. Sabse important, kyunki link nahi, to portfolio kisi ko dikhega hi nahi. Aur ye bhi AI karega. Bolo, GitHub pe push karo aur Vercel pe deploy karo. AI push se pehle poochhta hai, build chalata hai, aur live link de deta hai.",
+      "captionSegments": [
+        {
+          "caption": "Step five, deploy. Sabse important, kyunki link nahi, to portfolio kisi ko dikhega hi nahi.",
+          "speech": "Step five, deploy। सबसे important, क्योंकि link नहीं, तो portfolio किसी को दिखेगा ही नहीं।"
+        },
+        {
+          "caption": "Aur ye bhi AI karega. Bolo, GitHub pe push karo aur Vercel pe deploy karo.",
+          "speech": "और ये भी A I करेगा। बोलो, GitHub पे push करो और Vercel पे deploy करो।"
+        },
+        {
+          "caption": "AI push se pehle poochhta hai, build chalata hai, aur live link de deta hai.",
+          "speech": "A I push से पहले पूछता है, build चलाता है, और live link दे देता है।"
+        }
+      ],
+      "speech": "Step five, deploy। सबसे important, क्योंकि link नहीं, तो portfolio किसी को दिखेगा ही नहीं। और ये भी A I करेगा। बोलो, GitHub पे push करो और Vercel पे deploy करो। A I push से पहले पूछता है, build चलाता है, और live link दे देता है।",
+      "seconds": 13.6,
+      "pauseAfter": 0.2,
+      "visual": "portfolio-demo"
+    },
+    {
+      "id": "live",
+      "chapter": "LIVE",
+      "title": "Live on Vercel",
+      "caption": "Bas. Tumhara naam dot vercel dot app. Live. Personal projects ke liye Vercel free hai. Aur ab har git push pe site khud update hoti hai.",
+      "captionSegments": [
+        {
+          "caption": "Bas. Tumhara naam dot vercel dot app. Live.",
+          "speech": "बस। तुम्हारा नाम dot vercel dot app। Live।"
+        },
+        {
+          "caption": "Personal projects ke liye Vercel free hai.",
+          "speech": "Personal projects के लिए Vercel free है।"
+        },
+        {
+          "caption": "Aur ab har git push pe site khud update hoti hai.",
+          "speech": "और अब हर git push पे site खुद update होती है।"
+        }
+      ],
+      "speech": "बस। तुम्हारा नाम dot vercel dot app। Live। Personal projects के लिए Vercel free है। और अब हर git push पे site खुद update होती है।",
+      "seconds": 7.9,
+      "pauseAfter": 0.5,
+      "visual": "portfolio-demo"
+    },
+    {
+      "id": "cta",
+      "chapter": "CTA",
+      "title": "Comment PORTFOLIO",
+      "caption": "Rule simple hai. Code AI likhta hai, direction tum dete ho. Comment karo PORTFOLIO, poora prompt aur step by step guide, seedha tumhare DM mein.",
+      "captionSegments": [
+        {
+          "caption": "Rule simple hai. Code AI likhta hai, direction tum dete ho.",
+          "speech": "Rule simple है। Code A I लिखता है, direction तुम देते हो।"
+        },
+        {
+          "caption": "Comment karo PORTFOLIO, poora prompt aur step by step guide,",
+          "speech": "Comment करो PORTFOLIO, पूरा prompt और step by step guide,"
+        },
+        {
+          "caption": "seedha tumhare DM mein.",
+          "speech": "सीधा तुम्हारे D M में।"
+        }
+      ],
+      "speech": "Rule simple है। Code A I लिखता है, direction तुम देते हो। Comment करो PORTFOLIO, पूरा prompt और step by step guide, सीधा तुम्हारे D M में।",
+      "seconds": 7.6,
+      "pauseAfter": 0.2,
+      "visual": "portfolio-demo"
+    }
+  ]
+}

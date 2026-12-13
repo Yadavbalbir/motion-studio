@@ -1,0 +1,14 @@
+/* Avatar style test: light dotted paper, big black type, neon tiles, word-by-word captions. */
+.reel.ad { background: #f3f3f1; color: #111; overflow: hidden;
+  background-image: radial-gradient(#cfcfca 2.2px, transparent 2.8px); background-size: 46px 46px; }
+.ad-m { font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; }
+.ad-p { font-family: "Poppins", sans-serif; font-weight: 700; }
+.ad-code { font-family: Menlo, "SF Mono", monospace; font-weight: 700; }
+.ad-cap { position: absolute; left: 60px; width: 960px; top: 1010px; height: 110px; display: flex; align-items: center; justify-content: center; }
+.ad-cap p { margin: 0; font: 700 66px/1.1 "Poppins", sans-serif; color: #b9bab5; letter-spacing: -.5px; white-space: nowrap;
+  -webkit-text-stroke: 10px #fff; paint-order: stroke fill; }
+.ad-cap span { display: inline-block; margin: 0 11px; }
+.ad-cap span.past { color: #111; }
+.ad-cap span.on { color: #111; transform: scale(1.08); }
+.ad-progress { position: absolute; top: 1890px; left: 0; width: 1080px; height: 8px; background: #0000000d; }
+.ad-progress i { display: block; height: 100%; background: #111; }

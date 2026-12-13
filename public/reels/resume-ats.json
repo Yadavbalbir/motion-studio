@@ -1,0 +1,250 @@
+{
+  "slug": "resume-ats",
+  "title": "Resume ATS: the mistake and the Claude skill fix",
+  "topic": "Why applications vanish in the ATS, and a Claude skill that makes your resume ATS-friendly",
+  "audience": "Hinglish-speaking job seekers and developers applying online",
+  "takeaway": "Most ATS rank rather than auto-reject; fix layout and missing keywords with the ResumeSkills ATS optimizer, and only add keywords you really have.",
+  "format": "short",
+  "soundtrack": "pulse",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Jobscan: Fortune 500 ATS usage",
+      "url": "https://www.jobscan.co/blog/fortune-500-use-applicant-tracking-systems/",
+      "supports": "Jobscan detected an ATS at 97.8% of Fortune 500 companies (2025)."
+    },
+    {
+      "title": "Enhancv: Does ATS reject resumes?",
+      "url": "https://enhancv.com/blog/does-ats-reject-resumes/",
+      "supports": "23 of 25 recruiters interviewed said their ATS does not auto-reject for formatting or content; a few use match-score rules."
+    },
+    {
+      "title": "Resume Genius: ATS resume",
+      "url": "https://resumegenius.com/blog/resume-help/ats-resume",
+      "supports": "Most early screen-outs come from knockout questions, not formatting or keywords."
+    },
+    {
+      "title": "Paramchoudhary/ResumeSkills",
+      "url": "https://github.com/Paramchoudhary/ResumeSkills",
+      "supports": "3,494 stars (GitHub API 2026-12-07); npx skills add Paramchoudhary/ResumeSkills -g -y; resume-ats-optimizer: match score, keyword gaps, formatting issues; resume-tailor stays truthful."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Resume Turant Reject Kyun Hota Hai? ATS Ka Sach + AI Fix #shorts",
+    "instagramCaption": "Applying everywhere and getting instant rejections? Software reads your resume before any recruiter does. Comment RESUME for the skill + guide.",
+    "hashtags": [
+      "#resume",
+      "#ats",
+      "#claudecode",
+      "#jobsearch",
+      "#aitools"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Instant rejection? First reader is ATS",
+      "caption": "Apply kar rahe ho, aur turant rejection aa jaata hai? To tum yeh galti kar rahe ho. Tumhe lagta hai, HR resume padh raha hai? AI automation ke zamane mein, pehla reader insaan nahi, software hai. ATS.",
+      "captionSegments": [
+        {
+          "caption": "Apply kar rahe ho, aur turant rejection aa jaata hai?",
+          "speech": "Apply कर रहे हो, और तुरंत rejection आ जाता है?"
+        },
+        {
+          "caption": "To tum yeh galti kar rahe ho. Tumhe lagta hai, HR resume padh raha hai?",
+          "speech": "तो तुम ये गलती कर रहे हो। तुम्हें लगता है H R तुम्हारा रेज़्यूमे पढ़ रहा है?"
+        },
+        {
+          "caption": "AI automation ke zamane mein, pehla reader insaan nahi, software hai. ATS.",
+          "speech": "AI automation के ज़माने में, पहला reader इंसान नहीं, software है। A T S।"
+        }
+      ],
+      "speech": "Apply कर रहे हो, और तुरंत rejection आ जाता है? तो तुम ये गलती कर रहे हो। तुम्हें लगता है H R तुम्हारा रेज़्यूमे पढ़ रहा है? AI automation के ज़माने में, पहला reader इंसान नहीं, software है। A T S।",
+      "seconds": 11.2,
+      "pauseAfter": 0.2,
+      "visual": "resume-demo"
+    },
+    {
+      "id": "ats",
+      "chapter": "ATS",
+      "title": "Parse, search, rank",
+      "caption": "Fortune 500 ki 97% se zyada companies ATS use karti hain. ATS tumhara resume text mein todta hai. Naam, skills, experience, alag alag fields mein. Phir recruiter keywords se search karta hai, aur list rank hoti hai.",
+      "captionSegments": [
+        {
+          "caption": "Fortune 500 ki 97% se zyada companies ATS use karti hain.",
+          "speech": "Fortune five hundred की ninety seven percent से ज़्यादा companies A T S use करती हैं।"
+        },
+        {
+          "caption": "ATS tumhara resume text mein todta hai.",
+          "speech": "A T S तुम्हारा रेज़्यूमे text में तोड़ता है।"
+        },
+        {
+          "caption": "Naam, skills, experience, alag alag fields mein.",
+          "speech": "नाम, skills, experience, अलग अलग fields में।"
+        },
+        {
+          "caption": "Phir recruiter keywords se search karta hai, aur list rank hoti hai.",
+          "speech": "फिर recruiter keywords से search करता है, और list rank होती है।"
+        }
+      ],
+      "speech": "Fortune five hundred की ninety seven percent से ज़्यादा companies A T S use करती हैं। A T S तुम्हारा रेज़्यूमे text में तोड़ता है। नाम, skills, experience, अलग अलग fields में। फिर recruiter keywords से search करता है, और list rank होती है।",
+      "seconds": 11.2,
+      "pauseAfter": 0.2,
+      "visual": "resume-demo"
+    },
+    {
+      "id": "twist",
+      "chapter": "TWIST",
+      "title": "Not rejected, buried",
+      "caption": "Ab twist. Zyaadatar ATS khud reject nahi karta. Tum bas list mein itne neeche ho, ki koi wahan tak pahunchta hi nahi. Aur woh 2 minute wala rejection? Mostly knockout questions. Notice period, experience, location.",
+      "captionSegments": [
+        {
+          "caption": "Ab twist. Zyaadatar ATS khud reject nahi karta.",
+          "speech": "अब twist। ज़्यादातर A T S खुद reject नहीं करता।"
+        },
+        {
+          "caption": "Tum bas list mein itne neeche ho, ki koi wahan tak pahunchta hi nahi.",
+          "speech": "तुम बस list में इतने नीचे हो, कि कोई वहाँ तक पहुँचता ही नहीं।"
+        },
+        {
+          "caption": "Aur woh 2 minute wala rejection? Mostly knockout questions.",
+          "speech": "और वो two minute वाला rejection? Mostly knockout questions।"
+        },
+        {
+          "caption": "Notice period, experience, location.",
+          "speech": "Notice period, experience, location।"
+        }
+      ],
+      "speech": "अब twist। ज़्यादातर A T S खुद reject नहीं करता। तुम बस list में इतने नीचे हो, कि कोई वहाँ तक पहुँचता ही नहीं। और वो two minute वाला rejection? Mostly knockout questions। Notice period, experience, location।",
+      "seconds": 10.6,
+      "pauseAfter": 0.2,
+      "visual": "resume-demo"
+    },
+    {
+      "id": "galti",
+      "chapter": "THE MISTAKE",
+      "title": "Columns, icons, keywords",
+      "caption": "Resume mein galti kya hai? Two column design, icons, table mein skills. ATS ko text hi nahi milta. Aur job description ke keywords missing.",
+      "captionSegments": [
+        {
+          "caption": "Resume mein galti kya hai?",
+          "speech": "रेज़्यूमे में गलती क्या है?"
+        },
+        {
+          "caption": "Two column design, icons, table mein skills.",
+          "speech": "Two column design, icons, table में skills।"
+        },
+        {
+          "caption": "ATS ko text hi nahi milta.",
+          "speech": "A T S को text ही नहीं मिलता।"
+        },
+        {
+          "caption": "Aur job description ke keywords missing.",
+          "speech": "और job description के keywords missing।"
+        }
+      ],
+      "speech": "रेज़्यूमे में गलती क्या है? Two column design, icons, table में skills। A T S को text ही नहीं मिलता। और job description के keywords missing।",
+      "seconds": 7.3,
+      "pauseAfter": 0.2,
+      "visual": "resume-demo"
+    },
+    {
+      "id": "fix",
+      "chapter": "THE FIX",
+      "title": "ResumeSkills in Claude Code",
+      "caption": "Fix hai ek Claude skill. ResumeSkills, GitHub pe 3,000 se zyada stars. Ek command se install. Claude Code kholo. Resume aur job description do, aur bolo, optimize my resume for ATS.",
+      "captionSegments": [
+        {
+          "caption": "Fix hai ek Claude skill. ResumeSkills, GitHub pe 3,000 se zyada stars.",
+          "speech": "Fix है एक Claude skill। रेज़्यूमे Skills, GitHub पे three thousand से ज़्यादा stars।"
+        },
+        {
+          "caption": "Ek command se install.",
+          "speech": "एक command से install।"
+        },
+        {
+          "caption": "Claude Code kholo. Resume aur job description do,",
+          "speech": "Claude Code खोलो। रेज़्यूमे और job description दो,"
+        },
+        {
+          "caption": "aur bolo, optimize my resume for ATS.",
+          "speech": "और बोलो, optimize my रेज़्यूमे for A T S।"
+        }
+      ],
+      "speech": "Fix है एक Claude skill। रेज़्यूमे Skills, GitHub पे three thousand से ज़्यादा stars। एक command से install। Claude Code खोलो। रेज़्यूमे और job description दो, और बोलो, optimize my रेज़्यूमे for A T S।",
+      "seconds": 9.4,
+      "pauseAfter": 0.2,
+      "visual": "resume-demo"
+    },
+    {
+      "id": "skill",
+      "chapter": "THE SKILL",
+      "title": "Score, keywords, format, bullets",
+      "caption": "Skill match score nikalta hai, missing keywords batata hai, aur formatting ki galtiyan pakadta hai. Phir bullets ko numbers ke saath rewrite karta hai. Score upar.",
+      "captionSegments": [
+        {
+          "caption": "Skill match score nikalta hai,",
+          "speech": "Skill match score निकालता है,"
+        },
+        {
+          "caption": "missing keywords batata hai,",
+          "speech": "missing keywords बताता है,"
+        },
+        {
+          "caption": "aur formatting ki galtiyan pakadta hai.",
+          "speech": "और formatting की गलतियाँ पकड़ता है।"
+        },
+        {
+          "caption": "Phir bullets ko numbers ke saath rewrite karta hai. Score upar.",
+          "speech": "फिर bullets को numbers के साथ rewrite करता है। Score ऊपर।"
+        }
+      ],
+      "speech": "Skill match score निकालता है, missing keywords बताता है, और formatting की गलतियाँ पकड़ता है। फिर bullets को numbers के साथ rewrite करता है। Score ऊपर।",
+      "seconds": 7.9,
+      "pauseAfter": 0.2,
+      "visual": "resume-demo"
+    },
+    {
+      "id": "cta",
+      "chapter": "CTA",
+      "title": "Truth rule, Comment RESUME",
+      "caption": "Bas ek rule. Sirf wahi keyword daalo jo tumhe sach mein aata hai. Interview mein sab pucha jaayega. Har job ke liye resume optimize karo, phir apply karo. Comment karo RESUME, skill ka link aur install guide, seedha tumhare DM mein.",
+      "captionSegments": [
+        {
+          "caption": "Bas ek rule. Sirf wahi keyword daalo jo tumhe sach mein aata hai.",
+          "speech": "बस एक rule। सिर्फ़ वही keyword डालो जो तुम्हें सच में आता है।"
+        },
+        {
+          "caption": "Interview mein sab pucha jaayega.",
+          "speech": "Interview में सब पूछा जाएगा।"
+        },
+        {
+          "caption": "Har job ke liye resume optimize karo, phir apply karo.",
+          "speech": "हर job के लिए रेज़्यूमे optimize करो, फिर apply करो।"
+        },
+        {
+          "caption": "Comment karo RESUME, skill ka link aur install guide,",
+          "speech": "Comment करो RESUME, skill का link और install guide,"
+        },
+        {
+          "caption": "seedha tumhare DM mein.",
+          "speech": "सीधा तुम्हारे D M में।"
+        }
+      ],
+      "speech": "बस एक rule। सिर्फ़ वही keyword डालो जो तुम्हें सच में आता है। Interview में सब पूछा जाएगा। हर job के लिए रेज़्यूमे optimize करो, फिर apply करो। Comment करो RESUME, skill का link और install guide, सीधा तुम्हारे D M में।",
+      "seconds": 12.4,
+      "pauseAfter": 0.2,
+      "visual": "resume-demo"
+    }
+  ]
+}

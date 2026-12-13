@@ -43,6 +43,7 @@ export async function makeSoundtrack(timeline: Timeline, filename: string): Prom
   const motion = motionSfxFor(timeline);
   const events = motion.length ? [] : timeline.beats.slice(1).map((item) => item.startFrame / timeline.fps);
   const tau = Math.PI * 2;
+  const groovy = timeline.reel.soundtrack === "pulse";
   let noise = 17;
   let previousNoise = 0;
   for (let i = 0; i < length; i++) {
@@ -69,6 +70,16 @@ export async function makeSoundtrack(timeline: Timeline, filename: string): Prom
     noise = (Math.imul(noise, 1664525) + 1013904223) >>> 0;
     const random = noise / 0xffffffff * 2 - 1;
     const hat = (random - previousNoise) * Math.exp(-age * 100) * 0.0007;
+    // "pulse": a soft lo-fi groove on top of the pad (kick every beat, snare on 2 and 4, open-ish hats on 8ths).
+    let groove = 0;
+    if (groovy) {
+      const kickAge = time % beat;
+      const kick = Math.sin(tau * (48 * kickAge + 110 * (1 - Math.exp(-kickAge * 22)) / 22)) * Math.exp(-kickAge * 8) * 0.031;
+      const snareAge = (time + beat) % (beat * 2);
+      const snare = (random * 0.7 + Math.sin(tau * 185 * snareAge) * 0.5) * Math.exp(-snareAge * 18) * 0.015;
+      const hat8 = (random - previousNoise) * Math.exp(-age * 55) * 0.0045;
+      groove = kick + snare + hat8;
+    }
     previousNoise = random;
     let effect = 0;
     for (const start of events) {
@@ -83,8 +94,8 @@ export async function makeSoundtrack(timeline: Timeline, filename: string): Prom
       if (elapsed >= 0 && elapsed < sfxLength[cue.kind]) effect += sfx(cue.kind, elapsed, random);
     }
     const fade = Math.max(0, Math.min(1, time / 0.5, (seconds - time) / 0.8));
-    left = (left + pluck + pulse + hat + effect) * fade * 3.2;
-    right = (right + pluck * 0.8 + pulse + hat * 0.8 + effect) * fade * 3.2;
+    left = (left + pluck + pulse + hat + groove + effect) * fade * 3.2;
+    right = (right + pluck * 0.8 + pulse + hat * 0.8 + groove * 0.9 + effect) * fade * 3.2;
     wav.writeInt16LE(Math.round(Math.max(-1, Math.min(1, left)) * 32767), 44 + i * 4);
     wav.writeInt16LE(Math.round(Math.max(-1, Math.min(1, right)) * 32767), 46 + i * 4);
   }

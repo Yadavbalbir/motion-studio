@@ -1,0 +1,241 @@
+{
+  "slug": "event-driven",
+  "title": "Event-Driven Architecture",
+  "topic": "A 5-point interview answer on event-driven architecture, plus the duplicate event twist",
+  "audience": "Hinglish-speaking developers preparing for system design interviews",
+  "takeaway": "Publish events to a broker like Kafka, let services subscribe, accept eventual consistency, let the broker keep events, and make consumers idempotent.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Uber Engineering: Disaster Recovery for Multi-Region Kafka at Uber (21 Dec 2020)",
+      "url": "https://www.uber.com/blog/kafka/",
+      "supports": "Trillions of Kafka messages per day; a pub/sub message bus passes event data from the rider and driver apps."
+    },
+    {
+      "title": "PhonePe Tech Blog: The Kafka Edge, Managing 100 Billion Daily Events at PhonePe (31 Oct 2023)",
+      "url": "https://tech.phonepe.com/the-kafka-edge-managing-100-billion-daily-events-at-phonepe/",
+      "supports": "Kafka carries approximately 100 billion events per day at PhonePe."
+    },
+    {
+      "title": "Apache Kafka documentation: message delivery semantics",
+      "url": "https://kafka.apache.org/documentation/#semantics",
+      "supports": "Kafka guarantees at-least-once delivery by default, so consumers can see duplicates; consumers track offsets."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Event Driven Architecture Explained 📨 | System Design Interview #shorts",
+    "instagramCaption": "YouTube only. Event-driven architecture interview answer: events, Kafka, eventual consistency, failures and idempotency.",
+    "hashtags": [
+      "#SystemDesign",
+      "#EventDrivenArchitecture",
+      "#Kafka",
+      "#SystemDesignInterview",
+      "#shorts"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Not just Kafka",
+      "caption": "Agar interviewer puche, event-driven architecture kya hai, to sirf ye mat bolna ki Kafka use karte hain. Ye answer 5 points mein do.",
+      "captionSegments": [
+        {
+          "caption": "Agar interviewer puche, event-driven architecture kya hai,",
+          "speech": "अगर interviewer पूछे, event-driven architecture क्या है,"
+        },
+        {
+          "caption": "to sirf ye mat bolna ki Kafka use karte hain.",
+          "speech": "तो सिर्फ़ ये मत बोलना कि Kafka use करते हैं।"
+        },
+        {
+          "caption": "Ye answer 5 points mein do.",
+          "speech": "ये answer five points में दो।"
+        }
+      ],
+      "speech": "अगर interviewer पूछे, event-driven architecture क्या है, तो सिर्फ़ ये मत बोलना कि Kafka use करते हैं। ये answer five points में दो।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "event-driven"
+    },
+    {
+      "id": "problem",
+      "chapter": "POINT 1",
+      "title": "Direct calls",
+      "caption": "Point one: problem. Aap UPI se pay karte ho. Payment service khud SMS, cashback aur history service ko call kare, to ek bhi slow hui, aur payment atak gaya.",
+      "captionSegments": [
+        {
+          "caption": "Point one: problem. Aap UPI se pay karte ho.",
+          "speech": "Point one: problem। आप U P I से pay करते हो।"
+        },
+        {
+          "caption": "Payment service khud SMS, cashback aur history service ko call kare,",
+          "speech": "Payment service ख़ुद S M S, cashback और history service को call करे,"
+        },
+        {
+          "caption": "to ek bhi slow hui, aur payment atak gaya.",
+          "speech": "तो एक भी slow हुई, और payment अटक गया।"
+        }
+      ],
+      "speech": "Point one: problem। आप U P I से pay करते हो। Payment service ख़ुद S M S, cashback और history service को call करे, तो एक भी slow हुई, और payment अटक गया।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "event-driven"
+    },
+    {
+      "id": "event",
+      "chapter": "POINT 2",
+      "title": "Publish an event",
+      "caption": "Point two: event. Payment service bas ek event publish karti hai: payment successful. Kaun sunega, use pata bhi nahi.",
+      "captionSegments": [
+        {
+          "caption": "Point two: event.",
+          "speech": "Point two: event।"
+        },
+        {
+          "caption": "Payment service bas ek event publish karti hai: payment successful.",
+          "speech": "Payment service बस एक event publish करती है: payment successful।"
+        },
+        {
+          "caption": "Kaun sunega, use pata bhi nahi.",
+          "speech": "कौन सुनेगा, उसे पता भी नहीं।"
+        }
+      ],
+      "speech": "Point two: event। Payment service बस एक event publish करती है: payment successful। कौन सुनेगा, उसे पता भी नहीं।",
+      "seconds": 6.5,
+      "pauseAfter": 0.25,
+      "visual": "event-driven"
+    },
+    {
+      "id": "broker",
+      "chapter": "POINT 3",
+      "title": "Broker and real scale",
+      "caption": "Point three: broker. Event Kafka pe jaata hai, aur har service use subscribe karti hai. Uber pe rider aur driver apps ka event data aise hi Kafka se jaata hai. Aur PhonePe pe, roz lagbhag 100 billion events.",
+      "captionSegments": [
+        {
+          "caption": "Point three: broker. Event Kafka pe jaata hai, aur har service use subscribe karti hai.",
+          "speech": "Point three: broker। Event Kafka पे जाता है, और हर service उसे subscribe करती है।"
+        },
+        {
+          "caption": "Uber pe rider aur driver apps ka event data aise hi Kafka se jaata hai.",
+          "speech": "Uber पे rider और driver apps का event data ऐसे ही Kafka से जाता है।"
+        },
+        {
+          "caption": "Aur PhonePe pe, roz lagbhag 100 billion events.",
+          "speech": "और PhonePe पे, रोज़ लगभग hundred billion events।"
+        }
+      ],
+      "speech": "Point three: broker। Event Kafka पे जाता है, और हर service उसे subscribe करती है। Uber पे rider और driver apps का event data ऐसे ही Kafka से जाता है। और PhonePe पे, रोज़ लगभग hundred billion events।",
+      "seconds": 11.0,
+      "pauseAfter": 0.25,
+      "visual": "event-driven"
+    },
+    {
+      "id": "tradeoff",
+      "chapter": "POINT 4",
+      "title": "Eventual consistency",
+      "caption": "Ye teen sab bolte hain. Point four se tum alag dikhoge: trade-off. Payment turant success, par SMS ya cashback thoda late aa sakta hai. Ise eventual consistency kehte hain.",
+      "captionSegments": [
+        {
+          "caption": "Ye teen sab bolte hain. Point four se tum alag dikhoge: trade-off.",
+          "speech": "ये तीन सब बोलते हैं। Point four से तुम अलग दिखोगे: trade-off।"
+        },
+        {
+          "caption": "Payment turant success, par SMS ya cashback thoda late aa sakta hai.",
+          "speech": "Payment तुरंत success, पर S M S या cashback थोड़ा late आ सकता है।"
+        },
+        {
+          "caption": "Ise eventual consistency kehte hain.",
+          "speech": "इसे eventual consistency कहते हैं।"
+        }
+      ],
+      "speech": "ये तीन सब बोलते हैं। Point four से तुम अलग दिखोगे: trade-off। Payment तुरंत success, पर S M S या cashback थोड़ा late आ सकता है। इसे eventual consistency कहते हैं।",
+      "seconds": 8.5,
+      "pauseAfter": 0.25,
+      "visual": "event-driven"
+    },
+    {
+      "id": "failure",
+      "chapter": "POINT 5",
+      "title": "No event lost",
+      "caption": "Point five: failure. Cashback service down ho gayi? Event broker mein safe rehta hai. Service wapas aayi, to wahin se padhna shuru karti hai.",
+      "captionSegments": [
+        {
+          "caption": "Point five: failure. Cashback service down ho gayi?",
+          "speech": "Point five: failure। Cashback service down हो गई?"
+        },
+        {
+          "caption": "Event broker mein safe rehta hai.",
+          "speech": "Event broker में safe रहता है।"
+        },
+        {
+          "caption": "Service wapas aayi, to wahin se padhna shuru karti hai.",
+          "speech": "Service वापस आई, तो वहीं से पढ़ना शुरू करती है।"
+        }
+      ],
+      "speech": "Point five: failure। Cashback service down हो गई? Event broker में safe रहता है। Service वापस आई, तो वहीं से पढ़ना शुरू करती है।",
+      "seconds": 7.5,
+      "pauseAfter": 0.25,
+      "visual": "event-driven"
+    },
+    {
+      "id": "twist",
+      "chapter": "TWIST",
+      "title": "Duplicate events",
+      "caption": "Ab interviewer ka twist: same event do baar aa gaya. To cashback bhi do baar? Fix: idempotency. Har event ki unique ID, aur consumer pehle check kare, ki ye already process hua hai kya.",
+      "captionSegments": [
+        {
+          "caption": "Ab interviewer ka twist: same event do baar aa gaya.",
+          "speech": "अब interviewer का twist: same event दो बार आ गया।"
+        },
+        {
+          "caption": "To cashback bhi do baar? Fix: idempotency. Har event ki unique ID,",
+          "speech": "तो cashback भी दो बार? Fix: आइडेम्पोटेंसी। हर event की unique I D,"
+        },
+        {
+          "caption": "aur consumer pehle check kare, ki ye already process hua hai kya.",
+          "speech": "और consumer पहले check करे, कि ये already process हुआ है क्या।"
+        }
+      ],
+      "speech": "अब interviewer का twist: same event दो बार आ गया। तो cashback भी दो बार? Fix: आइडेम्पोटेंसी। हर event की unique I D, और consumer पहले check करे, कि ये already process हुआ है क्या।",
+      "seconds": 10.0,
+      "pauseAfter": 0.25,
+      "visual": "event-driven"
+    },
+    {
+      "id": "rule",
+      "chapter": "RECAP",
+      "title": "Recap and CTA",
+      "caption": "Recap: problem, event, broker, eventual consistency, failure, aur idempotency. Ye bologe, to answer complete hai. Agla kaunsa topic? Comment karo, aur subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "Recap: problem, event, broker,",
+          "speech": "Recap: problem, event, broker,"
+        },
+        {
+          "caption": "eventual consistency, failure, aur idempotency. Ye bologe, to answer complete hai.",
+          "speech": "eventual consistency, failure, और आइडेम्पोटेंसी। ये बोलोगे, तो answer complete है।"
+        },
+        {
+          "caption": "Agla kaunsa topic? Comment karo, aur subscribe karo.",
+          "speech": "अगला कौनसा topic? Comment करो, और subscribe करो।"
+        }
+      ],
+      "speech": "Recap: problem, event, broker, eventual consistency, failure, और आइडेम्पोटेंसी। ये बोलोगे, तो answer complete है। अगला कौनसा topic? Comment करो, और subscribe करो।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "event-driven"
+    }
+  ]
+}

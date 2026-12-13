@@ -160,7 +160,7 @@ export async function prepare(slug: string, silent: boolean): Promise<Timeline> 
     review: reel.review,
     captions: silent ? "Estimated storyboard captions; not aligned."
       : "Complete Roman Hinglish transcript; local Whisper forced alignment, grouped for readability. Caption ends may hold into existing gaps for reading; aligned starts are unchanged.",
-    soundtrack: reel.soundtrack === "ambient"
+    soundtrack: reel.soundtrack !== "none"
       ? "Original locally synthesized stereo music and transition SFX; ducked under narration."
       : "None",
     voiceAttribution: `Sarvam Bulbul v4 Flash, Shubh, local pitch-preserving ${reel.voice.speed}x tempo; https://docs.sarvam.ai/api/getting-started/commercial-licensing`,

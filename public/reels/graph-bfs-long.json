@@ -1,0 +1,884 @@
+{
+  "slug": "graph-bfs-long",
+  "title": "BFS for Beginners and Rotting Oranges",
+  "topic": "DSA graph series, part 2 (long): BFS by hand, its code line by line, then Rotting Oranges",
+  "audience": "Beginners learning DSA graphs for coding interviews",
+  "takeaway": "BFS = a queue plus visited, level by level; levels are shortest distances; Rotting Oranges is multi-source BFS, one level per minute.",
+  "format": "long",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5,
+    "language": "en-IN"
+  },
+  "sources": [
+    {
+      "title": "Meta Research: Three and a half degrees of separation (4 Feb 2016)",
+      "url": "https://research.facebook.com/blog/2016/2/three-and-a-half-degrees-of-separation/",
+      "supports": "Facebook users are connected by an average of 3.57 degrees of separation (1.59 billion people)."
+    },
+    {
+      "title": "LeetCode 994: Rotting Oranges",
+      "url": "https://leetcode.com/problems/rotting-oranges/",
+      "supports": "0 empty, 1 fresh, 2 rotten; fresh oranges 4-directionally adjacent to rotten ones rot each minute; return minimum minutes or -1. Example 1 returns 4, Example 2 returns -1."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "BFS for Beginners: Code It Line by Line + Rotting Oranges 🍊 | DSA Graph Series",
+    "instagramCaption": "YouTube only. BFS for beginners, then LeetCode 994 Rotting Oranges line by line.",
+    "hashtags": [
+      "#DSA",
+      "#BFS",
+      "#Graphs",
+      "#LeetCode"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "BFS",
+      "title": "Bfs",
+      "caption": "In 2016, Meta measured that Facebook users are, on average, just 3.57 people apart. How many steps away is someone? That's exactly what BFS finds.",
+      "captionSegments": [
+        {
+          "caption": "In 2016, Meta measured that Facebook users are, on average, just 3.57 people apart.",
+          "speech": "In twenty sixteen, Meta measured that Facebook users are, on average, just three point five seven people apart."
+        },
+        {
+          "caption": "How many steps away is someone? That's exactly what BFS finds.",
+          "speech": "How many steps away is someone? That's exactly what B F S finds."
+        }
+      ],
+      "speech": "In twenty sixteen, Meta measured that Facebook users are, on average, just three point five seven people apart. How many steps away is someone? That's exactly what B F S finds.",
+      "seconds": 7.7,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "promise",
+      "chapter": "THIS VIDEO",
+      "title": "This Video",
+      "caption": "This is part 2 of the DSA Graph Series. We'll go slow. By the end, you'll write BFS yourself, and solve Rotting Oranges.",
+      "captionSegments": [
+        {
+          "caption": "This is part 2 of the DSA Graph Series. We'll go slow.",
+          "speech": "This is part two of the D S A Graph Series. We'll go slow."
+        },
+        {
+          "caption": "By the end, you'll write BFS yourself, and solve Rotting Oranges.",
+          "speech": "By the end, you'll write B F S yourself, and solve Rotting Oranges."
+        }
+      ],
+      "speech": "This is part two of the D S A Graph Series. We'll go slow. By the end, you'll write B F S yourself, and solve Rotting Oranges.",
+      "seconds": 7.1,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "recap",
+      "chapter": "RECAP",
+      "title": "Recap",
+      "caption": "First, a quick recap. A graph is nodes connected by edges. Two connected nodes are neighbours. In our graph, A's neighbours are B and C, and E's only neighbour is D.",
+      "captionSegments": [
+        {
+          "caption": "First, a quick recap. A graph is nodes connected by edges.",
+          "speech": "First, a quick recap. A graph is nodes connected by edges."
+        },
+        {
+          "caption": "Two connected nodes are neighbours.",
+          "speech": "Two connected nodes are neighbours."
+        },
+        {
+          "caption": "In our graph, A's neighbours are B and C, and E's only neighbour is D.",
+          "speech": "In our graph, A's neighbours are B and C, and E's only neighbour is D."
+        }
+      ],
+      "speech": "First, a quick recap. A graph is nodes connected by edges. Two connected nodes are neighbours. In our graph, A's neighbours are B and C, and E's only neighbour is D.",
+      "seconds": 9.4,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "idea1",
+      "chapter": "THE IDEA",
+      "title": "The Idea",
+      "caption": "BFS means Breadth First Search. Like ripples in water, it spreads ring by ring. First everyone one step away, then two steps, then three.",
+      "captionSegments": [
+        {
+          "caption": "BFS means Breadth First Search.",
+          "speech": "B F S means Breadth First Search."
+        },
+        {
+          "caption": "Like ripples in water, it spreads ring by ring.",
+          "speech": "Like ripples in water, it spreads ring by ring."
+        },
+        {
+          "caption": "First everyone one step away, then two steps, then three.",
+          "speech": "First everyone one step away, then two steps, then three."
+        }
+      ],
+      "speech": "B F S means Breadth First Search. Like ripples in water, it spreads ring by ring. First everyone one step away, then two steps, then three.",
+      "seconds": 7.4,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "idea2",
+      "chapter": "LEVEL BY LEVEL",
+      "title": "Level By Level",
+      "caption": "From A: A is level zero. B and C are level one. D is level two. And E is level three.",
+      "captionSegments": [
+        {
+          "caption": "From A: A is level zero. B and C are level one. D is level two.",
+          "speech": "From A: A is level zero. B and C are level one. D is level two."
+        },
+        {
+          "caption": "And E is level three.",
+          "speech": "And E is level three."
+        }
+      ],
+      "speech": "From A: A is level zero. B and C are level one. D is level two. And E is level three.",
+      "seconds": 6.5,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "queue",
+      "chapter": "THE QUEUE",
+      "title": "The Queue",
+      "caption": "To visit nodes in this order, we use a queue. Like the line at a ticket counter: join at the back, leave from the front. First in, first out.",
+      "captionSegments": [
+        {
+          "caption": "To visit nodes in this order, we use a queue.",
+          "speech": "To visit nodes in this order, we use a queue."
+        },
+        {
+          "caption": "Like the line at a ticket counter: join at the back, leave from the front.",
+          "speech": "Like the line at a ticket counter: join at the back, leave from the front."
+        },
+        {
+          "caption": "First in, first out.",
+          "speech": "First in, first out."
+        }
+      ],
+      "speech": "To visit nodes in this order, we use a queue. Like the line at a ticket counter: join at the back, leave from the front. First in, first out.",
+      "seconds": 8.8,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "hand1",
+      "chapter": "BY HAND",
+      "title": "By Hand",
+      "caption": "Let's run it by hand. Put A in the queue. Take A out, and add its neighbours, B and C. The queue is now B, C.",
+      "captionSegments": [
+        {
+          "caption": "Let's run it by hand. Put A in the queue.",
+          "speech": "Let's run it by hand. Put A in the queue."
+        },
+        {
+          "caption": "Take A out, and add its neighbours, B and C.",
+          "speech": "Take A out, and add its neighbours, B and C."
+        },
+        {
+          "caption": "The queue is now B, C.",
+          "speech": "The queue is now B, C."
+        }
+      ],
+      "speech": "Let's run it by hand. Put A in the queue. Take A out, and add its neighbours, B and C. The queue is now B, C.",
+      "seconds": 7.9,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "hand2",
+      "chapter": "A PROBLEM",
+      "title": "A Problem",
+      "caption": "Take B out. Its neighbours are A, C, and D, three of them. But A is done, and C is already waiting. If we add them again, we repeat work, or even loop forever.",
+      "captionSegments": [
+        {
+          "caption": "Take B out. Its neighbours are A, C, and D, three of them.",
+          "speech": "Take B out. Its neighbours are A, C, and D, three of them."
+        },
+        {
+          "caption": "But A is done, and C is already waiting.",
+          "speech": "But A is done, and C is already waiting."
+        },
+        {
+          "caption": "If we add them again, we repeat work, or even loop forever.",
+          "speech": "If we add them again, we repeat work, or even loop forever."
+        }
+      ],
+      "speech": "Take B out. Its neighbours are A, C, and D, three of them. But A is done, and C is already waiting. If we add them again, we repeat work, or even loop forever.",
+      "seconds": 10.3,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "hand3",
+      "chapter": "VISITED",
+      "title": "Visited",
+      "caption": "So we keep a visited set. Mark a node the moment it joins the queue, and skip anything already visited. From B, only D is new. The queue is now C, D.",
+      "captionSegments": [
+        {
+          "caption": "So we keep a visited set.",
+          "speech": "So we keep a visited set."
+        },
+        {
+          "caption": "Mark a node the moment it joins the queue, and skip anything already visited.",
+          "speech": "Mark a node the moment it joins the queue, and skip anything already visited."
+        },
+        {
+          "caption": "From B, only D is new. The queue is now C, D.",
+          "speech": "From B, only D is new. The queue is now C, D."
+        }
+      ],
+      "speech": "So we keep a visited set. Mark a node the moment it joins the queue, and skip anything already visited. From B, only D is new. The queue is now C, D.",
+      "seconds": 9.7,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "hand4",
+      "chapter": "DONE",
+      "title": "Done",
+      "caption": "Take C out. Nothing new. Take D out. E is new, so add it. Take E out. The queue is empty, so we stop. The order: A, B, C, D, E. Level by level.",
+      "captionSegments": [
+        {
+          "caption": "Take C out. Nothing new. Take D out. E is new, so add it.",
+          "speech": "Take C out. Nothing new. Take D out. E is new, so add it."
+        },
+        {
+          "caption": "Take E out. The queue is empty, so we stop.",
+          "speech": "Take E out. The queue is empty, so we stop."
+        },
+        {
+          "caption": "The order: A, B, C, D, E. Level by level.",
+          "speech": "The order: A, B, C, D, E. Level by level."
+        }
+      ],
+      "speech": "Take C out. Nothing new. Take D out. E is new, so add it. Take E out. The queue is empty, so we stop. The order: A, B, C, D, E. Level by level.",
+      "seconds": 10.3,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "loop",
+      "chapter": "THE LOOP",
+      "title": "The Loop",
+      "caption": "So BFS repeats three steps. Take a node from the front. Look at its neighbours. Mark the new ones as visited, and add them to the back.",
+      "captionSegments": [
+        {
+          "caption": "So BFS repeats three steps. Take a node from the front.",
+          "speech": "So B F S repeats three steps. Take a node from the front."
+        },
+        {
+          "caption": "Look at its neighbours.",
+          "speech": "Look at its neighbours."
+        },
+        {
+          "caption": "Mark the new ones as visited, and add them to the back.",
+          "speech": "Mark the new ones as visited, and add them to the back."
+        }
+      ],
+      "speech": "So B F S repeats three steps. Take a node from the front. Look at its neighbours. Mark the new ones as visited, and add them to the back.",
+      "seconds": 8.2,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "code1",
+      "chapter": "THE CODE",
+      "title": "The Code",
+      "caption": "Now the code, one line at a time. The graph is a dictionary: each node maps to a list of its neighbours. And we import deque, Python's fast queue.",
+      "captionSegments": [
+        {
+          "caption": "Now the code, one line at a time.",
+          "speech": "Now the code, one line at a time."
+        },
+        {
+          "caption": "The graph is a dictionary: each node maps to a list of its neighbours.",
+          "speech": "The graph is a dictionary: each node maps to a list of its neighbours."
+        },
+        {
+          "caption": "And we import deque, Python's fast queue.",
+          "speech": "And we import deck, Python's fast queue."
+        }
+      ],
+      "speech": "Now the code, one line at a time. The graph is a dictionary: each node maps to a list of its neighbours. And we import deck, Python's fast queue.",
+      "seconds": 8.8,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "code2",
+      "chapter": "SETUP",
+      "title": "Setup",
+      "caption": "Inside our function, the visited set starts with the start node. The queue starts with it too. Just like by hand.",
+      "captionSegments": [
+        {
+          "caption": "Inside our function, the visited set starts with the start node.",
+          "speech": "Inside our function, the visited set starts with the start node."
+        },
+        {
+          "caption": "The queue starts with it too. Just like by hand.",
+          "speech": "The queue starts with it too. Just like by hand."
+        }
+      ],
+      "speech": "Inside our function, the visited set starts with the start node. The queue starts with it too. Just like by hand.",
+      "seconds": 6.5,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "code3",
+      "chapter": "THE WHILE LOOP",
+      "title": "The While Loop",
+      "caption": "While the queue isn't empty, pop left takes the node at the front, and we visit it. Then we loop over its neighbours.",
+      "captionSegments": [
+        {
+          "caption": "While the queue isn't empty, pop left takes the node at the front, and we visit it.",
+          "speech": "While the queue isn't empty, pop left takes the node at the front, and we visit it."
+        },
+        {
+          "caption": "Then we loop over its neighbours.",
+          "speech": "Then we loop over its neighbours."
+        }
+      ],
+      "speech": "While the queue isn't empty, pop left takes the node at the front, and we visit it. Then we loop over its neighbours.",
+      "seconds": 7.1,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "code4",
+      "chapter": "MARK AND ADD",
+      "title": "Mark And Add",
+      "caption": "If a neighbour isn't visited, add it to visited, and append it to the queue. That's it. Eleven lines, and you've written BFS.",
+      "captionSegments": [
+        {
+          "caption": "If a neighbour isn't visited, add it to visited, and append it to the queue.",
+          "speech": "If a neighbour isn't visited, add it to visited, and append it to the queue."
+        },
+        {
+          "caption": "That's it. Eleven lines, and you've written BFS.",
+          "speech": "That's it. Eleven lines, and you've written B F S."
+        }
+      ],
+      "speech": "If a neighbour isn't visited, add it to visited, and append it to the queue. That's it. Eleven lines, and you've written B F S.",
+      "seconds": 7.1,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "code5",
+      "chapter": "A COMMON MISTAKE",
+      "title": "A Common Mistake",
+      "caption": "One common mistake. Mark visited when a node joins the queue, not when it leaves. Otherwise, C gets added twice.",
+      "captionSegments": [
+        {
+          "caption": "One common mistake.",
+          "speech": "One common mistake."
+        },
+        {
+          "caption": "Mark visited when a node joins the queue, not when it leaves.",
+          "speech": "Mark visited when a node joins the queue, not when it leaves."
+        },
+        {
+          "caption": "Otherwise, C gets added twice.",
+          "speech": "Otherwise, C gets added twice."
+        }
+      ],
+      "speech": "One common mistake. Mark visited when a node joins the queue, not when it leaves. Otherwise, C gets added twice.",
+      "seconds": 6.2,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "dist",
+      "chapter": "SHORTEST PATH",
+      "title": "Shortest Path",
+      "caption": "Now the real power. The level where BFS first reaches a node is its distance from the start. So when every edge counts the same, BFS gives the shortest path. Minimum steps? Think BFS.",
+      "captionSegments": [
+        {
+          "caption": "Now the real power.",
+          "speech": "Now the real power."
+        },
+        {
+          "caption": "The level where BFS first reaches a node is its distance from the start.",
+          "speech": "The level where B F S first reaches a node is its distance from the start."
+        },
+        {
+          "caption": "So when every edge counts the same, BFS gives the shortest path.",
+          "speech": "So when every edge counts the same, B F S gives the shortest path."
+        },
+        {
+          "caption": "Minimum steps? Think BFS.",
+          "speech": "Minimum steps? Think B F S."
+        }
+      ],
+      "speech": "Now the real power. The level where B F S first reaches a node is its distance from the start. So when every edge counts the same, B F S gives the shortest path. Minimum steps? Think B F S.",
+      "seconds": 10.3,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "level",
+      "chapter": "ONE LEVEL AT A TIME",
+      "title": "One Level At A Time",
+      "caption": "One more line to remember. Before a round, take the queue's length. Pop exactly that many, and you've finished one whole level. Anything added now belongs to the next level.",
+      "captionSegments": [
+        {
+          "caption": "One more line to remember.",
+          "speech": "One more line to remember."
+        },
+        {
+          "caption": "Before a round, take the queue's length.",
+          "speech": "Before a round, take the queue's length."
+        },
+        {
+          "caption": "Pop exactly that many, and you've finished one whole level.",
+          "speech": "Pop exactly that many, and you've finished one whole level."
+        },
+        {
+          "caption": "Anything added now belongs to the next level.",
+          "speech": "Anything added now belongs to the next level."
+        }
+      ],
+      "speech": "One more line to remember. Before a round, take the queue's length. Pop exactly that many, and you've finished one whole level. Anything added now belongs to the next level.",
+      "seconds": 9.1,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "q1",
+      "chapter": "INTERVIEW QUESTION",
+      "title": "Interview Question",
+      "caption": "Now an interview question. LeetCode 994, Rotting Oranges. In a grid, zero is empty, one is a fresh orange, and two is a rotten orange.",
+      "captionSegments": [
+        {
+          "caption": "Now an interview question. LeetCode 994, Rotting Oranges.",
+          "speech": "Now an interview question. Leat code nine nine four, Rotting Oranges."
+        },
+        {
+          "caption": "In a grid, zero is empty, one is a fresh orange, and two is a rotten orange.",
+          "speech": "In a grid, zero is empty, one is a fresh orange, and two is a rotten orange."
+        }
+      ],
+      "speech": "Now an interview question. Leat code nine nine four, Rotting Oranges. In a grid, zero is empty, one is a fresh orange, and two is a rotten orange.",
+      "seconds": 7.7,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "q2",
+      "chapter": "THE RULE",
+      "title": "The Rule",
+      "caption": "Every minute, a rotten orange rots its fresh neighbours: up, down, left, and right. How many minutes until nothing is fresh? If some orange can never rot, return minus one.",
+      "captionSegments": [
+        {
+          "caption": "Every minute, a rotten orange rots its fresh neighbours: up, down, left, and right.",
+          "speech": "Every minute, a rotten orange rots its fresh neighbours: up, down, left, and right."
+        },
+        {
+          "caption": "How many minutes until nothing is fresh?",
+          "speech": "How many minutes until nothing is fresh?"
+        },
+        {
+          "caption": "If some orange can never rot, return minus one.",
+          "speech": "If some orange can never rot, return minus one."
+        }
+      ],
+      "speech": "Every minute, a rotten orange rots its fresh neighbours: up, down, left, and right. How many minutes until nothing is fresh? If some orange can never rot, return minus one.",
+      "seconds": 9.1,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "sim1",
+      "chapter": "BY HAND",
+      "title": "By Hand",
+      "caption": "Let's simulate example one. One rotten orange, six fresh. Minute one, it rots the oranges to its right and below. Four fresh left.",
+      "captionSegments": [
+        {
+          "caption": "Let's simulate example one. One rotten orange, six fresh.",
+          "speech": "Let's simulate example one. One rotten orange, six fresh."
+        },
+        {
+          "caption": "Minute one, it rots the oranges to its right and below.",
+          "speech": "Minute one, it rots the oranges to its right and below."
+        },
+        {
+          "caption": "Four fresh left.",
+          "speech": "Four fresh left."
+        }
+      ],
+      "speech": "Let's simulate example one. One rotten orange, six fresh. Minute one, it rots the oranges to its right and below. Four fresh left.",
+      "seconds": 7.1,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "sim2",
+      "chapter": "MINUTES 2 TO 4",
+      "title": "Minutes 2 To 4",
+      "caption": "In minute two, those two rot the top right and the centre. Two left. In minute three, the bottom middle. In minute four, the last one. The answer is four.",
+      "captionSegments": [
+        {
+          "caption": "In minute two, those two rot the top right and the centre.",
+          "speech": "In minute two, those two rot the top right and the centre."
+        },
+        {
+          "caption": "Two left. In minute three, the bottom middle.",
+          "speech": "Two left. In minute three, the bottom middle."
+        },
+        {
+          "caption": "In minute four, the last one. The answer is four.",
+          "speech": "In minute four, the last one. The answer is four."
+        }
+      ],
+      "speech": "In minute two, those two rot the top right and the centre. Two left. In minute three, the bottom middle. In minute four, the last one. The answer is four.",
+      "seconds": 9.1,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "sim3",
+      "chapter": "MINUS ONE",
+      "title": "Minus One",
+      "caption": "In example two, one orange has empty cells all around it. The rot never reaches it, so the answer is minus one.",
+      "captionSegments": [
+        {
+          "caption": "In example two, one orange has empty cells all around it.",
+          "speech": "In example two, one orange has empty cells all around it."
+        },
+        {
+          "caption": "The rot never reaches it, so the answer is minus one.",
+          "speech": "The rot never reaches it, so the answer is minus one."
+        }
+      ],
+      "speech": "In example two, one orange has empty cells all around it. The rot never reaches it, so the answer is minus one.",
+      "seconds": 6.8,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "link",
+      "chapter": "MULTI-SOURCE BFS",
+      "title": "Multi-Source Bfs",
+      "caption": "See it? Every cell is a node, and each minute is one BFS level. One twist: all rotten oranges spread at the same time, so we put all of them in the queue at the start. That's multi-source BFS.",
+      "captionSegments": [
+        {
+          "caption": "See it? Every cell is a node, and each minute is one BFS level.",
+          "speech": "See it? Every cell is a node, and each minute is one B F S level."
+        },
+        {
+          "caption": "One twist: all rotten oranges spread at the same time,",
+          "speech": "One twist: all rotten oranges spread at the same time,"
+        },
+        {
+          "caption": "so we put all of them in the queue at the start.",
+          "speech": "so we put all of them in the queue at the start."
+        },
+        {
+          "caption": "That's multi-source BFS.",
+          "speech": "That's multi-source B F S."
+        }
+      ],
+      "speech": "See it? Every cell is a node, and each minute is one B F S level. One twist: all rotten oranges spread at the same time, so we put all of them in the queue at the start. That's multi-source B F S.",
+      "seconds": 11.8,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "oc1",
+      "chapter": "THE SOLUTION",
+      "title": "The Solution",
+      "caption": "Now the code, line by line. m and n are the rows and columns. Then an empty queue, and a fresh counter at zero.",
+      "captionSegments": [
+        {
+          "caption": "Now the code, line by line. m and n are the rows and columns.",
+          "speech": "Now the code, line by line. M and N are the rows and columns."
+        },
+        {
+          "caption": "Then an empty queue, and a fresh counter at zero.",
+          "speech": "Then an empty queue, and a fresh counter at zero."
+        }
+      ],
+      "speech": "Now the code, line by line. M and N are the rows and columns. Then an empty queue, and a fresh counter at zero.",
+      "seconds": 7.4,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "oc2",
+      "chapter": "THE SCAN",
+      "title": "The Scan",
+      "caption": "Scan every cell. Rotten? Add its row and column to the queue. Fresh? Add one to fresh. In our example, the queue has one orange, and fresh is six.",
+      "captionSegments": [
+        {
+          "caption": "Scan every cell. Rotten? Add its row and column to the queue.",
+          "speech": "Scan every cell. Rotten? Add its row and column to the queue."
+        },
+        {
+          "caption": "Fresh? Add one to fresh.",
+          "speech": "Fresh? Add one to fresh."
+        },
+        {
+          "caption": "In our example, the queue has one orange, and fresh is six.",
+          "speech": "In our example, the queue has one orange, and fresh is six."
+        }
+      ],
+      "speech": "Scan every cell. Rotten? Add its row and column to the queue. Fresh? Add one to fresh. In our example, the queue has one orange, and fresh is six.",
+      "seconds": 8.8,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "oc3",
+      "chapter": "ONE MINUTE",
+      "title": "One Minute",
+      "caption": "The minutes counter starts at zero. While the queue isn't empty and fresh is above zero, we run a round. Then, our level line: for underscore in range of length of q. One round is one minute.",
+      "captionSegments": [
+        {
+          "caption": "The minutes counter starts at zero.",
+          "speech": "The minutes counter starts at zero."
+        },
+        {
+          "caption": "While the queue isn't empty and fresh is above zero, we run a round.",
+          "speech": "While the queue isn't empty and fresh is above zero, we run a round."
+        },
+        {
+          "caption": "Then, our level line: for underscore in range of length of q.",
+          "speech": "Then, our level line: for underscore in range of length of Q."
+        },
+        {
+          "caption": "One round is one minute.",
+          "speech": "One round is one minute."
+        }
+      ],
+      "speech": "The minutes counter starts at zero. While the queue isn't empty and fresh is above zero, we run a round. Then, our level line: for underscore in range of length of Q. One round is one minute.",
+      "seconds": 11.2,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "oc4",
+      "chapter": "FOUR DIRECTIONS",
+      "title": "Four Directions",
+      "caption": "Pop an orange: row r, column c. Then four directions: down, up, right, and left. Add each one to get the new row, nr, and the new column, nc.",
+      "captionSegments": [
+        {
+          "caption": "Pop an orange: row r, column c.",
+          "speech": "Pop an orange: row R, column C."
+        },
+        {
+          "caption": "Then four directions: down, up, right, and left.",
+          "speech": "Then four directions: down, up, right, and left."
+        },
+        {
+          "caption": "Add each one to get the new row, nr, and the new column, nc.",
+          "speech": "Add each one to get the new row, N R, and the new column, N C."
+        }
+      ],
+      "speech": "Pop an orange: row R, column C. Then four directions: down, up, right, and left. Add each one to get the new row, N R, and the new column, N C.",
+      "seconds": 8.8,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "oc5",
+      "chapter": "ROT IT",
+      "title": "Rot It",
+      "caption": "If the new cell is inside the grid, and it's fresh, rot it. Set it to two, subtract one from fresh, and append it to the queue.",
+      "captionSegments": [
+        {
+          "caption": "If the new cell is inside the grid, and it's fresh, rot it.",
+          "speech": "If the new cell is inside the grid, and it's fresh, rot it."
+        },
+        {
+          "caption": "Set it to two, subtract one from fresh, and append it to the queue.",
+          "speech": "Set it to two, subtract one from fresh, and append it to the queue."
+        }
+      ],
+      "speech": "If the new cell is inside the grid, and it's fresh, rot it. Set it to two, subtract one from fresh, and append it to the queue.",
+      "seconds": 8.2,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "oc6",
+      "chapter": "RETURN",
+      "title": "Return",
+      "caption": "Setting the cell to two is our visited mark, so no visited set is needed. After each round, add one to minutes. At the end, return minutes if fresh is zero, else minus one.",
+      "captionSegments": [
+        {
+          "caption": "Setting the cell to two is our visited mark, so no visited set is needed.",
+          "speech": "Setting the cell to two is our visited mark, so no visited set is needed."
+        },
+        {
+          "caption": "After each round, add one to minutes.",
+          "speech": "After each round, add one to minutes."
+        },
+        {
+          "caption": "At the end, return minutes if fresh is zero, else minus one.",
+          "speech": "At the end, return minutes if fresh is zero, else minus one."
+        }
+      ],
+      "speech": "Setting the cell to two is our visited mark, so no visited set is needed. After each round, add one to minutes. At the end, return minutes if fresh is zero, else minus one.",
+      "seconds": 10.3,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "dry1",
+      "chapter": "DRY RUN",
+      "title": "Dry Run",
+      "caption": "Dry run on example one. Round one, fresh goes from six to four. Round two, two. Round three, one. Round four, zero. And now, minutes is four.",
+      "captionSegments": [
+        {
+          "caption": "Dry run on example one. Round one, fresh goes from six to four.",
+          "speech": "Dry run on example one. Round one, fresh goes from six to four."
+        },
+        {
+          "caption": "Round two, two. Round three, one. Round four, zero. And now, minutes is four.",
+          "speech": "Round two, two. Round three, one. Round four, zero. And now, minutes is four."
+        }
+      ],
+      "speech": "Dry run on example one. Round one, fresh goes from six to four. Round two, two. Round three, one. Round four, zero. And now, minutes is four.",
+      "seconds": 8.2,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "dry2",
+      "chapter": "WHY BOTH CHECKS",
+      "title": "Why Both Checks",
+      "caption": "Now look. The queue still has one orange. Without the fresh check, the loop runs again and returns five. Wrong. With it, we stop at four.",
+      "captionSegments": [
+        {
+          "caption": "Now look. The queue still has one orange.",
+          "speech": "Now look. The queue still has one orange."
+        },
+        {
+          "caption": "Without the fresh check, the loop runs again and returns five.",
+          "speech": "Without the fresh check, the loop runs again and returns five."
+        },
+        {
+          "caption": "Wrong. With it, we stop at four.",
+          "speech": "Wrong. With it, we stop at four."
+        }
+      ],
+      "speech": "Now look. The queue still has one orange. Without the fresh check, the loop runs again and returns five. Wrong. With it, we stop at four.",
+      "seconds": 7.9,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "dry3",
+      "chapter": "EXAMPLE 2",
+      "title": "Example 2",
+      "caption": "On example two, the queue runs out with one fresh orange left, so we return minus one.",
+      "captionSegments": [
+        {
+          "caption": "On example two, the queue runs out with one fresh orange left, so we return minus one.",
+          "speech": "On example two, the queue runs out with one fresh orange left, so we return minus one."
+        }
+      ],
+      "speech": "On example two, the queue runs out with one fresh orange left, so we return minus one.",
+      "seconds": 5.3,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "cx",
+      "chapter": "COMPLEXITY",
+      "title": "Complexity",
+      "caption": "Each cell joins the queue at most once, so time and space are both O(m × n).",
+      "captionSegments": [
+        {
+          "caption": "Each cell joins the queue at most once, so time and space are both O(m × n).",
+          "speech": "Each cell joins the queue at most once, so time and space are both O of M into N."
+        }
+      ],
+      "speech": "Each cell joins the queue at most once, so time and space are both O of M into N.",
+      "seconds": 5.3,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "tpl",
+      "chapter": "THE TEMPLATE",
+      "title": "The Template",
+      "caption": "The template: put the starts in the queue, marked visited. Pop the front, check the neighbours, mark and append the new ones. Only three things change: what a node is, who its neighbours are, and what you count.",
+      "captionSegments": [
+        {
+          "caption": "The template: put the starts in the queue, marked visited.",
+          "speech": "The template: put the starts in the queue, marked visited."
+        },
+        {
+          "caption": "Pop the front, check the neighbours, mark and append the new ones.",
+          "speech": "Pop the front, check the neighbours, mark and append the new ones."
+        },
+        {
+          "caption": "Only three things change: what a node is, who its neighbours are, and what you count.",
+          "speech": "Only three things change: what a node is, who its neighbours are, and what you count."
+        }
+      ],
+      "speech": "The template: put the starts in the queue, marked visited. Pop the front, check the neighbours, mark and append the new ones. Only three things change: what a node is, who its neighbours are, and what you count.",
+      "seconds": 11.5,
+      "pauseAfter": 0.75,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "prac",
+      "chapter": "PRACTICE",
+      "title": "Practice",
+      "caption": "Practice with the same template. 01 Matrix, LeetCode 542. Shortest Path in Binary Matrix, LeetCode 1091. And Number of Islands, LeetCode 200.",
+      "captionSegments": [
+        {
+          "caption": "Practice with the same template. 01 Matrix, LeetCode 542.",
+          "speech": "Practice with the same template. zero one matrix, Leat code five four two."
+        },
+        {
+          "caption": "Shortest Path in Binary Matrix, LeetCode 1091.",
+          "speech": "Shortest Path in Binary Matrix, Leat code ten ninety one."
+        },
+        {
+          "caption": "And Number of Islands, LeetCode 200.",
+          "speech": "And Number of Islands, Leat code two hundred."
+        }
+      ],
+      "speech": "Practice with the same template. zero one matrix, Leat code five four two. Shortest Path in Binary Matrix, Leat code ten ninety one. And Number of Islands, Leat code two hundred.",
+      "seconds": 6.8,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    },
+    {
+      "id": "cta",
+      "chapter": "NEXT: DFS",
+      "title": "Next: Dfs",
+      "caption": "Next part: DFS, which goes deep instead of wide. Subscribe, so you don't miss it.",
+      "captionSegments": [
+        {
+          "caption": "Next part: DFS, which goes deep instead of wide.",
+          "speech": "Next part: D F S, which goes deep instead of wide."
+        },
+        {
+          "caption": "Subscribe, so you don't miss it.",
+          "speech": "Subscribe, so you don't miss it."
+        }
+      ],
+      "speech": "Next part: D F S, which goes deep instead of wide. Subscribe, so you don't miss it.",
+      "seconds": 4.7,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs-long"
+    }
+  ]
+}

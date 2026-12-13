@@ -1,0 +1,369 @@
+{
+  "slug": "gsap-skills",
+  "title": "Claude built a portfolio from GitHub with GSAP's official skill",
+  "topic": "GSAP's official Claude skills: what they are, why they help, install, and a portfolio demo",
+  "audience": "Hinglish-speaking developers who build websites with AI tools",
+  "takeaway": "Give the AI the library's official skill and it writes code the way the library's team would: GSAP skills turn one prompt into an animated portfolio.",
+  "format": "short",
+  "soundtrack": "pulse",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "greensock/gsap-skills (GitHub)",
+      "url": "https://github.com/greensock/gsap-skills",
+      "supports": "Official GSAP skills for AI agents, 8 skills, MIT, install via npx skills add or the Claude Code plugin marketplace; 19,837 stars on 12 Dec 2026."
+    },
+    {
+      "title": "greensock/GSAP (GitHub)",
+      "url": "https://github.com/greensock/GSAP",
+      "supports": "GSAP animation library; 32,149 stars on 12 Dec 2026."
+    },
+    {
+      "title": "GSAP home page",
+      "url": "https://gsap.com/",
+      "supports": "GSAP is now free for everyone, thanks to Webflow's support, including the former Club plugins such as SplitText and MorphSVG."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Claude Built My Portfolio From GitHub (GSAP Skill) #shorts",
+    "instagramCaption": "Claude read a GitHub profile and built this animated portfolio, using GSAP's official skill. Comment ANIMATE for the skill, the prompt and the full code.",
+    "hashtags": [
+      "#claudeai",
+      "#claudecode",
+      "#gsap",
+      "#webdevelopment",
+      "#portfolio"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "GitHub to portfolio, one skill",
+      "caption": "Yeh portfolio dekho. Claude ne GitHub padh ke khud banaya. Ek skill ke saath.",
+      "captionSegments": [
+        {
+          "caption": "Yeh portfolio dekho.",
+          "speech": "यह portfolio देखो।"
+        },
+        {
+          "caption": "Claude ne GitHub padh ke khud banaya. Ek skill ke saath.",
+          "speech": "Claude ने गिटहब पढ़ के खुद बनाया। एक skill के साथ।"
+        }
+      ],
+      "speech": "यह portfolio देखो। Claude ने गिटहब पढ़ के खुद बनाया। एक skill के साथ।",
+      "seconds": 3.5,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "wow",
+      "chapter": "WOW",
+      "title": "Particles, stacked cards, live graphs",
+      "caption": "Naam particles se banta hai. Scroll karo, to projects ek ek karke stack hote hain. Har graph khud fill hota hai.",
+      "captionSegments": [
+        {
+          "caption": "Naam particles se banta hai.",
+          "speech": "नाम particles से बनता है।"
+        },
+        {
+          "caption": "Scroll karo, to projects ek ek karke stack hote hain.",
+          "speech": "Scroll करो, तो projects एक एक करके stack होते हैं।"
+        },
+        {
+          "caption": "Har graph khud fill hota hai.",
+          "speech": "हर graph खुद fill होता है।"
+        }
+      ],
+      "speech": "नाम particles से बनता है। Scroll करो, तो projects एक एक करके stack होते हैं। हर graph खुद fill होता है।",
+      "seconds": 5.1,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "gsap",
+      "chapter": "STORY",
+      "title": "From the GSAP team",
+      "caption": "Yeh skill aayi hai GSAP ki team se. GSAP, web animations ki ek badi library, GitHub pe 32,000 se zyada stars.",
+      "captionSegments": [
+        {
+          "caption": "Yeh skill aayi hai GSAP ki team se.",
+          "speech": "यह skill आई है जी सैप की team से।"
+        },
+        {
+          "caption": "GSAP, web animations ki ek badi library, GitHub pe 32,000 se zyada stars.",
+          "speech": "जी सैप, web animations की एक बड़ी library, गिटहब पे thirty-two thousand से ज़्यादा stars।"
+        }
+      ],
+      "speech": "यह skill आई है जी सैप की team से। जी सैप, web animations की एक बड़ी library, गिटहब पे thirty-two thousand से ज़्यादा stars।",
+      "seconds": 6.4,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "free",
+      "chapter": "STORY",
+      "title": "Paid plugins, now free",
+      "caption": "Pehle iske best plugins paid the. Phir Webflow ne GSAP khareeda, aur ab sab free hai. Commercial use bhi.",
+      "captionSegments": [
+        {
+          "caption": "Pehle iske best plugins paid the.",
+          "speech": "पहले इसके best plugins paid थे।"
+        },
+        {
+          "caption": "Phir Webflow ne GSAP khareeda, aur ab sab free hai. Commercial use bhi.",
+          "speech": "फिर Webflow ने जी सैप खरीदा, और अब सब free है। Commercial use भी।"
+        }
+      ],
+      "speech": "पहले इसके best plugins paid थे। फिर Webflow ने जी सैप खरीदा, और अब सब free है। Commercial use भी।",
+      "seconds": 5.2,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "official",
+      "chapter": "STORY",
+      "title": "Official skills for AI",
+      "caption": "Aur ab unki team ne AI ke liye official skills release ki. Almost 20,000 stars.",
+      "captionSegments": [
+        {
+          "caption": "Aur ab unki team ne AI ke liye official skills release ki.",
+          "speech": "और अब उनकी team ने AI के लिए official skills release कीं।"
+        },
+        {
+          "caption": "Almost 20,000 stars.",
+          "speech": "Almost twenty thousand stars।"
+        }
+      ],
+      "speech": "और अब उनकी team ने AI के लिए official skills release कीं। Almost twenty thousand stars।",
+      "seconds": 4.8,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "why",
+      "chapter": "WHY A SKILL",
+      "title": "AI can write outdated GSAP",
+      "caption": "Par Claude to pehle se GSAP likh leta hai, na? Haan, par AI purani docs se seekha hua code bhi likh sakta hai. Jaise paid plugin ka token, jo ab chahiye hi nahi. Ya width animate karna, jisse page atakta hai.",
+      "captionSegments": [
+        {
+          "caption": "Par Claude to pehle se GSAP likh leta hai, na?",
+          "speech": "पर Claude तो पहले से जी सैप लिख लेता है, ना?"
+        },
+        {
+          "caption": "Haan, par AI purani docs se seekha hua code bhi likh sakta hai.",
+          "speech": "हाँ, पर AI पुरानी docs से सीखा हुआ code भी लिख सकता है।"
+        },
+        {
+          "caption": "Jaise paid plugin ka token, jo ab chahiye hi nahi.",
+          "speech": "जैसे paid plugin का token, जो अब चाहिए ही नहीं।"
+        },
+        {
+          "caption": "Ya width animate karna, jisse page atakta hai.",
+          "speech": "या width animate करना, जिससे page अटकता है।"
+        }
+      ],
+      "speech": "पर Claude तो पहले से जी सैप लिख लेता है, ना? हाँ, पर AI पुरानी docs से सीखा हुआ code भी लिख सकता है। जैसे paid plugin का token, जो अब चाहिए ही नहीं। या width animate करना, जिससे page अटकता है।",
+      "seconds": 10.0,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "rules",
+      "chapter": "WHY A SKILL",
+      "title": "The GSAP team's own rules",
+      "caption": "Skill mein GSAP team ke apne rules hain. Transform use karo, 60 FPS. React mein cleanup. Aur jo log motion band rakhte hain, unke liye animation off.",
+      "captionSegments": [
+        {
+          "caption": "Skill mein GSAP team ke apne rules hain.",
+          "speech": "Skill में जी सैप team के अपने rules हैं।"
+        },
+        {
+          "caption": "Transform use karo, 60 FPS.",
+          "speech": "Transform use करो, sixty एफ पी एस।"
+        },
+        {
+          "caption": "React mein cleanup.",
+          "speech": "React में cleanup।"
+        },
+        {
+          "caption": "Aur jo log motion band rakhte hain, unke liye animation off.",
+          "speech": "और जो लोग motion बंद रखते हैं, उनके लिए animation off।"
+        }
+      ],
+      "speech": "Skill में जी सैप team के अपने rules हैं। Transform use करो, sixty एफ पी एस। React में cleanup। और जो लोग motion बंद रखते हैं, उनके लिए animation off।",
+      "seconds": 7.8,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "eight",
+      "chapter": "WHY A SKILL",
+      "title": "Eight skills",
+      "caption": "8 skills hain. Text letter by letter, scroll pe pin, SVG draw, sab.",
+      "captionSegments": [
+        {
+          "caption": "8 skills hain.",
+          "speech": "Eight skills हैं।"
+        },
+        {
+          "caption": "Text letter by letter, scroll pe pin, SVG draw, sab.",
+          "speech": "Text letter by letter, scroll पे pin, SVG draw, सब।"
+        }
+      ],
+      "speech": "Eight skills हैं। Text letter by letter, scroll पे pin, SVG draw, सब।",
+      "seconds": 4.1,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "install",
+      "chapter": "INSTALL",
+      "title": "One command",
+      "caption": "Install, ek command. npx skills add, greensock/gsap-skills. Claude Code, Cursor, Codex, sab mein chalta hai.",
+      "captionSegments": [
+        {
+          "caption": "Install, ek command.",
+          "speech": "Install, एक command।"
+        },
+        {
+          "caption": "npx skills add, greensock/gsap-skills.",
+          "speech": "एन पी एक्स skills add, greensock slash gsap skills।"
+        },
+        {
+          "caption": "Claude Code, Cursor, Codex, sab mein chalta hai.",
+          "speech": "Claude Code, Cursor, Codex, सब में चलता है।"
+        }
+      ],
+      "speech": "Install, एक command। एन पी एक्स skills add, greensock slash gsap skills। Claude Code, Cursor, Codex, सब में चलता है।",
+      "seconds": 6.9,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "plugin",
+      "chapter": "INSTALL",
+      "title": "Claude Code plugin",
+      "caption": "Claude Code mein plugin chahiye? Marketplace add karo, phir install.",
+      "captionSegments": [
+        {
+          "caption": "Claude Code mein plugin chahiye?",
+          "speech": "Claude Code में plugin चाहिए?"
+        },
+        {
+          "caption": "Marketplace add karo, phir install.",
+          "speech": "Marketplace add करो, फिर install।"
+        }
+      ],
+      "speech": "Claude Code में plugin चाहिए? Marketplace add करो, फिर install।",
+      "seconds": 2.9,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "magic",
+      "chapter": "DEMO",
+      "title": "One prompt",
+      "caption": "Ab asli magic. Maine Claude ko bas itna bola. Meri GitHub se portfolio banao. Top projects, stats, aur crazy animations.",
+      "captionSegments": [
+        {
+          "caption": "Ab asli magic.",
+          "speech": "अब असली magic।"
+        },
+        {
+          "caption": "Maine Claude ko bas itna bola.",
+          "speech": "मैंने Claude को बस इतना बोला।"
+        },
+        {
+          "caption": "Meri GitHub se portfolio banao. Top projects, stats, aur crazy animations.",
+          "speech": "मेरी गिटहब से portfolio बनाओ। Top projects, stats, और crazy animations।"
+        }
+      ],
+      "speech": "अब असली magic। मैंने Claude को बस इतना बोला। मेरी गिटहब से portfolio बनाओ। Top projects, stats, और crazy animations।",
+      "seconds": 5.9,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "how",
+      "chapter": "DEMO",
+      "title": "Pin, split, draw",
+      "caption": "Claude ne GitHub se repos aur stars uthaye. ScrollTrigger se sections pin kiye, SplitText se letters, aur DrawSVG se har project ka art.",
+      "captionSegments": [
+        {
+          "caption": "Claude ne GitHub se repos aur stars uthaye.",
+          "speech": "Claude ने गिटहब से repos और stars उठाए।"
+        },
+        {
+          "caption": "ScrollTrigger se sections pin kiye, SplitText se letters, aur DrawSVG se har project ka art.",
+          "speech": "ScrollTrigger से sections pin किए, SplitText से letters, और DrawSVG से हर project का art।"
+        }
+      ],
+      "speech": "Claude ने गिटहब से repos और stars उठाए। ScrollTrigger से sections pin किए, SplitText से letters, और DrawSVG से हर project का art।",
+      "seconds": 6.7,
+      "pauseAfter": 0.2,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "result",
+      "chapter": "DEMO",
+      "title": "The result",
+      "caption": "Result? Yeh. Ek prompt, aur poori site ready.",
+      "captionSegments": [
+        {
+          "caption": "Result? Yeh.",
+          "speech": "Result? यह।"
+        },
+        {
+          "caption": "Ek prompt, aur poori site ready.",
+          "speech": "एक prompt, और पूरी site ready।"
+        }
+      ],
+      "speech": "Result? यह। एक prompt, और पूरी site ready।",
+      "seconds": 2.7,
+      "pauseAfter": 3.5,
+      "visual": "gsap-demo"
+    },
+    {
+      "id": "cta",
+      "chapter": "CTA",
+      "title": "Comment ANIMATE",
+      "caption": "Rule simple hai. AI ko library ki official skill do, code library wale jaisa likhega. Comment karo ANIMATE. Skill ka link, prompt, aur is portfolio ka poora code, seedha tumhare DM mein. Bas apna GitHub username daalna.",
+      "captionSegments": [
+        {
+          "caption": "Rule simple hai.",
+          "speech": "Rule simple है।"
+        },
+        {
+          "caption": "AI ko library ki official skill do, code library wale jaisa likhega.",
+          "speech": "AI को library की official skill दो, code library वाले जैसा लिखेगा।"
+        },
+        {
+          "caption": "Comment karo ANIMATE.",
+          "speech": "Comment करो ANIMATE।"
+        },
+        {
+          "caption": "Skill ka link, prompt, aur is portfolio ka poora code, seedha tumhare DM mein.",
+          "speech": "Skill का link, prompt, और इस portfolio का पूरा code, सीधा तुम्हारे DM में।"
+        },
+        {
+          "caption": "Bas apna GitHub username daalna.",
+          "speech": "बस अपना गिटहब username डालना।"
+        }
+      ],
+      "speech": "Rule simple है। AI को library की official skill दो, code library वाले जैसा लिखेगा। Comment करो ANIMATE। Skill का link, prompt, और इस portfolio का पूरा code, सीधा तुम्हारे DM में। बस अपना गिटहब username डालना।",
+      "seconds": 9.3,
+      "pauseAfter": 0.4,
+      "visual": "gsap-demo"
+    }
+  ]
+}

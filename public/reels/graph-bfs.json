@@ -1,0 +1,368 @@
+{
+  "slug": "graph-bfs",
+  "title": "BFS and Rotting Oranges",
+  "topic": "DSA graph series, part 2: BFS, levels as distance, and Rotting Oranges with code",
+  "audience": "Hinglish-speaking developers restarting DSA for coding interviews",
+  "takeaway": "BFS visits nodes level by level with a queue and a visited set; levels are shortest distances; Rotting Oranges is multi-source BFS, one level per minute.",
+  "format": "explainer",
+  "soundtrack": "pulse",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Meta Research: Three and a half degrees of separation (4 Feb 2016)",
+      "url": "https://research.facebook.com/blog/2016/2/three-and-a-half-degrees-of-separation/",
+      "supports": "Facebook users are connected by an average of three and a half other people: 3.57 degrees of separation across 1.59 billion people."
+    },
+    {
+      "title": "LeetCode 994: Rotting Oranges",
+      "url": "https://leetcode.com/problems/rotting-oranges/",
+      "supports": "Grid of 0 empty, 1 fresh, 2 rotten; every minute fresh oranges 4-directionally adjacent to rotten ones rot; return minimum minutes or -1. Example 1 returns 4."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "BFS + Rotting Oranges, Code & Dry Run 🍊 | DSA Graph Series #shorts",
+    "instagramCaption": "DSA Graph Series, part 2: BFS level by level, then LeetCode 994 Rotting Oranges with code and a dry run.",
+    "hashtags": [
+      "#DSA",
+      "#BFS",
+      "#Graphs",
+      "#LeetCode",
+      "#shorts"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "3.57 people away",
+      "caption": "Facebook ne 2016 mein naapa: aap kisi bhi Facebook user se, average sirf 3.57 logon door ho. Graph mein ye kitne kadam door, nikalta hai BFS se.",
+      "captionSegments": [
+        {
+          "caption": "Facebook ne 2016 mein naapa:",
+          "speech": "Facebook ने twenty sixteen में नापा:"
+        },
+        {
+          "caption": "aap kisi bhi Facebook user se, average sirf 3.57 logon door ho.",
+          "speech": "आप किसी भी Facebook user से, average सिर्फ़ three point five seven लोगों दूर हो।"
+        },
+        {
+          "caption": "Graph mein ye kitne kadam door, nikalta hai BFS se.",
+          "speech": "Graph में ये कितने कदम दूर, निकलता है B F S से।"
+        }
+      ],
+      "speech": "Facebook ने twenty sixteen में नापा: आप किसी भी Facebook user से, average सिर्फ़ three point five seven लोगों दूर हो। Graph में ये कितने कदम दूर, निकलता है B F S से।",
+      "seconds": 8.0,
+      "pauseAfter": 0.3,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "series",
+      "chapter": "PART 2",
+      "title": "BFS today",
+      "caption": "DSA Graph Series, part 2. Pichhle video mein basics. Aaj BFS, aur uska pehla interview question.",
+      "captionSegments": [
+        {
+          "caption": "DSA Graph Series, part 2. Pichhle video mein basics.",
+          "speech": "D S A Graph Series, part two। पिछले video में basics।"
+        },
+        {
+          "caption": "Aaj BFS, aur uska pehla interview question.",
+          "speech": "आज B F S, और उसका पहला interview question।"
+        }
+      ],
+      "speech": "D S A Graph Series, part two। पिछले video में basics। आज B F S, और उसका पहला interview question।",
+      "seconds": 5.0,
+      "pauseAfter": 0.3,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "idea",
+      "chapter": "BFS",
+      "title": "Ring by ring",
+      "caption": "BFS matlab Breadth First Search. Paani mein pathar phenko, to lehrein ring by ring failti hain. BFS bhi aise chalta hai: pehle saare neighbours, phir unke neighbours.",
+      "captionSegments": [
+        {
+          "caption": "BFS matlab Breadth First Search.",
+          "speech": "B F S मतलब ब्रेड्थ फ़र्स्ट सर्च।"
+        },
+        {
+          "caption": "Paani mein pathar phenko, to lehrein ring by ring failti hain.",
+          "speech": "पानी में पत्थर फेंको, तो लहरें ring by ring फैलती हैं।"
+        },
+        {
+          "caption": "BFS bhi aise chalta hai: pehle saare neighbours, phir unke neighbours.",
+          "speech": "B F S भी ऐसे चलता है: पहले सारे neighbours, फिर उनके neighbours।"
+        }
+      ],
+      "speech": "B F S मतलब ब्रेड्थ फ़र्स्ट सर्च। पानी में पत्थर फेंको, तो लहरें ring by ring फैलती हैं। B F S भी ऐसे चलता है: पहले सारे neighbours, फिर उनके neighbours।",
+      "seconds": 8.0,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "queue",
+      "chapter": "QUEUE",
+      "title": "Queue and visited",
+      "caption": "Iske liye chahiye ek queue. Start node daalo. Ek nikalo, uske neighbours queue mein daalo, aur visited mark karo, taaki koi node do baar na aaye.",
+      "captionSegments": [
+        {
+          "caption": "Iske liye chahiye ek queue. Start node daalo.",
+          "speech": "इसके लिए चाहिए एक queue। Start node डालो।"
+        },
+        {
+          "caption": "Ek nikalo, uske neighbours queue mein daalo,",
+          "speech": "एक निकालो, उसके neighbours queue में डालो,"
+        },
+        {
+          "caption": "aur visited mark karo, taaki koi node do baar na aaye.",
+          "speech": "और visited mark करो, ताकि कोई node दो बार ना आए।"
+        }
+      ],
+      "speech": "इसके लिए चाहिए एक queue। Start node डालो। एक निकालो, उसके neighbours queue में डालो, और visited mark करो, ताकि कोई node दो बार ना आए।",
+      "seconds": 7.5,
+      "pauseAfter": 0.5,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "levels",
+      "chapter": "LEVELS",
+      "title": "Level = distance",
+      "caption": "Ab asli power. Jis level pe node mila, wahi uski doori hai. Isliye unweighted graph mein shortest path chahiye? Seedha BFS.",
+      "captionSegments": [
+        {
+          "caption": "Ab asli power. Jis level pe node mila, wahi uski doori hai.",
+          "speech": "अब असली power। जिस level पे node मिला, वही उसकी दूरी है।"
+        },
+        {
+          "caption": "Isliye unweighted graph mein shortest path chahiye?",
+          "speech": "इसलिए unweighted graph में shortest path चाहिए?"
+        },
+        {
+          "caption": "Seedha BFS.",
+          "speech": "सीधा B F S।"
+        }
+      ],
+      "speech": "अब असली power। जिस level पे node मिला, वही उसकी दूरी है। इसलिए unweighted graph में shortest path चाहिए? सीधा B F S।",
+      "seconds": 6.5,
+      "pauseAfter": 0.4,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "question",
+      "chapter": "QUESTION",
+      "title": "Rotting Oranges",
+      "caption": "Ab interview question: Rotting Oranges, LeetCode 994. Grid mein kuch oranges rotten hain. Har minute, rotten orange apne chaaron taraf ke fresh oranges ko rotten kar deta hai. Sab rotten hone mein kitne minute?",
+      "captionSegments": [
+        {
+          "caption": "Ab interview question: Rotting Oranges, LeetCode 994.",
+          "speech": "अब interview question: Rotting Oranges, लीटकोड nine nine four।"
+        },
+        {
+          "caption": "Grid mein kuch oranges rotten hain.",
+          "speech": "Grid में कुछ oranges rotten हैं।"
+        },
+        {
+          "caption": "Har minute, rotten orange apne chaaron taraf ke fresh oranges ko rotten kar deta hai.",
+          "speech": "हर minute, rotten orange अपने चारों तरफ़ के fresh oranges को rotten कर देता है।"
+        },
+        {
+          "caption": "Sab rotten hone mein kitne minute?",
+          "speech": "सब rotten होने में कितने minute?"
+        }
+      ],
+      "speech": "अब interview question: Rotting Oranges, लीटकोड nine nine four। Grid में कुछ oranges rotten हैं। हर minute, rotten orange अपने चारों तरफ़ के fresh oranges को rotten कर देता है। सब rotten होने में कितने minute?",
+      "seconds": 10.0,
+      "pauseAfter": 0.5,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "approach",
+      "chapter": "APPROACH",
+      "title": "Multi-source BFS",
+      "caption": "Trick: saare rotten oranges ek saath queue mein daalo. Isse multi-source BFS kehte hain. Har level ek minute.",
+      "captionSegments": [
+        {
+          "caption": "Trick: saare rotten oranges ek saath queue mein daalo.",
+          "speech": "Trick: सारे rotten oranges एक साथ queue में डालो।"
+        },
+        {
+          "caption": "Isse multi-source BFS kehte hain.",
+          "speech": "इसे multi source B F S कहते हैं।"
+        },
+        {
+          "caption": "Har level ek minute.",
+          "speech": "हर level एक minute।"
+        }
+      ],
+      "speech": "Trick: सारे rotten oranges एक साथ queue में डालो। इसे multi source B F S कहते हैं। हर level एक minute।",
+      "seconds": 5.0,
+      "pauseAfter": 0.5,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "setup",
+      "chapter": "CODE 1",
+      "title": "Scan the grid",
+      "caption": "Ab code. Pehle poora grid scan karo. Rotten mila? To use queue mein daalo. Fresh mila? To fresh count badhao. Is example mein queue mein ek orange, aur fresh hain chhe.",
+      "captionSegments": [
+        {
+          "caption": "Ab code. Pehle poora grid scan karo.",
+          "speech": "अब code। पहले पूरा grid scan करो।"
+        },
+        {
+          "caption": "Rotten mila? To use queue mein daalo.",
+          "speech": "Rotten मिला? तो उसे क्यू में डालो।"
+        },
+        {
+          "caption": "Fresh mila? To fresh count badhao.",
+          "speech": "Fresh मिला? तो fresh count बढ़ाओ।"
+        },
+        {
+          "caption": "Is example mein queue mein ek orange, aur fresh hain chhe.",
+          "speech": "इस example में queue में एक orange, और fresh हैं छह।"
+        }
+      ],
+      "speech": "अब code। पहले पूरा grid scan करो। Rotten मिला? तो उसे क्यू में डालो। Fresh मिला? तो fresh count बढ़ाओ। इस example में queue में एक orange, और fresh हैं छह।",
+      "seconds": 8.0,
+      "pauseAfter": 0.7,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "loop",
+      "chapter": "CODE 2",
+      "title": "One level per minute",
+      "caption": "Ab loop. Jab tak queue mein kuch hai aur fresh bache hain, ek level process karo. Level ka size pehle hi le lo, taaki sirf is minute ke oranges nikle.",
+      "captionSegments": [
+        {
+          "caption": "Ab loop. Jab tak queue mein kuch hai aur fresh bache hain,",
+          "speech": "अब loop। जब तक queue में कुछ है और fresh बचे हैं,"
+        },
+        {
+          "caption": "ek level process karo.",
+          "speech": "एक level process करो।"
+        },
+        {
+          "caption": "Level ka size pehle hi le lo, taaki sirf is minute ke oranges nikle.",
+          "speech": "Level का size पहले ही ले लो, ताकि सिर्फ़ इस minute के oranges निकलें।"
+        }
+      ],
+      "speech": "अब loop। जब तक queue में कुछ है और fresh बचे हैं, एक level process करो। Level का size पहले ही ले लो, ताकि सिर्फ़ इस minute के oranges निकलें।",
+      "seconds": 7.0,
+      "pauseAfter": 0.7,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "neighbours",
+      "chapter": "CODE 3",
+      "title": "Four neighbours",
+      "caption": "Har orange ke chaar neighbours check karo. Grid ke andar hai aur fresh hai? Use rotten karo, fresh ek kam karo, aur queue mein daalo.",
+      "captionSegments": [
+        {
+          "caption": "Har orange ke chaar neighbours check karo. Grid ke andar hai",
+          "speech": "हर orange के चार neighbours check करो। Grid के अंदर है"
+        },
+        {
+          "caption": "aur fresh hai? Use rotten karo,",
+          "speech": "और fresh है? उसे rotten करो,"
+        },
+        {
+          "caption": "fresh ek kam karo, aur queue mein daalo.",
+          "speech": "fresh एक कम करो, और queue में डालो।"
+        }
+      ],
+      "speech": "हर orange के चार neighbours check करो। Grid के अंदर है और fresh है? उसे rotten करो, fresh एक कम करो, और queue में डालो।",
+      "seconds": 7.0,
+      "pauseAfter": 0.7,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "dryrun",
+      "chapter": "DRY RUN",
+      "title": "Minute by minute",
+      "caption": "Dry run dekho. Minute one: do oranges rotten, fresh chaar. Minute two: do aur, fresh do. Minute three: ek, fresh ek. Minute four: aakhri, fresh zero.",
+      "captionSegments": [
+        {
+          "caption": "Dry run dekho.",
+          "speech": "Dry run देखो।"
+        },
+        {
+          "caption": "Minute one: do oranges rotten, fresh chaar.",
+          "speech": "Minute one: दो oranges rotten, fresh चार।"
+        },
+        {
+          "caption": "Minute two: do aur, fresh do.",
+          "speech": "Minute two: दो और, fresh दो।"
+        },
+        {
+          "caption": "Minute three: ek, fresh ek.",
+          "speech": "Minute three: एक, fresh एक।"
+        },
+        {
+          "caption": "Minute four: aakhri, fresh zero.",
+          "speech": "Minute four: आख़िरी, fresh zero।"
+        }
+      ],
+      "speech": "Dry run देखो। Minute one: दो oranges rotten, fresh चार। Minute two: दो और, fresh दो। Minute three: एक, fresh एक। Minute four: आख़िरी, fresh zero।",
+      "seconds": 8.0,
+      "pauseAfter": 0.8,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "result",
+      "chapter": "RESULT",
+      "title": "Answer 4, or -1",
+      "caption": "Loop khatam. Fresh zero hai, to answer minutes, yaani 4. Aur koi fresh bach gaya, jaise doosre example mein, to minus one.",
+      "captionSegments": [
+        {
+          "caption": "Loop khatam. Fresh zero hai, to answer minutes, yaani 4.",
+          "speech": "Loop ख़त्म। Fresh zero है, तो answer minutes, यानी four।"
+        },
+        {
+          "caption": "Aur koi fresh bach gaya, jaise doosre example mein,",
+          "speech": "और कोई fresh बच गया, जैसे दूसरे example में,"
+        },
+        {
+          "caption": "to minus one.",
+          "speech": "तो minus one।"
+        }
+      ],
+      "speech": "Loop ख़त्म। Fresh zero है, तो answer minutes, यानी four। और कोई fresh बच गया, जैसे दूसरे example में, तो minus one।",
+      "seconds": 6.5,
+      "pauseAfter": 0.6,
+      "visual": "graph-bfs"
+    },
+    {
+      "id": "cta",
+      "chapter": "NEXT",
+      "title": "DFS next, follow",
+      "caption": "Har cell ek hi baar queue mein aata hai, to time aur space dono O of m into n. Next video mein DFS. Follow karo, aur series se jud jao.",
+      "captionSegments": [
+        {
+          "caption": "Har cell ek hi baar queue mein aata hai, to time aur space dono O of m into n.",
+          "speech": "हर cell एक ही बार queue में आता है, तो time और space दोनों O of m into n।"
+        },
+        {
+          "caption": "Next video mein DFS.",
+          "speech": "Next video में D F S।"
+        },
+        {
+          "caption": "Follow karo, aur series se jud jao.",
+          "speech": "Follow करो, और series से जुड़ जाओ।"
+        }
+      ],
+      "speech": "हर cell एक ही बार queue में आता है, तो time और space दोनों O of m into n। Next video में D F S। Follow करो, और series से जुड़ जाओ।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "graph-bfs"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "slug": "interview-coach",
+  "title": "Same question in the mock and the real interview",
+  "topic": "A 4-day system design prep with Claude, turned into a free interview-coach skill",
+  "audience": "Hinglish-speaking developers preparing for interviews",
+  "takeaway": "Tell Claude the round and the time, learn concepts one by one with diagrams, practise, then take a mock; the interview-coach skill packages that flow.",
+  "format": "short",
+  "soundtrack": "pulse",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Creator's own interview experience (first-hand)",
+      "url": "https://github.com/Yadavbalbir/interview-coach",
+      "supports": "HLD round, 4 days of prep with Claude (round + time → concepts with diagrams → practice → mock); the real interview asked the mock's question."
+    },
+    {
+      "title": "Yadavbalbir/interview-coach",
+      "url": "https://github.com/Yadavbalbir/interview-coach",
+      "supports": "MIT licensed; intake (round, role, date), roadmap upfront, one step at a time with animated visuals, strict mock with scorecard, live dashboard; npx skills add Yadavbalbir/interview-coach -g -a claude-code -y."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Claude Ke Mock Ka Question Real Interview Mein Aaya #shorts",
+    "instagramCaption": "The question Claude asked in my mock interview came up in the real one. So I turned my 4-day prep into a free Claude skill. Comment INTERVIEW.",
+    "hashtags": [
+      "#systemdesign",
+      "#interviewprep",
+      "#claudecode",
+      "#mockinterview",
+      "#aitools"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Mock question = real question",
+      "caption": "Interview mein wahi question aaya, jo Claude ne mock interview mein poocha tha. High level system design round tha. Interview mein sirf 4 din baaki. Aur maine kaafi time se system design practice nahi kiya tha.",
+      "captionSegments": [
+        {
+          "caption": "Interview mein wahi question aaya, jo Claude ne mock interview mein poocha tha.",
+          "speech": "Interview में वही question आया, जो Claude ने mock interview में पूछा था।"
+        },
+        {
+          "caption": "High level system design round tha. Interview mein sirf 4 din baaki.",
+          "speech": "High level system design round था। Interview में सिर्फ़ चार दिन बाकी।"
+        },
+        {
+          "caption": "Aur maine kaafi time se system design practice nahi kiya tha.",
+          "speech": "और मैंने काफ़ी time से system design practice नहीं किया था।"
+        }
+      ],
+      "speech": "Interview में वही question आया, जो Claude ने mock interview में पूछा था। High level system design round था। Interview में सिर्फ़ चार दिन बाकी। और मैंने काफ़ी time से system design practice नहीं किया था।",
+      "seconds": 10.9,
+      "pauseAfter": 0.2,
+      "visual": "coach-demo"
+    },
+    {
+      "id": "plan",
+      "chapter": "THE PLAN",
+      "title": "Round + time, 4-day plan, concepts",
+      "caption": "Maine Claude ko bas itna bataya, kaunsa round hai, aur kitna time hai. Baaki sab Claude ko pata tha. Phir Claude ke saath concepts padhe, ek ek karke. Har concept ke saath, Claude diagram bhi banata tha.",
+      "captionSegments": [
+        {
+          "caption": "Maine Claude ko bas itna bataya, kaunsa round hai, aur kitna time hai.",
+          "speech": "मैंने Claude को बस इतना बताया, कौनसा round है, और कितना time है।"
+        },
+        {
+          "caption": "Baaki sab Claude ko pata tha.",
+          "speech": "बाकी सब Claude को पता था।"
+        },
+        {
+          "caption": "Phir Claude ke saath concepts padhe, ek ek karke.",
+          "speech": "फिर Claude के साथ concepts पढ़े, एक एक करके।"
+        },
+        {
+          "caption": "Har concept ke saath, Claude diagram bhi banata tha.",
+          "speech": "हर concept के साथ, Claude diagram भी बनाता था।"
+        }
+      ],
+      "speech": "मैंने Claude को बस इतना बताया, कौनसा round है, और कितना time है। बाकी सब Claude को पता था। फिर Claude के साथ concepts पढ़े, एक एक करके। हर concept के साथ, Claude diagram भी बनाता था।",
+      "seconds": 11.2,
+      "pauseAfter": 0.2,
+      "visual": "coach-demo"
+    },
+    {
+      "id": "mock",
+      "chapter": "THE MOCK",
+      "title": "Practice, mock, same question",
+      "caption": "Phir kuch system design questions practice kiye. Aur last mein bola, ab tum interviewer bano. Mock interview lo. Aur real interview mein, exactly wahi question. Luck tha? Thoda sa. Lekin main usse ek baar pehle hi solve kar chuka tha.",
+      "captionSegments": [
+        {
+          "caption": "Phir kuch system design questions practice kiye.",
+          "speech": "फिर कुछ system design questions practice किए।"
+        },
+        {
+          "caption": "Aur last mein bola, ab tum interviewer bano. Mock interview lo.",
+          "speech": "और last में बोला, अब तुम interviewer बनो। Mock interview लो।"
+        },
+        {
+          "caption": "Aur real interview mein, exactly wahi question.",
+          "speech": "और real interview में, exactly वही question।"
+        },
+        {
+          "caption": "Luck tha? Thoda sa. Lekin main usse ek baar pehle hi solve kar chuka tha.",
+          "speech": "Luck था? थोड़ा सा। लेकिन मैं उसे एक बार पहले ही solve कर चुका था।"
+        }
+      ],
+      "speech": "फिर कुछ system design questions practice किए। और last में बोला, अब तुम interviewer बनो। Mock interview लो। और real interview में, exactly वही question। Luck था? थोड़ा सा। लेकिन मैं उसे एक बार पहले ही solve कर चुका था।",
+      "seconds": 12.1,
+      "pauseAfter": 0.2,
+      "visual": "coach-demo"
+    },
+    {
+      "id": "skill",
+      "chapter": "THE TWIST",
+      "title": "The process becomes a skill",
+      "caption": "Ab twist. Yeh poora process, maine ek Claude skill bana diya. Skill pehle poochta hai, kaunsa round, kaunsa role, interview kab hai. Aur roadmap pehle hi dikha deta hai.",
+      "captionSegments": [
+        {
+          "caption": "Ab twist. Yeh poora process, maine ek Claude skill bana diya.",
+          "speech": "अब twist। ये पूरा process, मैंने एक Claude skill बना दिया।"
+        },
+        {
+          "caption": "Skill pehle poochta hai, kaunsa round, kaunsa role, interview kab hai.",
+          "speech": "Skill पहले पूछता है, कौनसा round, कौनसा role, interview कब है।"
+        },
+        {
+          "caption": "Aur roadmap pehle hi dikha deta hai.",
+          "speech": "और roadmap पहले ही दिखा देता है।"
+        }
+      ],
+      "speech": "अब twist। ये पूरा process, मैंने एक Claude skill बना दिया। Skill पहले पूछता है, कौनसा round, कौनसा role, interview कब है। और roadmap पहले ही दिखा देता है।",
+      "seconds": 8.8,
+      "pauseAfter": 0.2,
+      "visual": "coach-demo"
+    },
+    {
+      "id": "teach",
+      "chapter": "THE SKILL",
+      "title": "One step, animation, mock, dashboard",
+      "caption": "Phir ek time pe ek concept. Saath mein animation, jaise yeh cache miss. End mein strict mock interview, bina hints ke. Proper scorecard ke saath. Aur sab progress ek live dashboard pe.",
+      "captionSegments": [
+        {
+          "caption": "Phir ek time pe ek concept. Saath mein animation, jaise yeh cache miss.",
+          "speech": "फिर एक time पे एक concept। साथ में animation, जैसे ये cache miss।"
+        },
+        {
+          "caption": "End mein strict mock interview, bina hints ke. Proper scorecard ke saath.",
+          "speech": "End में strict mock interview, बिना hints के। Proper scorecard के साथ।"
+        },
+        {
+          "caption": "Aur sab progress ek live dashboard pe.",
+          "speech": "और सब progress एक live dashboard पे।"
+        }
+      ],
+      "speech": "फिर एक time पे एक concept। साथ में animation, जैसे ये cache miss। End में strict mock interview, बिना hints के। Proper scorecard के साथ। और सब progress एक live dashboard पे।",
+      "seconds": 9.7,
+      "pauseAfter": 0.2,
+      "visual": "coach-demo"
+    },
+    {
+      "id": "cta",
+      "chapter": "CTA",
+      "title": "Install, mock rule, Comment INTERVIEW",
+      "caption": "Free hai, open source. Claude Code mein ek command se install. Interview se pehle, ek mock zaroor do. Comment karo INTERVIEW, skill ka link aur full guide, seedha tumhare DM mein.",
+      "captionSegments": [
+        {
+          "caption": "Free hai, open source. Claude Code mein ek command se install.",
+          "speech": "Free है, open source। Claude Code में एक command से install।"
+        },
+        {
+          "caption": "Interview se pehle, ek mock zaroor do.",
+          "speech": "Interview से पहले, एक mock ज़रूर दो।"
+        },
+        {
+          "caption": "Comment karo INTERVIEW, skill ka link aur full guide,",
+          "speech": "Comment करो INTERVIEW, skill का link और full guide,"
+        },
+        {
+          "caption": "seedha tumhare DM mein.",
+          "speech": "सीधा तुम्हारे D M में।"
+        }
+      ],
+      "speech": "Free है, open source। Claude Code में एक command से install। Interview से पहले, एक mock ज़रूर दो। Comment करो INTERVIEW, skill का link और full guide, सीधा तुम्हारे D M में।",
+      "seconds": 9.4,
+      "pauseAfter": 0.2,
+      "visual": "coach-demo"
+    }
+  ]
+}

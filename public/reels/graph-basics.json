@@ -1,0 +1,257 @@
+{
+  "slug": "graph-basics",
+  "title": "Graph Basics",
+  "topic": "DSA graph series, video 1: nodes, edges, direction, weights, cycles and adjacency lists",
+  "audience": "Hinglish-speaking developers restarting DSA for coding interviews",
+  "takeaway": "A graph is nodes and edges; edges can be directed or weighted; paths and cycles drive classic questions like Course Schedule; store it as an adjacency list.",
+  "format": "short",
+  "soundtrack": "pulse",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "USENIX ATC '13: TAO, Facebook's Distributed Data Store for the Social Graph",
+      "url": "https://www.usenix.org/conference/atc13/technical-sessions/presentation/bronson",
+      "supports": "TAO can process a billion reads and millions of writes each second."
+    },
+    {
+      "title": "TAO paper PDF, section 3.1",
+      "url": "https://www.usenix.org/system/files/conference/atc13/atc13-bronson.pdf",
+      "supports": "TAO objects are typed nodes, and TAO associations are typed directed edges between objects."
+    },
+    {
+      "title": "LeetCode 207: Course Schedule",
+      "url": "https://leetcode.com/problems/course-schedule/",
+      "supports": "Prerequisites [[1,0],[0,1]] form a cycle, so not all courses can be finished."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Graph Basics for DSA Interviews 🕸️ | DSA Graph Series #shorts",
+    "instagramCaption": "DSA Graph Series, part 1: nodes, edges, directed graphs, weights, cycles and adjacency lists.",
+    "hashtags": [
+      "#DSA",
+      "#Graphs",
+      "#DataStructures",
+      "#CodingInterview",
+      "#shorts"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "DSA restart",
+      "caption": "Phir se DSA shuru se shuru kar rahe ho? Arrays ho gaye, strings ho gaye, aur graph aate hi chhod diya. Is baar nahi.",
+      "captionSegments": [
+        {
+          "caption": "Phir se DSA shuru se shuru kar rahe ho? Arrays ho gaye,",
+          "speech": "फिर से D S A शुरू से शुरू कर रहे हो? ऐरेज़ हो गए,"
+        },
+        {
+          "caption": "strings ho gaye, aur graph aate hi chhod diya.",
+          "speech": "strings हो गए, और graph आते ही छोड़ दिया।"
+        },
+        {
+          "caption": "Is baar nahi.",
+          "speech": "इस बार नहीं।"
+        }
+      ],
+      "speech": "फिर से D S A शुरू से शुरू कर रहे हो? ऐरेज़ हो गए, strings हो गए, और graph आते ही छोड़ दिया। इस बार नहीं।",
+      "seconds": 6.5,
+      "pauseAfter": 0.25,
+      "visual": "graph-basics"
+    },
+    {
+      "id": "series",
+      "chapter": "SERIES",
+      "title": "Nodes and edges",
+      "caption": "Is series mein graph ko poora samjhenge, real interview questions solve karke. Shuruaat basics se. Graph matlab sirf do cheezein: nodes, yaani points, aur edges, yaani unke beech connections.",
+      "captionSegments": [
+        {
+          "caption": "Is series mein graph ko poora samjhenge, real interview questions solve karke.",
+          "speech": "इस series में graph को पूरा समझेंगे, real interview questions solve करके।"
+        },
+        {
+          "caption": "Shuruaat basics se. Graph matlab sirf do cheezein:",
+          "speech": "शुरुआत basics से। Graph मतलब सिर्फ़ दो चीज़ें:"
+        },
+        {
+          "caption": "nodes, yaani points, aur edges, yaani unke beech connections.",
+          "speech": "nodes, यानी points, और edges, यानी उनके बीच connections।"
+        }
+      ],
+      "speech": "इस series में graph को पूरा समझेंगे, real interview questions solve करके। शुरुआत basics से। Graph मतलब सिर्फ़ दो चीज़ें: nodes, यानी points, और edges, यानी उनके बीच connections।",
+      "seconds": 10.0,
+      "pauseAfter": 0.25,
+      "visual": "graph-basics"
+    },
+    {
+      "id": "proof",
+      "chapter": "PROOF",
+      "title": "Facebook's graph",
+      "caption": "Ye sirf theory nahi hai. Facebook ne 2013 ke paper mein likha: unka data nodes aur directed edges hai. Aur wo system ek second mein ek billion reads karta hai.",
+      "captionSegments": [
+        {
+          "caption": "Ye sirf theory nahi hai.",
+          "speech": "ये सिर्फ़ theory नहीं है।"
+        },
+        {
+          "caption": "Facebook ne 2013 ke paper mein likha: unka data nodes aur directed edges hai.",
+          "speech": "Facebook ने twenty thirteen के paper में लिखा: उनका data nodes और directed edges है।"
+        },
+        {
+          "caption": "Aur wo system ek second mein ek billion reads karta hai.",
+          "speech": "और वो system एक second में एक billion reads करता है।"
+        }
+      ],
+      "speech": "ये सिर्फ़ theory नहीं है। Facebook ने twenty thirteen के paper में लिखा: उनका data nodes और directed edges है। और वो system एक second में एक billion reads करता है।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "graph-basics"
+    },
+    {
+      "id": "direction",
+      "chapter": "DIRECTION",
+      "title": "Directed and in-degree",
+      "caption": "Directed matlab arrow ek taraf. Aap kisi ko Instagram pe follow karo, zaroori nahi wo aapko follow kare. Undirected mein dono taraf, jaise do dost. Aur kitne arrows andar aa rahe hain? Wo in-degree hai, yaani aapke followers.",
+      "captionSegments": [
+        {
+          "caption": "Directed matlab arrow ek taraf.",
+          "speech": "Directed मतलब arrow एक तरफ़।"
+        },
+        {
+          "caption": "Aap kisi ko Instagram pe follow karo, zaroori nahi wo aapko follow kare.",
+          "speech": "आप किसी को Instagram पे follow करो, ज़रूरी नहीं वो आपको follow करे।"
+        },
+        {
+          "caption": "Undirected mein dono taraf, jaise do dost.",
+          "speech": "Undirected में दोनों तरफ़, जैसे दो दोस्त।"
+        },
+        {
+          "caption": "Aur kitne arrows andar aa rahe hain? Wo in-degree hai, yaani aapke followers.",
+          "speech": "और कितने arrows अंदर आ रहे हैं? वो in degree है, यानी आपके followers।"
+        }
+      ],
+      "speech": "Directed मतलब arrow एक तरफ़। आप किसी को Instagram पे follow करो, ज़रूरी नहीं वो आपको follow करे। Undirected में दोनों तरफ़, जैसे दो दोस्त। और कितने arrows अंदर आ रहे हैं? वो in degree है, यानी आपके followers।",
+      "seconds": 12.0,
+      "pauseAfter": 0.25,
+      "visual": "graph-basics"
+    },
+    {
+      "id": "weight",
+      "chapter": "WEIGHT",
+      "title": "Weighted graph",
+      "caption": "Ab ek aur layer. Map socho: shehar nodes hain, roads edges. Par har road ki ek distance hai. Edge pe number aa gaya, to weighted graph. Aur sabse chhota raasta dhoondhna? Yahi asli game hai.",
+      "captionSegments": [
+        {
+          "caption": "Ab ek aur layer. Map socho: shehar nodes hain, roads edges.",
+          "speech": "अब एक और layer। Map सोचो: शहर nodes हैं, roads edges।"
+        },
+        {
+          "caption": "Par har road ki ek distance hai.",
+          "speech": "पर हर road की एक distance है।"
+        },
+        {
+          "caption": "Edge pe number aa gaya, to weighted graph.",
+          "speech": "Edge पे number आ गया, तो weighted graph।"
+        },
+        {
+          "caption": "Aur sabse chhota raasta dhoondhna? Yahi asli game hai.",
+          "speech": "और सबसे छोटा रास्ता ढूँढना? यही असली game है।"
+        }
+      ],
+      "speech": "अब एक और layer। Map सोचो: शहर nodes हैं, roads edges। पर हर road की एक distance है। Edge पे number आ गया, तो weighted graph। और सबसे छोटा रास्ता ढूँढना? यही असली game है।",
+      "seconds": 10.5,
+      "pauseAfter": 0.25,
+      "visual": "graph-basics"
+    },
+    {
+      "id": "cycle",
+      "chapter": "CYCLE",
+      "title": "Path, cycle, Course Schedule",
+      "caption": "Ek node se doosre tak ka raasta, path. Ghoom ke wapas wahin aa gaye, to cycle. Ab socho courses ke prerequisites: A ke liye B chahiye, aur B ke liye A. Cycle ban gaya, to koi course shuru hi nahi ho sakta. Ye LeetCode ka famous question hai: Course Schedule.",
+      "captionSegments": [
+        {
+          "caption": "Ek node se doosre tak ka raasta, path.",
+          "speech": "एक node से दूसरे तक का रास्ता, path।"
+        },
+        {
+          "caption": "Ghoom ke wapas wahin aa gaye, to cycle.",
+          "speech": "घूम के वापस वहीं आ गए, तो cycle।"
+        },
+        {
+          "caption": "Ab socho courses ke prerequisites: A ke liye B chahiye, aur B ke liye A.",
+          "speech": "अब सोचो courses के prerequisites: A के लिए B चाहिए, और B के लिए A।"
+        },
+        {
+          "caption": "Cycle ban gaya, to koi course shuru hi nahi ho sakta.",
+          "speech": "Cycle बन गया, तो कोई course शुरू ही नहीं हो सकता।"
+        },
+        {
+          "caption": "Ye LeetCode ka famous question hai: Course Schedule.",
+          "speech": "ये LeetCode का famous question है: Course Schedule।"
+        }
+      ],
+      "speech": "एक node से दूसरे तक का रास्ता, path। घूम के वापस वहीं आ गए, तो cycle। अब सोचो courses के prerequisites: A के लिए B चाहिए, और B के लिए A। Cycle बन गया, तो कोई course शुरू ही नहीं हो सकता। ये LeetCode का famous question है: Course Schedule।",
+      "seconds": 14.0,
+      "pauseAfter": 0.25,
+      "visual": "graph-basics"
+    },
+    {
+      "id": "code",
+      "chapter": "CODE",
+      "title": "Adjacency list",
+      "caption": "Code mein graph kaise rakhoge? Adjacency list. Har node ke saamne uske neighbours ki list. Jaise A ke neighbours: B aur C. Matrix bhi chalta hai, par n nodes ke liye n square jagah leta hai.",
+      "captionSegments": [
+        {
+          "caption": "Code mein graph kaise rakhoge? Adjacency list.",
+          "speech": "Code में graph कैसे रखोगे? Adjacency list।"
+        },
+        {
+          "caption": "Har node ke saamne uske neighbours ki list. Jaise A ke neighbours: B aur C.",
+          "speech": "हर node के सामने उसके neighbours की list। जैसे A के neighbours: B और C।"
+        },
+        {
+          "caption": "Matrix bhi chalta hai, par n nodes ke liye n square jagah leta hai.",
+          "speech": "Matrix भी चलता है, पर n nodes के लिए n square जगह लेता है।"
+        }
+      ],
+      "speech": "Code में graph कैसे रखोगे? Adjacency list। हर node के सामने उसके neighbours की list। जैसे A के neighbours: B और C। Matrix भी चलता है, पर n nodes के लिए n square जगह लेता है।",
+      "seconds": 10.0,
+      "pauseAfter": 0.6,
+      "visual": "graph-basics"
+    },
+    {
+      "id": "cta",
+      "chapter": "NEXT",
+      "title": "BFS next, follow",
+      "caption": "Next video mein BFS, aur uska pehla interview question. Graph poora samajhna hai? To follow karo, aur series se jud jao.",
+      "captionSegments": [
+        {
+          "caption": "Next video mein BFS, aur uska pehla interview question.",
+          "speech": "Next video में B F S, और उसका पहला interview question।"
+        },
+        {
+          "caption": "Graph poora samajhna hai?",
+          "speech": "Graph पूरा समझना है?"
+        },
+        {
+          "caption": "To follow karo, aur series se jud jao.",
+          "speech": "तो follow करो, और series से जुड़ जाओ।"
+        }
+      ],
+      "speech": "Next video में B F S, और उसका पहला interview question। Graph पूरा समझना है? तो follow करो, और series से जुड़ जाओ।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "graph-basics"
+    }
+  ]
+}

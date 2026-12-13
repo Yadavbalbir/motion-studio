@@ -1,0 +1,66 @@
+/* AI Portfolio workflow Short (visual portfolio-demo): light avatar style around dark developer screens. */
+.pd .L { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; pointer-events: none; }
+.pd .abs { position: absolute; }
+.pd .m { font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; }
+.pd .p { font-family: "Poppins", sans-serif; font-weight: 700; }
+.pd .mono { font-family: Menlo, "SF Mono", monospace; }
+.pd em { font-style: normal; }
+
+/* step rail */
+.pd .rail { position: absolute; left: 46px; top: 46px; display: flex; gap: 12px; }
+.pd .chip { width: 186px; height: 68px; border-radius: 20px; background: #fff; border: 3px solid #dcdcd6; display: flex; align-items: center; gap: 12px;
+  padding: 0 14px; box-sizing: border-box; font: 700 27px "Poppins", sans-serif; color: #9a9b96; box-shadow: 0 6px 16px #0000000d; }
+.pd .chip b { width: 38px; height: 38px; border-radius: 50%; background: #ecece7; color: #77797e; display: grid; place-items: center; font: 800 21px "Montserrat", sans-serif; flex: none; }
+.pd .chip.done { color: #111; border-color: #111; }
+.pd .chip.done b { background: #2a9d4b; color: #fff; }
+.pd .chip.on { background: #111; color: #d7ff3c; border-color: #111; }
+.pd .chip.on b { background: #d7ff3c; color: #111; }
+.pd .chip.star { border-color: #f5b700; color: #a07400; background: #fff8de; }
+.pd .chip.star b { background: #f5b700; color: #fff; }
+.pd .chip.star.on { background: #111; color: #ffd23f; border-color: #f5b700; }
+
+/* cards and pills */
+.pd .card { background: #fff; border-radius: 30px; box-shadow: 0 18px 44px #0000001f; border: 3px solid #111; box-sizing: border-box; }
+.pd .pill { display: inline-flex; align-items: center; gap: 12px; border-radius: 99px; background: #111; color: #d7ff3c; font: 700 34px "Poppins", sans-serif; padding: 14px 30px; white-space: nowrap; }
+.pd .big { font: 800 120px/1 "Montserrat", sans-serif; color: #111; letter-spacing: -3px; text-align: center; }
+.pd .big em { color: #fff; background: #111; padding: 0 18px; border-radius: 18px; }
+.pd .kick { font: 700 34px "Poppins", sans-serif; color: #77797e; letter-spacing: 1px; text-align: center; }
+.pd .demo { position: absolute; right: 40px; top: 136px; font: 700 22px Menlo, monospace; color: #fff; background: #e5322d; padding: 6px 14px; border-radius: 8px; letter-spacing: 2px; }
+
+/* browser + phone chrome (dark) */
+.pd .win { position: absolute; border-radius: 22px; overflow: hidden; background: #0b0d14; box-shadow: 0 30px 70px #00000055, 0 0 0 3px #111; }
+.pd .win .bar { height: 50px; background: #161a24; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+.pd .win .bar i { width: 15px; height: 15px; border-radius: 50%; background: #ff5f57; display: block; }
+.pd .win .bar i:nth-child(2) { background: #febc2e; } .pd .win .bar i:nth-child(3) { background: #28c840; }
+.pd .win .bar span { margin-left: 18px; flex: 1; height: 34px; border-radius: 10px; background: #0b0d14; color: #c9d4e6; font: 500 21px Menlo, monospace;
+  display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+.pd .win .bar span u { text-decoration: none; color: #3dff8b; }
+.pd .phone { position: absolute; border-radius: 54px; background: #0a0a0d; padding: 14px; box-shadow: 0 30px 70px #00000055, 0 0 0 3px #2a2a30 inset; }
+.pd .phone .scr { position: relative; overflow: hidden; border-radius: 42px; }
+.pd .phone .isl { position: absolute; z-index: 3; left: 50%; top: 12px; width: 110px; height: 32px; margin-left: -55px; border-radius: 20px; background: #000; }
+
+/* IDE */
+.pd .ide { position: absolute; border-radius: 24px; overflow: hidden; background: #0d1117; color: #c9d1d9; box-shadow: 0 30px 70px #00000055, 0 0 0 3px #111;
+  font: 500 22px/1.5 Menlo, "SF Mono", monospace; display: grid; grid-template-rows: 50px 1fr auto; }
+.pd .ide .top { background: #161b22; display: flex; align-items: center; gap: 10px; padding: 0 20px; color: #8b949e; font-size: 20px; }
+.pd .ide .top i { width: 15px; height: 15px; border-radius: 50%; background: #ff5f57; display: block; }
+.pd .ide .top i:nth-child(2) { background: #febc2e; } .pd .ide .top i:nth-child(3) { background: #28c840; }
+.pd .ide .top b { margin-left: 16px; color: #c9d1d9; font-weight: 600; }
+.pd .ide .mid { display: grid; grid-template-columns: 236px 1fr 400px; min-height: 0; }
+.pd .ide .tree { background: #0b0f14; border-right: 1px solid #21262d; padding: 16px 0; font-size: 20px; }
+.pd .ide .tree h6 { margin: 0 0 10px 20px; font: 700 16px Menlo, monospace; color: #6e7681; letter-spacing: 2px; }
+.pd .ide .tree div { padding: 3px 20px; white-space: nowrap; color: #c9d1d9; }
+.pd .ide .tree div.new { background: #1f6feb33; color: #79c0ff; }
+.pd .ide .ed { padding: 16px 18px; font-size: 19px; line-height: 1.55; overflow: hidden; white-space: pre; }
+.pd .ide .ag { background: #10141b; border-left: 1px solid #21262d; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; font: 500 21px/1.35 "Poppins", sans-serif; }
+.pd .ide .ag h6 { margin: 0; font: 700 16px Menlo, monospace; color: #a78bfa; letter-spacing: 2px; }
+.pd .ide .term { background: #070a0e; border-top: 1px solid #21262d; padding: 12px 20px; font-size: 20px; line-height: 1.5; min-height: 40px; }
+.pd .msg { border-radius: 18px; padding: 12px 16px; }
+.pd .msg.me { background: #1f6feb; color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+.pd .msg.ai { background: #1c2230; color: #e6edf3; border-bottom-left-radius: 6px; }
+.pd .btn { display: inline-block; border-radius: 12px; padding: 8px 18px; font: 700 21px "Poppins", sans-serif; }
+.pd .ok { color: #3fb950; } .pd .bad { color: #ff7b72; } .pd .dim { color: #6e7681; } .pd .cy { color: #79c0ff; } .pd .vi { color: #d2a8ff; } .pd .ye { color: #e3b341; }
+
+/* fix: fps meter */
+.pd .fps { position: absolute; z-index: 4; font: 800 30px Menlo, monospace; padding: 8px 16px; border-radius: 12px; color: #fff; }
+.pd .ad-cap p { color: #b9bab5; }

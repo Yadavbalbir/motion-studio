@@ -21,6 +21,18 @@ import { igCues, igSfx } from "../igFeedModel";
 import { lbCues, lbSfx } from "../lbModel";
 import { hldIntroCues, hldIntroSfx } from "../hldIntroModel";
 import { rlCues, rlSfx } from "../rlModel";
+import { edCues, edSfx } from "../edModel";
+import { gbCues, gbSfx } from "../gbModel";
+import { bfsCues, bfsSfx } from "../bfsModel";
+import { bfsLongCues, bfsLongSfx } from "../bfsLongModel";
+import { emailCues, emailSfx } from "../emailModel";
+import { portfolioSfx } from "../portfolioModel";
+import { resumeSfx } from "../resumeModel";
+import { coachSfx } from "../coachModel";
+import { ragSfx } from "../ragModel";
+import { gsapSfx } from "../gsapModel";
+import { frontendSfx } from "../frontendModel";
+import { skillsSfx } from "../skillsModel";
 
 export type SfxKind = "whoosh" | "tap" | "chime" | "pop" | "key" | "riser" | "shimmer" | "thud" | "buzz";
 export interface SfxCue { at: number; kind: SfxKind }
@@ -50,5 +62,21 @@ export function motionSfxFor(timeline: Timeline): SfxCue[] {
   if (visual === "load-balancer") return lbSfx(lbCues(timeline));
   if (visual === "hld-intro") return hldIntroSfx(hldIntroCues(timeline));
   if (visual === "rate-limiter") return rlSfx(rlCues(timeline));
+  if (visual === "event-driven") return edSfx(edCues(timeline));
+  if (visual === "graph-basics") return gbSfx(gbCues(timeline));
+  if (visual === "graph-bfs") return bfsSfx(bfsCues(timeline));
+  if (visual === "graph-bfs-long") return bfsLongSfx(bfsLongCues(timeline));
+  if (visual === "email-notes") return emailSfx(emailCues(timeline));
+  if (visual === "skills-demo") return skillsSfx(timeline);
+  if (visual === "frontend-demo") return frontendSfx(timeline);
+  if (visual === "portfolio-demo") return portfolioSfx(timeline);
+  if (visual === "resume-demo") return resumeSfx(timeline);
+  if (visual === "coach-demo") return coachSfx(timeline);
+  if (visual === "rag-demo") return ragSfx(timeline);
+  if (visual === "gsap-demo") return gsapSfx(timeline);
+  if (visual === "avatar-demo") {
+    const starts = timeline.beats.flatMap((b) => (b.captions ?? []).map((c) => (b.startFrame + c.startFrame) / timeline.fps));
+    return starts.flatMap((at, i) => [{ at: Math.max(.02, at), kind: i ? "whoosh" : "thud" }, { at: at + .3, kind: "pop" }] as SfxCue[]);
+  }
   return [];
 }

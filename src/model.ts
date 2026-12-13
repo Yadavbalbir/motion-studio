@@ -22,7 +22,7 @@ export const beatSchema = z.object({
   seconds: z.number().min(2).max(20),
   pauseAfter: z.number().min(0).max(3.5).default(0),
   // Motion family that renders the whole reel; register new families in Reel.tsx and motion/sfx.ts.
-  visual: z.enum(["tap-motion", "sql-motion", "distributed-motion", "cloud-motion", "websocket-motion", "openclaw-motion", "crowdstrike-motion", "outlook-motion", "agent-motion", "outlook-story", "docker-story", "cache-story", "notify-long", "netflix-2d", "uber-geo", "uber-2d", "blinkit-hld", "bms-hld", "ig-feed", "load-balancer", "hld-intro", "rate-limiter"]),
+  visual: z.enum(["tap-motion", "sql-motion", "distributed-motion", "cloud-motion", "websocket-motion", "openclaw-motion", "crowdstrike-motion", "outlook-motion", "agent-motion", "outlook-story", "docker-story", "cache-story", "notify-long", "netflix-2d", "uber-geo", "uber-2d", "blinkit-hld", "bms-hld", "ig-feed", "load-balancer", "email-notes", "avatar-demo", "skills-demo", "frontend-demo", "portfolio-demo", "resume-demo", "coach-demo", "rag-demo", "gsap-demo", "hld-intro", "rate-limiter", "event-driven", "graph-basics", "graph-bfs", "graph-bfs-long"]),
 }).superRefine((beat, ctx) => {
   for (const field of ["speech", "caption"] as const) {
     if (beat.captionSegments.map((part) => part[field]).join(" ") !== beat[field]) {
@@ -38,7 +38,7 @@ export const reelSchema = z.object({
   audience: shortText(120),
   takeaway: shortText(180),
   format: z.enum(["short", "explainer", "long"]).default("short"),
-  soundtrack: z.enum(["none", "ambient"]).default("ambient"),
+  soundtrack: z.enum(["none", "ambient", "pulse"]).default("ambient"),
   voice: z.object({
     model: z.literal("bulbul:v4-flash"),
     speaker: z.literal("shubh_enhi_companion"),

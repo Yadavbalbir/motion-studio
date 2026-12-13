@@ -20,8 +20,21 @@ import { IgFeedFrame } from "./IgFeedFrame";
 import { LoadBalancerFrame } from "./LoadBalancerFrame";
 import { HldIntroFrame } from "./HldIntroFrame";
 import { RateLimiterFrame } from "./RateLimiterFrame";
+import { EventDrivenFrame } from "./EventDrivenFrame";
+import { GraphBasicsFrame } from "./GraphBasicsFrame";
+import { GraphBfsFrame } from "./GraphBfsFrame";
+import { GraphBfsLongFrame } from "./GraphBfsLongFrame";
 import { NotifyLongFrame } from "./NotifyLongFrame";
 import { NetflixFrame } from "./NetflixFrame";
+import { EmailNotesFrame } from "./EmailNotesFrame";
+import { AvatarDemoFrame } from "./AvatarDemoFrame";
+import { SkillsDemoFrame } from "./SkillsDemoFrame";
+import { FrontendDemoFrame } from "./FrontendDemoFrame";
+import { PortfolioDemoFrame } from "./PortfolioDemoFrame";
+import { ResumeDemoFrame } from "./ResumeDemoFrame";
+import { CoachDemoFrame } from "./CoachDemoFrame";
+import { RagDemoFrame } from "./RagDemoFrame";
+import { GsapDemoFrame } from "./GsapDemoFrame";
 
 export interface FrameProps { timeline: Timeline; frame: number; guides?: boolean }
 
@@ -47,6 +60,19 @@ const frames: Record<Beat["visual"], ComponentType<FrameProps>> = {
   "load-balancer": LoadBalancerFrame,
   "hld-intro": HldIntroFrame,
   "rate-limiter": RateLimiterFrame,
+  "event-driven": EventDrivenFrame,
+  "graph-basics": GraphBasicsFrame,
+  "graph-bfs": GraphBfsFrame,
+  "graph-bfs-long": GraphBfsLongFrame,
+  "email-notes": EmailNotesFrame,
+  "avatar-demo": AvatarDemoFrame,
+  "skills-demo": SkillsDemoFrame,
+  "frontend-demo": FrontendDemoFrame,
+  "portfolio-demo": PortfolioDemoFrame,
+  "resume-demo": ResumeDemoFrame,
+  "coach-demo": CoachDemoFrame,
+  "rag-demo": RagDemoFrame,
+  "gsap-demo": GsapDemoFrame,
   "notify-long": NotifyLongFrame,
   "netflix-2d": NetflixFrame,
 };

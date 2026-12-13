@@ -1,0 +1,233 @@
+{
+  "slug": "rag-explained",
+  "title": "800 pages, instant answer: RAG explained",
+  "topic": "Retrieval Augmented Generation explained step by step with one History-book example",
+  "audience": "Hinglish-speaking developers and AI builders",
+  "takeaway": "RAG: chunk the book, embed, store in a vector DB; per question retrieve the nearest chunks, add them to the prompt, generate from them.",
+  "format": "short",
+  "soundtrack": "pulse",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "OpenAI Help: Optimizing file uploads in ChatGPT Enterprise",
+      "url": "https://help.openai.com/en/articles/10029836-optimizing-file-uploads-in-chatgpt-enterprise",
+      "supports": "Long uploads: part goes into the context window, the rest into a private search index searched per prompt (hybrid keyword + semantic)."
+    },
+    {
+      "title": "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "supports": "The RAG pattern: retrieve relevant passages with dense embeddings, then condition generation on them."
+    },
+    {
+      "title": "Battle of Plassey (Britannica)",
+      "url": "https://www.britannica.com/event/Battle-of-Plassey",
+      "supports": "Fought on 23 June 1757 (demo answer)."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "ChatGPT 800 Page Ki Book Turant Kaise Padhta Hai? RAG Explained #shorts",
+    "instagramCaption": "Interviewer: ChatGPT reads an 800-page book and answers instantly. How? Here's RAG, Retrieval Augmented Generation, step by step. Comment RAG.",
+    "hashtags": [
+      "#rag",
+      "#genai",
+      "#llm",
+      "#aiengineer",
+      "#interviewprep"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "800 pages, instant answer. How?",
+      "caption": "Interviewer ne poocha: ChatGPT ko 800 page ki book do, aur ek sawaal poocho. Jawab turant. Kaise?",
+      "captionSegments": [
+        {
+          "caption": "Interviewer ne poocha: ChatGPT ko 800 page ki book do, aur ek sawaal poocho.",
+          "speech": "Interviewer ने पूछा: ChatGPT को आठ सौ page की book दो, और एक सवाल पूछो।"
+        },
+        {
+          "caption": "Jawab turant. Kaise?",
+          "speech": "जवाब तुरंत। कैसे?"
+        }
+      ],
+      "speech": "Interviewer ने पूछा: ChatGPT को आठ सौ page की book दो, और एक सवाल पूछो। जवाब तुरंत। कैसे?",
+      "seconds": 5.2,
+      "pauseAfter": 0.2,
+      "visual": "rag-demo"
+    },
+    {
+      "id": "answer",
+      "chapter": "THE ANSWER",
+      "title": "It doesn't read it all: RAG",
+      "caption": "Woh poori book padhta hi nahi. Sirf sahi teen pages. Isko kehte hain RAG, Retrieval Augmented Generation.",
+      "captionSegments": [
+        {
+          "caption": "Woh poori book padhta hi nahi. Sirf sahi teen pages.",
+          "speech": "वो पूरी book पढ़ता ही नहीं। सिर्फ़ सही तीन pages।"
+        },
+        {
+          "caption": "Isko kehte hain RAG, Retrieval Augmented Generation.",
+          "speech": "इसको कहते हैं R A G, Retrieval Augmented Generation।"
+        }
+      ],
+      "speech": "वो पूरी book पढ़ता ही नहीं। सिर्फ़ सही तीन pages। इसको कहते हैं R A G, Retrieval Augmented Generation।",
+      "seconds": 5.2,
+      "pauseAfter": 0.2,
+      "visual": "rag-demo"
+    },
+    {
+      "id": "problem",
+      "chapter": "THE PROBLEM",
+      "title": "Context window, slow and costly",
+      "caption": "Problem samjho. AI ek baar mein limited text hi padh sakta hai. Is limit ko context window kehte hain. Aur har sawaal pe 800 pages padhna, slow bhi, mehenga bhi.",
+      "captionSegments": [
+        {
+          "caption": "Problem samjho. AI ek baar mein limited text hi padh sakta hai.",
+          "speech": "Problem समझो। A I एक बार में limited text ही पढ़ सकता है।"
+        },
+        {
+          "caption": "Is limit ko context window kehte hain.",
+          "speech": "इस limit को context window कहते हैं।"
+        },
+        {
+          "caption": "Aur har sawaal pe 800 pages padhna, slow bhi, mehenga bhi.",
+          "speech": "और हर सवाल पे आठ सौ pages पढ़ना, slow भी, महंगा भी।"
+        }
+      ],
+      "speech": "Problem समझो। A I एक बार में limited text ही पढ़ सकता है। इस limit को context window कहते हैं। और हर सवाल पे आठ सौ pages पढ़ना, slow भी, महंगा भी।",
+      "seconds": 9.1,
+      "pauseAfter": 0.2,
+      "visual": "rag-demo"
+    },
+    {
+      "id": "index",
+      "chapter": "STEP 1-3",
+      "title": "Chunks, embedding, vector DB",
+      "caption": "To pehle book ko chhote tukdon mein kaato. Inhe chunks kehte hain. Phir ek AI model har chunk ka matlab numbers mein likhta hai. Same topic, paas paas numbers. Ise embedding kehte hain. Aur yeh saare numbers ek vector database mein rakh do.",
+      "captionSegments": [
+        {
+          "caption": "To pehle book ko chhote tukdon mein kaato. Inhe chunks kehte hain.",
+          "speech": "तो पहले book को छोटे टुकड़ों में काटो। इन्हें chunks कहते हैं।"
+        },
+        {
+          "caption": "Phir ek AI model har chunk ka matlab numbers mein likhta hai.",
+          "speech": "फिर एक A I model हर chunk का मतलब numbers में लिखता है।"
+        },
+        {
+          "caption": "Same topic, paas paas numbers. Ise embedding kehte hain.",
+          "speech": "Same topic, पास पास numbers। इसे embedding कहते हैं।"
+        },
+        {
+          "caption": "Aur yeh saare numbers ek vector database mein rakh do.",
+          "speech": "और ये सारे numbers एक vector database में रख दो।"
+        }
+      ],
+      "speech": "तो पहले book को छोटे टुकड़ों में काटो। इन्हें chunks कहते हैं। फिर एक A I model हर chunk का मतलब numbers में लिखता है। Same topic, पास पास numbers। इसे embedding कहते हैं। और ये सारे numbers एक vector database में रख दो।",
+      "seconds": 13.0,
+      "pauseAfter": 0.2,
+      "visual": "rag-demo"
+    },
+    {
+      "id": "query",
+      "chapter": "STEP 4",
+      "title": "Retrieval",
+      "caption": "Maan lo book History ki hai, aur tumne poocha, Plassey ki ladai kab hui? Sawaal ko bhi numbers do. Database sabse paas wale teen chunks dhoondh ke laata hai. Yeh laana hai retrieval.",
+      "captionSegments": [
+        {
+          "caption": "Maan lo book History ki hai, aur tumne poocha, Plassey ki ladai kab hui?",
+          "speech": "मान लो book History की है, और तुमने पूछा, प्लासी की लड़ाई कब हुई?"
+        },
+        {
+          "caption": "Sawaal ko bhi numbers do.",
+          "speech": "सवाल को भी numbers दो।"
+        },
+        {
+          "caption": "Database sabse paas wale teen chunks dhoondh ke laata hai.",
+          "speech": "Database सबसे पास वाले तीन chunks ढूंढ के लाता है।"
+        },
+        {
+          "caption": "Yeh laana hai retrieval.",
+          "speech": "ये लाना है retrieval।"
+        }
+      ],
+      "speech": "मान लो book History की है, और तुमने पूछा, प्लासी की लड़ाई कब हुई? सवाल को भी numbers दो। Database सबसे पास वाले तीन chunks ढूंढ के लाता है। ये लाना है retrieval।",
+      "seconds": 10.0,
+      "pauseAfter": 0.2,
+      "visual": "rag-demo"
+    },
+    {
+      "id": "gen",
+      "chapter": "STEP 5-6",
+      "title": "Augmented, generation",
+      "caption": "Phir yeh teen chunks sawaal ke saath AI ko do. Yeh jodna hai augmentation. Aur AI sirf inhi pages se jawab likhta hai. Yeh likhna hai generation.",
+      "captionSegments": [
+        {
+          "caption": "Phir yeh teen chunks sawaal ke saath AI ko do. Yeh jodna hai augmentation.",
+          "speech": "फिर ये तीन chunks सवाल के साथ A I को दो। ये जोड़ना है augmentation।"
+        },
+        {
+          "caption": "Aur AI sirf inhi pages se jawab likhta hai. Yeh likhna hai generation.",
+          "speech": "और A I सिर्फ़ इन्हीं pages से जवाब लिखता है। ये लिखना है generation।"
+        }
+      ],
+      "speech": "फिर ये तीन chunks सवाल के साथ A I को दो। ये जोड़ना है augmentation। और A I सिर्फ़ इन्हीं pages से जवाब लिखता है। ये लिखना है generation।",
+      "seconds": 8.2,
+      "pauseAfter": 0.2,
+      "visual": "rag-demo"
+    },
+    {
+      "id": "payoff",
+      "chapter": "PAYOFF",
+      "title": "Laao, jodo, likho",
+      "caption": "Laao, jodo, likho. Yahi hai RAG. 800 nahi, teen pages. Isliye jawab turant.",
+      "captionSegments": [
+        {
+          "caption": "Laao, jodo, likho. Yahi hai RAG.",
+          "speech": "लाओ, जोड़ो, लिखो। यही है R A G।"
+        },
+        {
+          "caption": "800 nahi, teen pages. Isliye jawab turant.",
+          "speech": "आठ सौ नहीं, तीन pages। इसलिए जवाब तुरंत।"
+        }
+      ],
+      "speech": "लाओ, जोड़ो, लिखो। यही है R A G। आठ सौ नहीं, तीन pages। इसलिए जवाब तुरंत।",
+      "seconds": 3.9,
+      "pauseAfter": 0.2,
+      "visual": "rag-demo"
+    },
+    {
+      "id": "cta",
+      "chapter": "CTA",
+      "title": "Wrong chunks? Comment RAG",
+      "caption": "Par agar teeno chunks hi galat aa gaye, to kaise fix karoge? RAG ka poora design guide chahiye, to comment karo RAG. Saari details main tumhe DM kar dunga.",
+      "captionSegments": [
+        {
+          "caption": "Par agar teeno chunks hi galat aa gaye, to kaise fix karoge?",
+          "speech": "पर अगर तीनों chunks ही गलत आ गए, तो कैसे fix करोगे?"
+        },
+        {
+          "caption": "RAG ka poora design guide chahiye, to comment karo RAG.",
+          "speech": "R A G का पूरा design guide चाहिए, तो comment करो R A G।"
+        },
+        {
+          "caption": "Saari details main tumhe DM kar dunga.",
+          "speech": "सारी details मैं तुम्हें D M कर दूंगा।"
+        }
+      ],
+      "speech": "पर अगर तीनों chunks ही गलत आ गए, तो कैसे fix करोगे? R A G का पूरा design guide चाहिए, तो comment करो R A G। सारी details मैं तुम्हें D M कर दूंगा।",
+      "seconds": 8.8,
+      "pauseAfter": 0.2,
+      "visual": "rag-demo"
+    }
+  ]
+}

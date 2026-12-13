@@ -1,0 +1,284 @@
+{
+  "slug": "class-reminder-email",
+  "title": "How a Reminder Email Gets Sent",
+  "topic": "How one class reminder email gets sent, step by step",
+  "audience": "Hinglish-speaking developers preparing for system design interviews",
+  "takeaway": "Email service + template, MX lookup and SMTP delivery, SPF/DKIM/DMARC to prove it is yours, bounces back to clean the list; opens are only approximate.",
+  "format": "short",
+  "soundtrack": "ambient",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "Google: Limits for sending & getting mail",
+      "url": "https://support.google.com/mail/answer/22839",
+      "supports": "A limit message can appear after more than 500 emails sent in a day from a Gmail account."
+    },
+    {
+      "title": "Google: Email sender guidelines",
+      "url": "https://support.google.com/mail/answer/81126",
+      "supports": "Senders should authenticate with SPF, DKIM and DMARC."
+    },
+    {
+      "title": "RFC 5321: Simple Mail Transfer Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc5321",
+      "supports": "SMTP delivery and the MX lookup of the recipient domain."
+    },
+    {
+      "title": "AWS: Open and click tracking have arrived (Amazon SES)",
+      "url": "https://aws.amazon.com/blogs/messaging-and-targeting/open-and-click-tracking-have-arrived/",
+      "supports": "Open tracking inserts a 1x1 transparent image into HTML emails."
+    },
+    {
+      "title": "AWS: Receiving Amazon SES notifications using Amazon SNS",
+      "url": "https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity-using-notifications-sns.html",
+      "supports": "SES sends bounce, complaint and delivery notifications back to the sender."
+    },
+    {
+      "title": "Postmark: How Apple's Mail Privacy changes affect open tracking",
+      "url": "https://postmarkapp.com/blog/how-apples-mail-privacy-changes-affect-email-open-tracking",
+      "supports": "Apple Mail Privacy Protection preloads remote images, which triggers tracking pixels."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "How Is a Reminder Email Actually Sent? 📧 | System Design Interview #shorts",
+    "instagramCaption": "YouTube only. How one reminder email gets sent: email service, template, DNS and SMTP, SPF/DKIM/DMARC, bounces and open tracking.",
+    "hashtags": [
+      "#SystemDesign",
+      "#SystemDesignInterview",
+      "#Email",
+      "#SMTP",
+      "#shorts"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "Not just sendEmail()",
+      "caption": "Agar interviewer puche, class reminder email students tak kaise pahunchta hai, to sirf ye mat bolna ki sendEmail call kar diya. Ye answer 5 steps mein do.",
+      "captionSegments": [
+        {
+          "caption": "Agar interviewer puche, class reminder email students tak kaise pahunchta hai,",
+          "speech": "अगर interviewer पूछे, class reminder email students तक कैसे पहुँचता है,"
+        },
+        {
+          "caption": "to sirf ye mat bolna ki sendEmail call kar diya.",
+          "speech": "तो सिर्फ़ ये मत बोलना कि send email call कर दिया।"
+        },
+        {
+          "caption": "Ye answer 5 steps mein do.",
+          "speech": "ये answer five steps में दो।"
+        }
+      ],
+      "speech": "अगर interviewer पूछे, class reminder email students तक कैसे पहुँचता है, तो सिर्फ़ ये मत बोलना कि send email call कर दिया। ये answer five steps में दो।",
+      "seconds": 7.0,
+      "pauseAfter": 0.25,
+      "visual": "email-notes"
+    },
+    {
+      "id": "service",
+      "chapter": "STEP 1",
+      "title": "Email service",
+      "caption": "Step one: apne Gmail account se mat bhejo. Gmail ki help page kehti hai, din mein 500 se zyada emails pe limit lag sakti hai. Isliye email service use karo, jaise Amazon SES ya SendGrid. Tumhara app bas ek API call karta hai.",
+      "captionSegments": [
+        {
+          "caption": "Step one: apne Gmail account se mat bhejo.",
+          "speech": "Step one: अपने Gmail account से मत भेजो।"
+        },
+        {
+          "caption": "Gmail ki help page kehti hai, din mein 500 se zyada emails pe limit lag sakti hai.",
+          "speech": "Gmail की help page कहती है, दिन में five hundred से ज़्यादा emails पे limit लग सकती है।"
+        },
+        {
+          "caption": "Isliye email service use karo, jaise Amazon SES ya SendGrid.",
+          "speech": "इसलिए email service use करो, जैसे Amazon S E S या Send Grid।"
+        },
+        {
+          "caption": "Tumhara app bas ek API call karta hai.",
+          "speech": "तुम्हारा app बस एक A P I call करता है।"
+        }
+      ],
+      "speech": "Step one: अपने Gmail account से मत भेजो। Gmail की help page कहती है, दिन में five hundred से ज़्यादा emails पे limit लग सकती है। इसलिए email service use करो, जैसे Amazon S E S या Send Grid। तुम्हारा app बस एक A P I call करता है।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "email-notes"
+    },
+    {
+      "id": "template",
+      "chapter": "STEP 2",
+      "title": "Template",
+      "caption": "Step two: template. Email ek baar likho: Hi name, tumhari class 8 baje start hogi. Service har student ka naam aur class bhar deti hai. HTML body, aur ek plain text version bhi.",
+      "captionSegments": [
+        {
+          "caption": "Step two: template. Email ek baar likho:",
+          "speech": "Step two: template। Email एक बार लिखो:"
+        },
+        {
+          "caption": "Hi name, tumhari class 8 baje start hogi.",
+          "speech": "Hi name, तुम्हारी class आठ बजे start होगी।"
+        },
+        {
+          "caption": "Service har student ka naam aur class bhar deti hai.",
+          "speech": "Service हर student का नाम और class भर देती है।"
+        },
+        {
+          "caption": "HTML body, aur ek plain text version bhi.",
+          "speech": "H T M L body, और एक plain text version भी।"
+        }
+      ],
+      "speech": "Step two: template। Email एक बार लिखो: Hi name, तुम्हारी class आठ बजे start होगी। Service हर student का नाम और class भर देती है। H T M L body, और एक plain text version भी।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "email-notes"
+    },
+    {
+      "id": "deliver",
+      "chapter": "STEP 3",
+      "title": "DNS and SMTP",
+      "caption": "Step three: delivery. Email service ka mail server pehle DNS se poochta hai, gmail.com ka mail server kaun sa hai? Isko MX record kehte hain. Phir SMTP protocol se email us server ko de deta hai.",
+      "captionSegments": [
+        {
+          "caption": "Step three: delivery.",
+          "speech": "Step three: delivery।"
+        },
+        {
+          "caption": "Email service ka mail server pehle DNS se poochta hai,",
+          "speech": "Email service का mail server पहले D N S से पूछता है,"
+        },
+        {
+          "caption": "gmail.com ka mail server kaun sa hai? Isko MX record kehte hain.",
+          "speech": "gmail dot com का mail server कौन सा है? इसको M X record कहते हैं।"
+        },
+        {
+          "caption": "Phir SMTP protocol se email us server ko de deta hai.",
+          "speech": "फिर S M T P protocol से email उस server को दे देता है।"
+        }
+      ],
+      "speech": "Step three: delivery। Email service का mail server पहले D N S से पूछता है, gmail dot com का mail server कौन सा है? इसको M X record कहते हैं। फिर S M T P protocol से email उस server को दे देता है।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "email-notes"
+    },
+    {
+      "id": "auth",
+      "chapter": "STEP 4",
+      "title": "SPF, DKIM, DMARC",
+      "caption": "Ye teen sab bolte hain. Step four se tum alag dikhoge: Gmail kaise maane ki mail sach mein tumhara hai? SPF: ye server tumhari taraf se bhej sakta hai. DKIM: digital signature, mail raste mein badla nahi. DMARC: fail hua, to kya karna hai.",
+      "captionSegments": [
+        {
+          "caption": "Ye teen sab bolte hain. Step four se tum alag dikhoge:",
+          "speech": "ये तीन सब बोलते हैं। Step four से तुम अलग दिखोगे:"
+        },
+        {
+          "caption": "Gmail kaise maane ki mail sach mein tumhara hai?",
+          "speech": "Gmail कैसे माने कि mail सच में तुम्हारा है?"
+        },
+        {
+          "caption": "SPF: ye server tumhari taraf se bhej sakta hai.",
+          "speech": "S P F: ये server तुम्हारी तरफ़ से भेज सकता है।"
+        },
+        {
+          "caption": "DKIM: digital signature, mail raste mein badla nahi.",
+          "speech": "D KIM: digital signature, mail रास्ते में बदला नहीं।"
+        },
+        {
+          "caption": "DMARC: fail hua, to kya karna hai.",
+          "speech": "D MARC: fail हुआ, तो क्या करना है।"
+        }
+      ],
+      "speech": "ये तीन सब बोलते हैं। Step four से तुम अलग दिखोगे: Gmail कैसे माने कि mail सच में तुम्हारा है? S P F: ये server तुम्हारी तरफ़ से भेज सकता है। D KIM: digital signature, mail रास्ते में बदला नहीं। D MARC: fail हुआ, तो क्या करना है।",
+      "seconds": 10.0,
+      "pauseAfter": 0.25,
+      "visual": "email-notes"
+    },
+    {
+      "id": "bounce",
+      "chapter": "STEP 5",
+      "title": "Bounces and complaints",
+      "caption": "Step five: feedback. Email address galat tha? Bounce. Student ne spam mark kiya? Complaint. Email service ye events tumhe wapas bhejti hai, aur tum un addresses ko list se hata dete ho.",
+      "captionSegments": [
+        {
+          "caption": "Step five: feedback. Email address galat tha? Bounce.",
+          "speech": "Step five: feedback। Email address ग़लत था? Bounce।"
+        },
+        {
+          "caption": "Student ne spam mark kiya? Complaint.",
+          "speech": "Student ने spam mark किया? Complaint।"
+        },
+        {
+          "caption": "Email service ye events tumhe wapas bhejti hai,",
+          "speech": "Email service ये events तुम्हें वापस भेजती है,"
+        },
+        {
+          "caption": "aur tum un addresses ko list se hata dete ho.",
+          "speech": "और तुम उन addresses को list से हटा देते हो।"
+        }
+      ],
+      "speech": "Step five: feedback। Email address ग़लत था? Bounce। Student ने spam mark किया? Complaint। Email service ये events तुम्हें वापस भेजती है, और तुम उन addresses को list से हटा देते हो।",
+      "seconds": 8.0,
+      "pauseAfter": 0.25,
+      "visual": "email-notes"
+    },
+    {
+      "id": "opens",
+      "chapter": "TWIST",
+      "title": "Open tracking",
+      "caption": "Ab interviewer ka favourite twist: kaise pata student ne email khola? Email mein ek 1 pixel ki invisible image hoti hai. Image load hui, matlab open. Par Apple Mail ki privacy setting image pehle hi load kar leti hai, isliye opens pe pura bharosa mat karo.",
+      "captionSegments": [
+        {
+          "caption": "Ab interviewer ka favourite twist: kaise pata student ne email khola?",
+          "speech": "अब interviewer का favourite twist: कैसे पता student ने email खोला?"
+        },
+        {
+          "caption": "Email mein ek 1 pixel ki invisible image hoti hai. Image load hui, matlab open.",
+          "speech": "Email में एक one pixel की invisible image होती है। Image load हुई, मतलब open।"
+        },
+        {
+          "caption": "Par Apple Mail ki privacy setting image pehle hi load kar leti hai,",
+          "speech": "पर Apple Mail की privacy setting image पहले ही load कर लेती है,"
+        },
+        {
+          "caption": "isliye opens pe pura bharosa mat karo.",
+          "speech": "इसलिए opens पे पूरा भरोसा मत करो।"
+        }
+      ],
+      "speech": "अब interviewer का favourite twist: कैसे पता student ने email खोला? Email में एक one pixel की invisible image होती है। Image load हुई, मतलब open। पर Apple Mail की privacy setting image पहले ही load कर लेती है, इसलिए opens पे पूरा भरोसा मत करो।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "email-notes"
+    },
+    {
+      "id": "design",
+      "chapter": "FINAL DESIGN",
+      "title": "Final design and CTA",
+      "caption": "To final design: app, email service, DNS aur SMTP, Gmail pe SPF, DKIM, DMARC check, aur bounces wapas app tak. Ye bologe, to answer complete hai. Agla topic comment karo, aur subscribe karo.",
+      "captionSegments": [
+        {
+          "caption": "To final design: app, email service, DNS aur SMTP,",
+          "speech": "तो final design: app, email service, D N S और S M T P,"
+        },
+        {
+          "caption": "Gmail pe SPF, DKIM, DMARC check, aur bounces wapas app tak.",
+          "speech": "Gmail पे S P F, D KIM, D MARC check, और bounces वापस app तक।"
+        },
+        {
+          "caption": "Ye bologe, to answer complete hai. Agla topic comment karo, aur subscribe karo.",
+          "speech": "ये बोलोगे, तो answer complete है। अगला topic comment करो, और subscribe करो।"
+        }
+      ],
+      "speech": "तो final design: app, email service, D N S और S M T P, Gmail पे S P F, D KIM, D MARC check, और bounces वापस app तक। ये बोलोगे, तो answer complete है। अगला topic comment करो, और subscribe करो।",
+      "seconds": 9.0,
+      "pauseAfter": 0.25,
+      "visual": "email-notes"
+    }
+  ]
+}

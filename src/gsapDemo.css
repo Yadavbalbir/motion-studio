@@ -1,0 +1,10 @@
+/* GSAP skills Short (visual gsap-demo) */
+.gs-mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; font-weight: 500; }
+.gs-shot { position: absolute; z-index: 1; object-fit: cover; display: block; pointer-events: none; }
+.gs-mini { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; pointer-events: none; }
+.reel.ad .ad-cap { z-index: 3; }
+.reel.ad.sd.gs-dark .ad-cap p { background: #000000c4; border-radius: 34px; padding: 10px 26px; -webkit-text-stroke: 0; }
+.reel.ad.sd.gs-dark .ad-cap p:empty { display: none; }
+.reel.ad.sd.gs-dark .ad-cap span { color: #ffffff80; }
+.reel.ad.sd.gs-dark .ad-cap span.on, .reel.ad.sd.gs-dark .ad-cap span.past { color: #fff; }
+.reel.ad.sd.gs-dark .ad-progress { z-index: 3; }

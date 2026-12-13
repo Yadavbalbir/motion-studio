@@ -55,9 +55,9 @@
     ]
   },
   "review": {
-    "technical": false,
-    "pronunciation": false,
-    "visuals": false
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
   },
   "beats": [
     {
@@ -96,14 +96,14 @@
         },
         {
           "caption": "Bots aur traffic spikes wahin ruk jaate hain,",
-          "speech": "Bots और traffic spikes वहीं रुक जाते हैं,"
+          "speech": "बॉट्स और traffic spikes वहीं रुक जाते हैं,"
         },
         {
           "caption": "servers tak pahunchne se pehle.",
           "speech": "servers तक पहुँचने से पहले।"
         }
       ],
-      "speech": "Point one: कहाँ? A P I gateway पे, servers के आगे। Bots और traffic spikes वहीं रुक जाते हैं, servers तक पहुँचने से पहले।",
+      "speech": "Point one: कहाँ? A P I gateway पे, servers के आगे। बॉट्स और traffic spikes वहीं रुक जाते हैं, servers तक पहुँचने से पहले।",
       "seconds": 7.0,
       "pauseAfter": 0.25,
       "visual": "rate-limiter"
@@ -172,10 +172,10 @@
         },
         {
           "caption": "Aur Retry-After header, ki client kab dobara try kare.",
-          "speech": "और Retry After header, कि client कब दोबारा try करे।"
+          "speech": "और री-ट्राई आफ्टर header, कि client कब दोबारा try करे।"
         }
       ],
-      "speech": "ये तीन सब बोलते हैं। Point four से तुम अलग दिखोगे: reject कैसे करो? H T T P four twenty nine, Too Many Requests। और Retry After header, कि client कब दोबारा try करे।",
+      "speech": "ये तीन सब बोलते हैं। Point four से तुम अलग दिखोगे: reject कैसे करो? H T T P four twenty nine, Too Many Requests। और री-ट्राई आफ्टर header, कि client कब दोबारा try करे।",
       "seconds": 9.0,
       "pauseAfter": 0.25,
       "visual": "rate-limiter"

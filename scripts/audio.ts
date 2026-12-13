@@ -15,8 +15,8 @@ export async function assembleNarration(timeline: Timeline, audioDirectory: stri
   await run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...inputs,
     "-filter_complex", filters.join(";"), "-map", "[voice]", "-ac", "1", "-c:a", "pcm_s16le", raw]);
   let mix = raw;
-  const channels = timeline.reel.soundtrack === "ambient" ? 2 : 1;
-  if (timeline.reel.soundtrack === "ambient") {
+  const channels = timeline.reel.soundtrack !== "none" ? 2 : 1;
+  if (timeline.reel.soundtrack !== "none") {
     const bed = path.join(directory, "original-soundtrack.wav");
     mix = path.join(directory, "voice-music-mix.wav");
     await makeSoundtrack(timeline, bed);

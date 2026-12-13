@@ -14,7 +14,7 @@ import "./style.css";
 declare global {
   interface Window {
     reelStudio?: {
-      setFrame: (frame: number) => void;
+      setFrame: (frame: number) => void | Promise<void>;
       totalFrames: number;
       overflow: () => string[];
     };
@@ -58,6 +58,9 @@ function App({ timeline }: { timeline: Timeline }) {
       totalFrames: timeline.totalFrames,
       setFrame(value) {
         flushSync(() => setFrame(Math.max(0, Math.min(timeline.totalFrames - 1, Math.floor(value)))));
+        // Footage frames (<img data-await>) must be decoded before the renderer takes its screenshot.
+        const pending = [...document.querySelectorAll<HTMLImageElement>("img[data-await]")];
+        if (pending.length) return Promise.all(pending.map((img) => img.decode().catch(() => undefined))).then(() => undefined);
       },
       overflow() {
         return [...document.querySelectorAll<HTMLElement>(".motion-kinetic[data-settled], .motion-caption, .motion-endcard[data-settled], .motion-newshook[data-settled], .lf-panel[data-settled]")]

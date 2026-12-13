@@ -1,0 +1,7 @@
+/* Claude Skills Short: Claude-style UI recreations on the avatar style's dotted paper. */
+.sd-ui { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; }
+.sd-b { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-weight: 700; }
+.sd-m { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-weight: 500; }
+.sd-serif { font-family: Georgia, "Times New Roman", serif; }
+.sd-mono { font-family: Menlo, "SF Mono", monospace; font-weight: 600; }
+.reel.sd .ad-cap span { margin: 0 16px; }

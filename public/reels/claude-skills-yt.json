@@ -1,0 +1,383 @@
+{
+  "slug": "claude-skills-yt",
+  "title": "Claude Skills: install and use",
+  "topic": "Claude Skills: what they are, how to install one, how to use one (career-ops story)",
+  "audience": "Hinglish-speaking developers and job seekers curious about Claude",
+  "takeaway": "A skill is a folder with SKILL.md; Claude loads it when your task matches. Install: upload a ZIP in the Claude app, or copy it to .claude/skills.",
+  "format": "short",
+  "soundtrack": "pulse",
+  "voice": {
+    "model": "bulbul:v4-flash",
+    "speaker": "shubh_enhi_companion",
+    "speed": 1.5
+  },
+  "sources": [
+    {
+      "title": "career-ops README (santifer)",
+      "url": "https://github.com/santifer/career-ops",
+      "supports": "740 listings evaluated, 68 applied, 12 interviews, 1 offer; first user got the job, then open-sourced it."
+    },
+    {
+      "title": "GitHub API: santifer/career-ops",
+      "url": "https://api.github.com/repos/santifer/career-ops",
+      "supports": "86,702 stars and 15,840 forks on 2026-12-06."
+    },
+    {
+      "title": "career-ops: Claude Code plugin install",
+      "url": "https://github.com/santifer/career-ops/blob/main/docs/CLAUDE_PLUGIN.md",
+      "supports": "/plugin marketplace add career-ops-hq/career-ops, then /plugin install career-ops@career-ops."
+    },
+    {
+      "title": "Claude Help Center: Use skills in Claude",
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "supports": "Enable code execution and file creation, then Customize > Skills > + > Create skill > Upload a skill (ZIP)."
+    },
+    {
+      "title": "Claude Code docs: Skills",
+      "url": "https://code.claude.com/docs/en/skills",
+      "supports": "SKILL.md with name and description; .claude/skills locations; descriptions in context, full skill loads when used; /skill-name."
+    }
+  ],
+  "publishing": {
+    "youtubeTitle": "Claude Skills: Install One and Let Claude Job Hunt for You 🤖 #shorts",
+    "instagramCaption": "YouTube only. What Claude Skills are, how to install one and a job-hunt demo.",
+    "hashtags": [
+      "#claudeai",
+      "#claudecode",
+      "#aiagents",
+      "#aitools",
+      "#jobsearch"
+    ]
+  },
+  "review": {
+    "technical": true,
+    "pronunciation": true,
+    "visuals": true
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "chapter": "HOOK",
+      "title": "740 jobs, 1 skill",
+      "caption": "Is developer ne Claude Skill se 740 jobs check ki. Aur job mil gayi.",
+      "captionSegments": [
+        {
+          "caption": "Is developer ne Claude Skill se 740 jobs check ki.",
+          "speech": "इस developer ने Claude Skill से seven hundred forty jobs check कीं।"
+        },
+        {
+          "caption": "Aur job mil gayi.",
+          "speech": "और job मिल गई।"
+        }
+      ],
+      "speech": "इस developer ने Claude Skill से seven hundred forty jobs check कीं। और job मिल गई।",
+      "seconds": 4.0,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "stars",
+      "chapter": "HYPE",
+      "title": "Open source, 86K stars",
+      "caption": "Phir usne woh skill free mein open source kar di. Aaj GitHub pe 86,000 se zyada stars.",
+      "captionSegments": [
+        {
+          "caption": "Phir usne woh skill free mein open source kar di.",
+          "speech": "फिर उसने वो skill free में open source कर दी।"
+        },
+        {
+          "caption": "Aaj GitHub pe 86,000 se zyada stars.",
+          "speech": "आज GitHub पे eighty six thousand से ज़्यादा stars।"
+        }
+      ],
+      "speech": "फिर उसने वो skill free में open source कर दी। आज GitHub पे eighty six thousand से ज़्यादा stars।",
+      "seconds": 4.9,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "roadmap",
+      "chapter": "ROADMAP",
+      "title": "What, install, use",
+      "caption": "Aur tumhe abhi tak pata nahi, skill hota kya hai? Aaj sab dekhenge. Kya hai, install kaise karte hain, aur use kaise.",
+      "captionSegments": [
+        {
+          "caption": "Aur tumhe abhi tak pata nahi, skill hota kya hai?",
+          "speech": "और तुम्हें अभी तक पता नहीं, skill होता क्या है?"
+        },
+        {
+          "caption": "Aaj sab dekhenge.",
+          "speech": "आज सब देखेंगे।"
+        },
+        {
+          "caption": "Kya hai, install kaise karte hain, aur use kaise.",
+          "speech": "क्या है, install कैसे करते हैं, और use कैसे।"
+        }
+      ],
+      "speech": "और तुम्हें अभी तक पता नहीं, skill होता क्या है? आज सब देखेंगे। क्या है, install कैसे करते हैं, और use कैसे।",
+      "seconds": 6.3,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "story",
+      "chapter": "STORY",
+      "title": "career-ops funnel",
+      "caption": "Santiago months se CV bhej raha tha, reply zero. To usne Claude Code ke liye ek skill banaya, career-ops. Result? 740 jobs, 68 applications, 12 interviews, 1 offer.",
+      "captionSegments": [
+        {
+          "caption": "Santiago months se CV bhej raha tha, reply zero.",
+          "speech": "Santiago months से CV भेज रहा था, reply zero।"
+        },
+        {
+          "caption": "To usne Claude Code ke liye ek skill banaya, career-ops.",
+          "speech": "तो उसने Claude Code के लिए एक skill बनाया, career ops।"
+        },
+        {
+          "caption": "Result? 740 jobs, 68 applications, 12 interviews, 1 offer.",
+          "speech": "Result? Seven forty jobs, sixty eight applications, twelve interviews, one offer।"
+        }
+      ],
+      "speech": "Santiago months से CV भेज रहा था, reply zero। तो उसने Claude Code के लिए एक skill बनाया, career ops। Result? Seven forty jobs, sixty eight applications, twelve interviews, one offer।",
+      "seconds": 8.0,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "what",
+      "chapter": "WHAT",
+      "title": "A folder with SKILL.md",
+      "caption": "To skill hai kya? Ek folder, usme ek file, SKILL.md. Upar naam aur description, neeche steps. Jaise naye teammate ko di gayi checklist.",
+      "captionSegments": [
+        {
+          "caption": "To skill hai kya?",
+          "speech": "तो skill है क्या?"
+        },
+        {
+          "caption": "Ek folder, usme ek file, SKILL.md.",
+          "speech": "एक folder, उसमें एक file, Skill dot M D।"
+        },
+        {
+          "caption": "Upar naam aur description, neeche steps.",
+          "speech": "ऊपर नाम और description, नीचे steps।"
+        },
+        {
+          "caption": "Jaise naye teammate ko di gayi checklist.",
+          "speech": "जैसे नए teammate को दी गई checklist।"
+        }
+      ],
+      "speech": "तो skill है क्या? एक folder, उसमें एक file, Skill dot M D। ऊपर नाम और description, नीचे steps। जैसे नए teammate को दी गई checklist।",
+      "seconds": 6.6,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "load",
+      "chapter": "HOW IT LOADS",
+      "title": "Description first",
+      "caption": "Claude pehle sirf description padhta hai. Kaam match hua, tabhi poori skill load hoti hai. Isliye bahut saari skills rakho, context pe load nahi padta.",
+      "captionSegments": [
+        {
+          "caption": "Claude pehle sirf description padhta hai.",
+          "speech": "Claude पहले सिर्फ़ description पढ़ता है।"
+        },
+        {
+          "caption": "Kaam match hua, tabhi poori skill load hoti hai.",
+          "speech": "काम match हुआ, तभी पूरी skill load होती है।"
+        },
+        {
+          "caption": "Isliye bahut saari skills rakho, context pe load nahi padta.",
+          "speech": "इसलिए बहुत सारी skills रखो, context पे load नहीं पड़ता।"
+        }
+      ],
+      "speech": "Claude पहले सिर्फ़ description पढ़ता है। काम match हुआ, तभी पूरी skill load होती है। इसलिए बहुत सारी skills रखो, context पे load नहीं पड़ता।",
+      "seconds": 7.1,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "install-app",
+      "chapter": "INSTALL",
+      "title": "Claude app upload",
+      "caption": "Ab install. Claude app kholo. Settings, Capabilities, file creation on. Phir Customize, Skills, plus button, Upload a skill. Folder ki zip daalo, toggle on. Installed.",
+      "captionSegments": [
+        {
+          "caption": "Ab install. Claude app kholo.",
+          "speech": "अब install। Claude app खोलो।"
+        },
+        {
+          "caption": "Settings, Capabilities, file creation on.",
+          "speech": "Settings, Capabilities, file creation on।"
+        },
+        {
+          "caption": "Phir Customize, Skills, plus button, Upload a skill.",
+          "speech": "फिर Customize, Skills, plus button, Upload a skill।"
+        },
+        {
+          "caption": "Folder ki zip daalo, toggle on. Installed.",
+          "speech": "Folder की zip डालो, toggle on। Installed।"
+        }
+      ],
+      "speech": "अब install। Claude app खोलो। Settings, Capabilities, file creation on। फिर Customize, Skills, plus button, Upload a skill। Folder की zip डालो, toggle on। Installed।",
+      "seconds": 7.1,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "install-code",
+      "chapter": "INSTALL",
+      "title": "Claude Code install",
+      "caption": "Claude Code use karte ho? Aur easy. Folder ko .claude/skills mein copy karo. Career-ops jaisa plugin? Bas do commands, marketplace add, phir install.",
+      "captionSegments": [
+        {
+          "caption": "Claude Code use karte ho? Aur easy.",
+          "speech": "Claude Code use करते हो? और easy।"
+        },
+        {
+          "caption": "Folder ko .claude/skills mein copy karo.",
+          "speech": "Folder को dot claude slash skills में copy करो।"
+        },
+        {
+          "caption": "Career-ops jaisa plugin? Bas do commands, marketplace add, phir install.",
+          "speech": "Career ops जैसा plugin? बस दो commands, marketplace add, फिर install।"
+        }
+      ],
+      "speech": "Claude Code use करते हो? और easy। Folder को dot claude slash skills में copy करो। Career ops जैसा plugin? बस दो commands, marketplace add, फिर install।",
+      "seconds": 6.6,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "ask",
+      "chapter": "USE IT",
+      "title": "One line to Claude",
+      "caption": "Ab asli magic. Tum Claude ko bas ek line bolo. Mere CV se match karti backend jobs dhoondho, aur apply karo.",
+      "captionSegments": [
+        {
+          "caption": "Ab asli magic. Tum Claude ko bas ek line bolo.",
+          "speech": "अब असली magic। तुम Claude को बस एक line बोलो।"
+        },
+        {
+          "caption": "Mere CV se match karti backend jobs dhoondho, aur apply karo.",
+          "speech": "मेरे CV से match करती backend jobs ढूँढो, और apply करो।"
+        }
+      ],
+      "speech": "अब असली magic। तुम Claude को बस एक line बोलो। मेरे CV से match करती backend jobs ढूँढो, और apply करो।",
+      "seconds": 6.0,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "search",
+      "chapter": "USE IT",
+      "title": "Search and score",
+      "caption": "Claude job boards scan karta hai, aur tumhare CV se match karti jobs ki list bana deta hai. Har job ka score.",
+      "captionSegments": [
+        {
+          "caption": "Claude job boards scan karta hai,",
+          "speech": "Claude job boards scan करता है,"
+        },
+        {
+          "caption": "aur tumhare CV se match karti jobs ki list bana deta hai.",
+          "speech": "और तुम्हारे CV से match करती jobs की list बना देता है।"
+        },
+        {
+          "caption": "Har job ka score.",
+          "speech": "हर job का score।"
+        }
+      ],
+      "speech": "Claude job boards scan करता है, और तुम्हारे CV से match करती jobs की list बना देता है। हर job का score।",
+      "seconds": 6.3,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "tailor",
+      "chapter": "USE IT",
+      "title": "CV and cover letter",
+      "caption": "Best match ke liye CV tailor karta hai, aur cover letter bhi likh deta hai.",
+      "captionSegments": [
+        {
+          "caption": "Best match ke liye CV tailor karta hai,",
+          "speech": "Best match के लिए CV tailor करता है,"
+        },
+        {
+          "caption": "aur cover letter bhi likh deta hai.",
+          "speech": "और cover letter भी लिख देता है।"
+        }
+      ],
+      "speech": "Best match के लिए CV tailor करता है, और cover letter भी लिख देता है।",
+      "seconds": 4.3,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "apply",
+      "chapter": "USE IT",
+      "title": "Fills the form, submits",
+      "caption": "Phir browser kholta hai, aur form ka har field khud bharta hai. Last mein bas poochta hai, submit karun? Tum bolo haan. Applied.",
+      "captionSegments": [
+        {
+          "caption": "Phir browser kholta hai, aur form ka har field khud bharta hai.",
+          "speech": "फिर browser खोलता है, और form का हर field खुद भरता है।"
+        },
+        {
+          "caption": "Last mein bas poochta hai, submit karun?",
+          "speech": "Last में बस पूछता है, submit करूँ?"
+        },
+        {
+          "caption": "Tum bolo haan. Applied.",
+          "speech": "तुम बोलो हाँ। Applied।"
+        }
+      ],
+      "speech": "फिर browser खोलता है, और form का हर field खुद भरता है। Last में बस पूछता है, submit करूँ? तुम बोलो हाँ। Applied।",
+      "seconds": 6.6,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "tracker",
+      "chapter": "USE IT",
+      "title": "Tracker",
+      "caption": "Aur sab ek tracker mein. Kahan apply kiya, kab follow up karna hai.",
+      "captionSegments": [
+        {
+          "caption": "Aur sab ek tracker mein.",
+          "speech": "और सब एक tracker में।"
+        },
+        {
+          "caption": "Kahan apply kiya, kab follow up karna hai.",
+          "speech": "कहाँ apply किया, कब follow up करना है।"
+        }
+      ],
+      "speech": "और सब एक tracker में। कहाँ apply किया, कब follow up करना है।",
+      "seconds": 3.7,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    },
+    {
+      "id": "cta",
+      "chapter": "CTA",
+      "title": "Link in description",
+      "caption": "Rule simple hai. Jo kaam Claude ko baar baar samjhate ho, ek baar skill bana do. Career-ops ka link description mein hai. Tumhari pehli skill kis kaam ki hogi? Comment karo.",
+      "captionSegments": [
+        {
+          "caption": "Rule simple hai. Jo kaam Claude ko baar baar samjhate ho, ek baar skill bana do.",
+          "speech": "Rule simple है। जो काम Claude को बार बार समझाते हो, एक बार skill बना दो।"
+        },
+        {
+          "caption": "Career-ops ka link description mein hai.",
+          "speech": "Career ops का link description में है।"
+        },
+        {
+          "caption": "Tumhari pehli skill kis kaam ki hogi? Comment karo.",
+          "speech": "तुम्हारी पहली skill किस काम की होगी? Comment करो।"
+        }
+      ],
+      "speech": "Rule simple है। जो काम Claude को बार बार समझाते हो, एक बार skill बना दो। Career ops का link description में है। तुम्हारी पहली skill किस काम की होगी? Comment करो।",
+      "seconds": 8.9,
+      "pauseAfter": 0.2,
+      "visual": "skills-demo"
+    }
+  ]
+}

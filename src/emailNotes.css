@@ -1,0 +1,38 @@
+/* Notebook theme (cream grid paper, red margin line, handwritten Kalam / Caveat, orange + yellow marker accents). */
+@font-face { font-family: "Kalam"; src: url("/fonts/notebook/Kalam-Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Caveat"; src: url("/fonts/notebook/Caveat-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Poppins"; src: url("/fonts/notebook/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Montserrat"; src: url("/fonts/notebook/Montserrat-ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: block; }
+
+.reel.en { background: #faf6ee; color: #1d1b19; overflow: hidden; }
+.en-paper { position: absolute; inset: 0;
+  background-image: linear-gradient(#e9dfcc 1.5px, transparent 1.5px), linear-gradient(90deg, #e9dfcc 1.5px, transparent 1.5px);
+  background-size: 36px 36px; background-position: 0 0; opacity: .75; }
+.en-margin { position: absolute; top: 0; bottom: 0; left: 62px; width: 3px; background: #f1b1a8; }
+.en-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.en-k { font-family: "Kalam", "Noteworthy", cursive; }
+.en-c { font-family: "Caveat", "Kalam", cursive; font-weight: 700; }
+.en-m { font-family: "Montserrat", "Poppins", sans-serif; font-weight: 800; }
+.en-p { font-family: "Poppins", sans-serif; font-weight: 700; }
+.en-code { font-family: Menlo, "SF Mono", monospace; font-weight: 600; }
+
+.en-cap { position: absolute; left: 100px; width: 880px; top: 1508px; min-height: 140px; box-sizing: border-box; padding: 18px 34px 22px;
+  display: flex; align-items: center; justify-content: center; border: 4px solid #1d1b19; border-radius: 30px; background: #fffdf8;
+  box-shadow: 6px 7px 0 #1d1b1914; transition: none; }
+.en-cap p { margin: 0; text-align: center; text-wrap: balance; font: 400 47px/1.28 "Kalam", cursive; color: #1d1b19;
+  -webkit-text-stroke: 1.3px #1d1b19; letter-spacing: .2px; }
+.en-cap mark { background: linear-gradient(transparent 12%, #ffd84a 12%, #ffd84a 92%, transparent 92%); color: #e0552a;
+  -webkit-text-stroke: 1.3px #e0552a; padding: 0 6px; border-radius: 4px; }
+.en-cap-gap { opacity: 0; }
+.en-progress { position: absolute; top: 1716px; left: 100px; width: 880px; height: 7px; border-radius: 4px; background: #1d1b1912; overflow: hidden; }
+.en-progress i { display: block; height: 100%; background: #ec6a37; }
+.en-note { position: absolute; top: 1462px; right: 104px; font: 400 26px/1 "Kalam", cursive; color: #9a907f; }
+
+/* End card in notebook style. */
+.en .ds-profile { background: #faf6ee; }
+.en .ds-profile > strong { font: 400 96px/1.05 "Kalam", cursive; -webkit-text-stroke: 2.5px #1d1b19; letter-spacing: 0; }
+.en .ds-profile > strong em { font: 700 1.1em/1 "Caveat", cursive; color: #ec6a37; -webkit-text-stroke: 0; }
+.en .ds-profile > small { color: #ec6a37; }
+.en .ds-comment { background: #1d1b19; font-family: "Poppins", sans-serif; }
+.en .ds-follow { background: #ec6a37; font-family: "Poppins", sans-serif; }
+.en .ds-profile-row, .en .ds-handles span { border: 4px solid #1d1b19; box-shadow: 6px 7px 0 #1d1b1914; }
